@@ -1,4 +1,5 @@
 ﻿import os
+import json
 import markdown
 
 os.makedirs('blog_content', exist_ok=True)
@@ -31,6 +32,7 @@ for filename in os.listdir('blog_content'):
         parts = text.split('---')
         title = "Untitled"
         date = ""
+        description = "Technical research and updates on zero-cloud mobile security and on-device AI by ScutariLabs."
         if len(parts) >= 3:
             frontmatter = parts[1]
             md_content = '---'.join(parts[2:])
@@ -39,11 +41,33 @@ for filename in os.listdir('blog_content'):
                     title = line.replace('title:', '').strip().strip('"').strip("'")
                 if line.startswith('date:'):
                     date = line.replace('date:', '').strip().strip('"').strip("'")
+                if line.startswith('description:'):
+                    description = line.replace('description:', '').strip().strip('"').strip("'")
         else:
             md_content = text
 
-        html_content = markdown.markdown(md_content)
-        final_html = template.replace('{{TITLE}}', title).replace('{{DATE}}', date).replace('{{CONTENT}}', html_content + GPLAY_BUTTON_HTML)
+        html_content = markdown.markdown(md_content, extensions=['tables', 'fenced_code'])
+        schema_json = f"""<script type="application/ld+json">
+{{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": {json.dumps(title)},
+  "datePublished": {json.dumps(date)},
+  "author": {{
+    "@type": "Organization",
+    "name": "ScutariLabs Ltd",
+    "url": "https://scutarilabs.com/"
+  }},
+  "publisher": {{
+    "@type": "Organization",
+    "name": "ScutariLabs Ltd",
+    "url": "https://scutarilabs.com/"
+  }},
+  "description": {json.dumps(description)}
+}}
+</script>"""
+
+        final_html = template.replace('{{TITLE}}', title).replace('{{DATE}}', date).replace('{{DESCRIPTION}}', description).replace('{{SCHEMA_JSON}}', schema_json).replace('{{CONTENT}}', html_content + GPLAY_BUTTON_HTML)
 
         out_name = filename.replace('.md', '.html')
         with open(f'blog/{out_name}', 'w', encoding='utf-8') as f:
@@ -54,7 +78,22 @@ for filename in os.listdir('blog_content'):
 
 post_links.sort(key=lambda x: x['date'], reverse=True)
 
-index_html = template.replace('{{TITLE}}', 'Research & Engineering Publications').replace('{{DATE}}', 'All Articles')
+blog_index_schema = """<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "ScutariLabs Research & Engineering Publications",
+  "url": "https://scutarilabs.com/blog.html",
+  "description": "Technical research publications on on-device machine intelligence, air-gapped security, and offline edge computing by ScutariLabs.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "ScutariLabs Ltd",
+    "url": "https://scutarilabs.com/"
+  }
+}
+</script>"""
+
+index_html = template.replace('{{TITLE}}', 'Research & Engineering Publications').replace('{{DATE}}', 'All Articles').replace('{{DESCRIPTION}}', 'Technical research publications on on-device machine intelligence, air-gapped security, and offline edge computing by ScutariLabs.').replace('{{SCHEMA_JSON}}', blog_index_schema)
 cards_html = '<div style="display: flex; flex-direction: column; gap: 20px; margin-top: 24px;">'
 for post in post_links:
     cards_html += f'''<a href="{post["url"]}" class="bento-card" style="padding: 24px 28px; text-decoration: none; color: inherit; background: #FFFFFF;">

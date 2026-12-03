@@ -34,6 +34,16 @@ Travel Safe AI uses local audio classification to monitor your surroundings for 
 ### Offline Earbud Translation
 Navigating an unfamiliar city at night or handling a tense situation across a language barrier is stressful enough without fighting a spinning loading icon. Travel Safe AI includes **offline earbud translation**, allowing you to understand and communicate in real time without an internet connection—keeping your eyes up, your phone pocketed, and your conversations completely private.
 
+### Architectural Comparison: Cloud-Dependent Safety vs. Travel Safe AI (2026)
+
+| Safety Dimension | Cloud-Dependent Safety Apps | Travel Safe AI (ScutariLabs) |
+| :--- | :--- | :--- |
+| **Inference Latency** | 450ms – 2,200ms (Network dependent) | < 18ms (On-device ARM NPU delegate) |
+| **Dead-Zone Availability** | Zero (Fails in subways, flights & remote areas) | 100% operational in airplane mode |
+| **Microphone Data Handling** | Streamed/stored on third-party cloud servers | Ephemeral RAM only; scrubbed immediately |
+| **Battery Overhead** | High (Constant cellular radio polling) | Low (< 2% battery consumption per 8hr shift) |
+| **Hardware Requirements** | 5G/4G connectivity required | Any Android 10+ handset with local DSP/NPU |
+
 ## Built for Solo Travelers, Commuters, and Lone Workers
 
 Whether you are navigating a new city alone, walking home after a late shift, or working solo in unfamiliar neighborhoods, reliable personal security comes down to two things: **availability** and **trust**.

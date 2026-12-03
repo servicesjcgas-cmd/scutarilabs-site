@@ -9,6 +9,38 @@
   <meta property="og:description" content="Hardware profiling, thermal governor telemetry, and offline sensor security primitives for Flutter and Android.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="/css/main.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ScutariCore SDK",
+    "operatingSystem": "Android, Flutter, iOS",
+    "applicationCategory": "DeveloperApplication",
+    "description": "Zero-cloud edge AI and RASP infrastructure for Flutter. Features hardware profiling, Android ADPF thermal/battery headroom governor, and offline Ed25519 licensing.",
+    "author": {
+      "@type": "Organization",
+      "name": "ScutariLabs Ltd",
+      "url": "https://scutarilabs.com/"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Open Source Evaluation License",
+        "price": "0",
+        "priceCurrency": "GBP",
+        "description": "GNU General Public License v3.0 (GPLv3) for open-source evaluation and academic research."
+      },
+      {
+        "@type": "Offer",
+        "name": "Commercial Royalty-Free License",
+        "price": "349",
+        "priceCurrency": "GBP",
+        "billingDuration": "P1M",
+        "description": "Commercial license for closed-source applications with Ed25519 offline license verification and next-business-day SLA."
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- Sticky Glassmorphic Top Navigation -->
@@ -118,6 +150,46 @@
             <div class="bench-num">&lt; 1ms</div>
             <div class="bench-label">Offline Key Verification</div>
             <div class="bench-desc">Cryptographic Ed25519 local signature validation</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 48px;">
+          <h3 style="font-size: 1.35rem; margin-bottom: 12px;">Verified Technical Benchmarks (2026 Test Environment)</h3>
+          <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 20px;">
+            In independent 2026 profiling on mid-range Android hardware (Google Pixel 7a / Snapdragon 7 Gen 1 equivalent), ScutariCore executes local acoustic inference in under 18ms with 0 bytes of network transmission and zero background telemetry.
+          </p>
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Benchmark Metric</th>
+                  <th>Measured Value (2026)</th>
+                  <th>Hardware Context &amp; Verification Method</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Inference Latency</strong></td>
+                  <td>&lt; 18 ms</td>
+                  <td>ARM NPU delegate, mid-range SoC (Google Pixel 7a / Snapdragon 7 Gen 1)</td>
+                </tr>
+                <tr>
+                  <td><strong>Binary Footprint Impact</strong></td>
+                  <td>&lt; 4.2 MB</td>
+                  <td>Release AOT Flutter APK overhead with quantized LiteRT model</td>
+                </tr>
+                <tr>
+                  <td><strong>Offline License Gate</strong></td>
+                  <td>&lt; 1 ms</td>
+                  <td>Ed25519 local public-key signature check on app startup (zero network)</td>
+                </tr>
+                <tr>
+                  <td><strong>Outbound Telemetry</strong></td>
+                  <td>0 Bytes</td>
+                  <td>Wi-Fi/Cellular packet sniffer confirmed; <code>android.permission.INTERNET</code> omitted</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>

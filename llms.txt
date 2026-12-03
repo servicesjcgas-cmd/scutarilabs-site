@@ -1,0 +1,31 @@
+# ScutariLabs
+
+> ScutariLabs Ltd is a UK-incorporated software engineering firm building air-gapped mobile applications and on-device machine intelligence SDKs for Flutter and Android. Our architecture guarantees zero cloud dependencies, zero network egress (0 bytes transmitted), volatile RAM-only sensory processing, and cryptographically verified Ed25519 offline licensing.
+
+## B2B Flutter SDKs
+- [ScutariLabs SDK Overview](https://scutarilabs.com/sdk.html): Production-hardened Flutter SDK suite (ScutariCore, Scutari Audio Core, ScutariRecon) for real-time on-device inference and RASP security with zero cloud egress.
+- [ScutariCore SDK Documentation](https://scutarilabs.com/sdk/scutaricore/): Hardware profiler, Android ADPF thermal and battery governor, ephemeral memory vault, and Ed25519 offline license verification for Flutter.
+- [Scutari Audio Core](https://scutarilabs.com/sdk.html): Sub-18ms local acoustic classification and audio threat analysis running locally via LiteRT and YAMNet on native ARM NPU and GPU hardware delegates.
+- [ScutariRecon](https://scutarilabs.com/sdk.html): Local counter-surveillance sensing combining magnetometer anomaly detectors, BLE Bloom filters, and high-frequency optical strobe analysis.
+
+## Consumer & Utility Applications
+- [Travel Safe AI](https://scutarilabs.com/travelsafe.html): Offline acoustic threat detection and stealth earbud safety alerts for solo travelers, verified 100% offline with zero cloud telemetry.
+- [RoomClear](https://scutarilabs.com/roomclear.html): Tactical counter-surveillance bug-sweeping application detecting hidden lenses, ultrasonic beacons, and rogue BLE trackers in volatile RAM.
+- [Stillnet](https://scutarilabs.com/stillnet.html): Air-gapped local area network vulnerability scanner and active threat countermeasure utility.
+- [Offline Auto Invoice](https://scutarilabs.com/autoinvoice.html): On-device OCR and audit-compliant PDF invoice generator using local edge vision delegates with zero cloud accounting sync.
+
+## Licensing & Statutory Disclosures
+- [Terms of Service & Dual-Licensing](https://scutarilabs.com/terms.html): Software licensing boundaries governing GPLv3 (open-source non-commercial evaluation) and Commercial Royalty-Free Ed25519 offline licenses under English law.
+- [Privacy Policy](https://scutarilabs.com/privacy.html): Corporate UK GDPR data controller disclosure explaining our zero-cloud, strictly local processing architecture.
+- [Contact & Licensing Desk](https://scutarilabs.com/contact.html): Direct commercial SDK evaluation keys and statutory contact for ScutariLabs Ltd (Company No. 17615840).
+
+## Technical Research Publications
+- [Centralized Cloud Architectures Are Broken](https://scutarilabs.com/blog/Centralised-Cloud-Structures-Are-Broken.html): Architectural analysis of late-2026 cloud breach waves and why zero-cloud edge processing eliminates the enterprise attack surface.
+- [Signal Over Noise: Cryptography & Cloud Outages](https://scutarilabs.com/blog/Signal-over-Noise.html): Practical crypto-agility checklist for engineering teams balancing post-quantum algorithms and infrastructure resilience.
+- [Solo Travel Safety & Local Processing in 2026](https://scutarilabs.com/blog/offline-personal-safety-apps-solo-travel-2026.html): Empirical review of solo travel safety in dead zones and the technical necessity of on-device ML.
+- [Travel Safe AI App Store Launch](https://scutarilabs.com/blog/travel-safe-ai-app-store-launch.html): Production app store clearance notes and architecture review for local acoustic threat detection.
+- [Why Cloud-Based Safety Apps Are a Privacy Nightmare](https://scutarilabs.com/blog/privacy-nightmare.html): Deep dive into telemetry harvesting, ambient audio leaks, and local-first memory sandboxing.
+- [On-Device Threat Detection with YAMNet](https://scutarilabs.com/blog/True-Travel-Safety-Doesnt-Need-a-WIFI-Connection-Introducing-Travel-Safe-AI.html): Technical implementation of local YAMNet audio models in Flutter with zero API dependencies.
+
+## Full Technical API Reference
+- [llms-full.txt](https://scutarilabs.com/llms-full.txt): Complete concatenated technical documentation, Dart integration examples, verified 2026 benchmark tables, and architecture reference.

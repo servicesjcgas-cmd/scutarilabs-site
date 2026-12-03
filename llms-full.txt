@@ -1,0 +1,166 @@
+# ScutariLabs Complete Technical Documentation & API Reference
+
+> Canonical source: https://scutarilabs.com/llms-full.txt  
+> Organization: ScutariLabs Ltd (Company No. 17615840, Registered in England and Wales)  
+> Registered Office: 128 City Road, London, EC1V 2NX, United Kingdom  
+> Primary Engineering Contact: support@scutarilabs.com  
+
+---
+
+## 1. Architectural Philosophy: The Zero-Cloud Edge Guarantee
+
+ScutariLabs Ltd develops on-device machine intelligence SDKs and tactical utilities for Flutter and Android. Our core engineering principle is **data elimination rather than data minimization**:
+
+1. **Zero Outbound Telemetry (0 Bytes Egress):** SDK binaries omit `android.permission.INTERNET` from their manifests. Sensory data, inference classifications, and device telemetry never cross physical handset boundaries.
+2. **Volatile RAM-Only Processing:** Audio streams and sensory buffers are allocated strictly in ephemeral RAM ring buffers. Raw audio is processed through local feature extractors (Fast Fourier Transforms, Mel-spectrograms) and scrubbed immediately from memory without writing to disk.
+3. **Hardware-Accelerated Silicon Execution:** On-device machine learning inference executes locally via LiteRT (TensorFlow Lite runtime) utilizing native hardware delegates (ARM NPU, Qualcomm Hexagon DSP, Vulkan GPU).
+4. **Cryptographic Ed25519 Offline Licensing:** Commercial licenses are validated locally on handset initialization via Ed25519 asymmetric signature checks (< 1ms execution time). Zero calls to remote license verification servers.
+
+---
+
+## 2. B2B Flutter SDK Suite
+
+### 2.1 ScutariCore SDK
+ScutariCore is the baseline runtime foundation providing hardware profiling, thermal management, memory governance, and Runtime Application Self-Protection (RASP).
+
+#### Key Components:
+- **`ScutariProfiler`**: Inspects device SoC, RAM, and NPU availability to route models dynamically between INT8 quantized (low-tier) and FP16 (high-tier) weights.
+- **`ScutariThermalGovernor`**: Integrates directly with Android Dynamic Performance Framework (ADPF) to throttle inference frequency before thermal throttling causes frame drops or OS kills.
+- **`ScutariVault`**: Zero-telemetry security vault enforcing screen shields (`FLAG_SECURE`), Frida/root detection, and encrypted local SQLite storage.
+
+#### Integration Example (Dart / Flutter):
+```dart
+import 'package:scutari_core/scutari_core.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // 1. Profile local hardware capabilities
+  final profile = await ScutariProfiler.inspectDevice();
+
+  // 2. Select optimized model based on silicon tier
+  final modelPath = ScutariProfiler.routeModel(
+    profile: profile,
+    lowTierModelPath: 'assets/models/classifier_int8.tflite',
+    highTierModelPath: 'assets/models/classifier_fp16.tflite',
+  );
+
+  // 3. Initialize memory vault & screen shield
+  await ScutariVault.setScreenShield(true);
+  await ScutariVault.verifyDeviceIntegrity();
+
+  // 4. Listen to thermal headroom events to govern inference rate
+  ScutariThermalGovernor.policyStream.listen((policy) {
+    print('Thermal Status: ${policy.thermalStatus}, Max Threads: ${policy.maxInferenceThreads}');
+  });
+}
+```
+
+### 2.2 Scutari Audio Core (LiteRT Engine)
+On-device acoustic classification engine utilizing fine-tuned YAMNet convolutional architectures compiled for mobile edge silicon.
+
+#### Key Features:
+- Acoustic anomaly detection (breaking glass, sirens, alarms, distress signals).
+- Low latency (< 18ms inference latency on mid-range Android ARM NPU).
+- Continuous background monitoring with dynamic haptic/audio alert routing (stealth alerts directly to Bluetooth earbuds).
+
+#### Integration Example (Dart / Flutter):
+```dart
+// pubspec.yaml: scutari_audio_core: ^1.0.0
+import 'package:scutari_audio_core/scutari_audio_core.dart';
+
+void initAcousticEngine() async {
+  // Initialize strictly on-device engine with offline Ed25519 license key
+  final engine = await ScutariAudioCore.init(
+    licenseKey: 'SCUTARI_ED25519_COMMERCIAL_LICENSE_KEY',
+    mode: InferenceMode.strictOffline,
+    delegate: HardwareDelegate.armNpu,
+  );
+
+  // Stream real-time classified threats without transmitting raw audio
+  engine.threatStream.listen((AcousticEvent event) {
+    print('Local Acoustic Event: ${event.classification} (Confidence: ${event.confidence})');
+    if (event.severity == ThreatSeverity.critical) {
+      HapticsService.triggerStealthAlert(event.severity);
+    }
+  });
+}
+```
+
+### 2.3 ScutariRecon
+Tactical sensory reconnaissance suite for physical and wireless threat auditing:
+- **Optical Lens Strobe Sweep:** Real-time camera strobe reflection analysis running in ephemeral memory.
+- **Magnetometer Anomaly Profiling:** Micro-Tesla magnetic flux deviation detection for concealed electronics.
+- **BLE Bloom Filters:** Offline Bluetooth Low Energy identifier hashing to spot persistent unwanted smart trackers without external database queries.
+
+
+
+---
+
+## 3. Verified Performance & Footprint Benchmarks (2026 Test Environment)
+
+Testing conducted on mid-range consumer hardware: **Google Pixel 7a (Tensor G2 / Snapdragon 7 Gen 1 equivalent)**, Android 14/15, Flutter 3.x AOT release build.
+
+| Benchmark Metric | Measured Value | Test Environment & Methodology |
+| :--- | :--- | :--- |
+| **Inference Latency** | **< 18 ms** | Mid-range SoC, ARM NPU delegate, LiteRT quantized INT8 model |
+| **Binary Footprint Impact** | **< 4.2 MB** | Flutter AOT compile overhead with native C++ FFI bindings |
+| **Offline Key Verification** | **< 1 ms** | Ed25519 cryptographic local signature check on application launch |
+| **Volatile RAM Footprint** | **~24 MB** | Peak memory usage during continuous acoustic spectrogram inference |
+| **Network Telemetry Egress** | **0 Bytes** | Wi-Fi/Cellular packet sniffer confirmed; zero internet permissions |
+| **Battery Consumption** | **< 2% per 8hr** | Duty-cycled background audio sampling with ADPF thermal scaling |
+
+---
+
+## 4. Software Dual-Licensing Model
+
+ScutariLabs SDKs are distributed under a transparent dual-licensing framework governed by English law:
+
+### Tier 1: Open Source Evaluation (GPLv3)
+- **Cost:** £0 / forever
+- **Access:** Complete open-core Dart/Flutter source via GitHub (`https://github.com/ScutariLabs`).
+- **Permissions:** Academic research, hobbyist projects, open-source development, and non-commercial internal evaluation.
+- **Obligations:** Strong copyleft compliance required. Any downstream application linking to GPLv3 components must release its full source code under GPLv3.
+
+### Tier 2: Commercial Royalty-Free License
+- **Cost:** £349 / month (or £3,500 / year flat fee)
+- **Permissions:** Closed-source commercial applications, enterprise internal tools, white-label distributions.
+- **Features Included:**
+  - Android ADPF Thermal & Battery Headroom Governor
+  - Zero-Telemetry Vault, RASP & Offline PDF Audit Kit
+  - Complete exemption from copyleft GPLv3 obligations
+  - Cryptographically signed Ed25519 offline license validation keys
+  - Priority Next-Business-Day Engineering SLA support via `support@scutarilabs.com`
+
+---
+
+## 5. Consumer & Utility Applications Portfolio
+
+### Travel Safe AI (`/travelsafe.html`)
+- **Status:** Live on Google Play (`com.scutarilabs.travelsafeai`).
+- **Core Functionality:** On-device acoustic threat monitoring and stealth earbud translation for solo travelers and lone workers.
+- **Privacy Architecture:** 100% on-device processing; airplane mode verified; zero accounts or logins required.
+
+### RoomClear (`/roomclear.html`)
+- **Status:** In Testing.
+- **Core Functionality:** Tactical counter-surveillance tool detecting hidden cameras and bugging hardware in rentals, hotels, and meeting rooms.
+- **Sensing Primitives:** Magnetometer anomalies, optical lens retro-reflections, ultrasonic FFT beacons (18kHz–22kHz), and BLE tracker Bloom filters.
+
+### Stillnet (`/stillnet.html`)
+- **Status:** In Development.
+- **Core Functionality:** Air-gapped local area network security vanguard. Identifies open ports, suspicious nodes, and MITM traps on local Wi-Fi subnets without sending topology logs off the handset.
+
+### Offline Auto Invoice (`/autoinvoice.html`)
+- **Status:** In Development.
+- **Core Functionality:** Zero-cloud receipt OCR and audit-compliant PDF invoice generator running on local edge vision delegates.
+
+---
+
+## 6. Statutory Company Information
+
+- **Legal Entity:** ScutariLabs Ltd
+- **Company Registration Number:** 17615840 (Registered in England and Wales)
+- **Registered Office:** 128 City Road, London, EC1V 2NX, United Kingdom
+- **Official Website:** https://scutarilabs.com
+- **Public Code Repositories:** https://github.com/ScutariLabs
+- **Commercial & Legal Desk:** support@scutarilabs.com

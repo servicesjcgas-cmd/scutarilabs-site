@@ -24,7 +24,7 @@
         <li class="nav-item"><a href="/blog.html">Blog</a></li>
       </ul>
       <div class="nav-actions">
-        <a href="mailto:support@scutarilabs.com?subject=Commercial%20Licensing%20Inquiry" class="btn btn-secondary btn-sm">Commercial Licensing</a>
+        <a href="/commercial-licensing.html" class="btn btn-secondary btn-sm">Commercial Licensing</a>
       </div>
     </div>
     <button class="mobile-toggle" aria-label="Toggle navigation" type="button">
@@ -40,7 +40,7 @@
       <li><a href="/#architecture">Architecture</a></li>
       <li><a href="/blog.html">Blog</a></li>
     </ul>
-    <a href="mailto:support@scutarilabs.com?subject=Commercial%20Licensing%20Inquiry" class="btn btn-secondary" style="width: 100%; text-align: center;">Commercial Licensing</a>
+    <a href="/commercial-licensing.html" class="btn btn-secondary" style="width: 100%; text-align: center;">Commercial Licensing</a>
   </div>
 </nav>
 
@@ -109,6 +109,52 @@
       <p style="margin-bottom: 6px;"><strong>Registered Office:</strong> 128 City Road, London, EC1V 2NX, United Kingdom</p>
       <p style="margin-bottom: 0;"><strong>Privacy &amp; Security Desk:</strong> <a href="mailto:support@scutarilabs.com" style="color: #0066CC;">support@scutarilabs.com</a></p>
     </div>
+
+    <h2>8. Commercial SDKs, Offline Architecture &amp; Paddle Billing Addendum</h2>
+    <p>
+      This Section 8 supplements our general privacy notice for software developers, licensees, and enterprise customers purchasing or integrating ScutariLabs SDKs (including <strong>ScutariCore</strong>, <strong>Scutari Audio Core</strong>, and <strong>ScutariRecon</strong>).
+    </p>
+
+    <h3>8.1 Zero-Telemetry, Offline SDK Architecture</h3>
+    <p>
+      ScutariLabs commercial SDKs are engineered with a strict <strong>100% offline, on-device architecture</strong>:
+    </p>
+    <ul>
+      <li><strong>Zero Outbound Telemetry:</strong> The SDK contains zero tracking libraries, behavioral analytics modules, identifier loggers, or background reporting services. The SDK binary explicitly omits network permissions (e.g. <code>android.permission.INTERNET</code>).</li>
+      <li><strong>Local Cryptographic Verification:</strong> Commercial license validity is checked exclusively on-device in volatile system memory via Ed25519 asymmetric signature verification. The SDK never "phones home" to an external activation server at runtime.</li>
+      <li><strong>End-User Data Protection:</strong> All sensory input, acoustic features, and inference classifications processed by applications embedding the SDK remain strictly localized on the host device and are never accessible to, or collected by, ScutariLabs Ltd.</li>
+    </ul>
+
+    <h3>8.2 Order &amp; Licensing Data Handled via Paddle</h3>
+    <p>
+      Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle handles checkout transactions, fraud prevention, payment methods, and sales tax and VAT collection in accordance with the <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer" style="color: #0066CC;">Paddle Privacy Policy</a>.
+    </p>
+    <p>
+      When you purchase a commercial license through Paddle, Paddle securely shares minimal transactional and licensing metadata with ScutariLabs Ltd:
+    </p>
+    <ul>
+      <li>Customer and organization contact name;</li>
+      <li>Business work email address;</li>
+      <li>Company or organization name (where provided);</li>
+      <li>Billing country and postal/tax jurisdiction code;</li>
+      <li>Paddle Order ID, Transaction ID, and Subscription Status.</li>
+    </ul>
+    <p>
+      <strong>ScutariLabs Ltd never receives, accesses, processes, or stores your credit card numbers, debit card details, or bank account credentials.</strong> All sensitive payment credentials are collected and tokenized exclusively by Paddle.com on their PCI-DSS Level 1 compliant infrastructure.
+    </p>
+
+    <h3>8.3 UK GDPR Compliance &amp; Data Subject Rights</h3>
+    <p>
+      For order management, license issuance, and enterprise technical correspondence, <strong>ScutariLabs Ltd</strong> (Company No. 17615840, 128 City Road, London, EC1V 2NX, United Kingdom) acts as the Data Controller under the UK GDPR and the Data Protection Act 2018.
+    </p>
+    <ul>
+      <li><strong>Lawful Bases (UK GDPR Art. 6):</strong> Contract Performance (Art. 6(1)(b)) to issue Ed25519 commercial license keys and provide SLA support; Legal Obligation (Art. 6(1)(c)) to maintain statutory accounting and tax records; Legitimate Interests (Art. 6(1)(f)) to safeguard software integrity and authenticate enterprise licenses.</li>
+      <li><strong>Data Retention:</strong> Transactional metadata and commercial licensing contracts are retained for the active duration of the commercial license plus six (6) years in compliance with UK statutory limitation periods and HMRC tax rules.</li>
+      <li><strong>Cookies &amp; Local Storage:</strong> The main ScutariLabs website does not use tracking, advertising, or third-party profiling cookies. When initiating a purchase via the Paddle checkout overlay, strictly necessary session cookies and security tokens are deployed by Paddle.com solely to ensure fraud protection, session state, and PCI-compliant checkout processing.</li>
+      <li><strong>Your Statutory Rights:</strong> As a data subject under UK data protection law, you possess enforceable rights to request access, rectification, erasure, restriction of processing, and data portability regarding your contact and licensing data held by ScutariLabs Ltd. You also have the right to lodge a formal complaint with the UK Information Commissioner's Office (ICO) at <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" style="color: #0066CC;">ico.org.uk</a>.</li>
+      <li><strong>Contacting Our Data Protection Desk:</strong> To exercise your rights or make privacy inquiries, please contact <a href="mailto:support@scutarilabs.com" style="color: #0066CC; font-weight: 500;">support@scutarilabs.com</a>.</li>
+    </ul>
+
   </main>
 
   <footer class="site-footer">
@@ -144,11 +190,12 @@
           <li><a href="/contact.html">Contact & Support</a></li>
           <li><a href="/privacy.html">Privacy Policy</a></li>
           <li><a href="/terms.html">Terms of Service</a></li>
+          <li><a href="/refund-policy.html">Refund Policy</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <div>&copy; 2026 ScutariLabs Ltd.</div>
+      <div>&copy; 2026 ScutariLabs Ltd. All rights reserved. Registered in England &amp; Wales (Company No. 17615840)</div>
       <div>Direct Contact: <a href="mailto:support@scutarilabs.com" style="color: #0066CC;">support@scutarilabs.com</a></div>
     </div>
   </div>

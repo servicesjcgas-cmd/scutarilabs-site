@@ -15,6 +15,8 @@
 - [Offline Auto Invoice](https://scutarilabs.com/autoinvoice.html): On-device OCR and audit-compliant PDF invoice generator using local edge vision delegates with zero cloud accounting sync.
 
 ## Licensing & Statutory Disclosures
+- [Commercial Licensing & Pricing](https://scutarilabs.com/commercial-licensing.html): Standard B2B pricing grid (Indie $499/yr, Business $1,499/yr, Enterprise Custom) and dual-licensing terms with Paddle checkout.
+- [Refund Policy](https://scutarilabs.com/refund-policy.html): 14-day refund policy, Paddle Merchant of Record terms, and license key revocation policies.
 - [Terms of Service & Dual-Licensing](https://scutarilabs.com/terms.html): Software licensing boundaries governing GPLv3 (open-source non-commercial evaluation) and Commercial Royalty-Free Ed25519 offline licenses under English law.
 - [Privacy Policy](https://scutarilabs.com/privacy.html): Corporate UK GDPR data controller disclosure explaining our zero-cloud, strictly local processing architecture.
 - [Contact & Licensing Desk](https://scutarilabs.com/contact.html): Direct commercial SDK evaluation keys and statutory contact for ScutariLabs Ltd (Company No. 17615840).

@@ -6,7 +6,6 @@
   <title>Commercial SDK Licensing &amp; Pricing | ScutariLabs</title>
   <meta name="description" content="Transparent B2B commercial licensing for ScutariLabs on-device ML and security SDKs. Dual GPLv3 and commercial licenses with offline cryptographic verification.">
   <link rel="stylesheet" href="/css/main.css">
-  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 </head>
 <body>
   <nav class="site-nav">
@@ -68,7 +67,7 @@
       <div class="container">
         <div style="text-align: center; margin-bottom: 40px;">
           <p style="font-size: 0.88rem; color: var(--text-tertiary); margin: 0;">
-            All pricing listed in USD. Our online reseller Paddle.com automatically calculates local currency conversions and applicable VAT/sales taxes at checkout.
+            All pricing listed in USD. Payments and applicable sales taxes/VAT are processed securely via Stripe checkout.
           </p>
         </div>
 
@@ -102,7 +101,7 @@
               <li style="display: flex; gap: 8px;"><span>&check;</span> <span>Offline Ed25519 license key (zero runtime telemetry)</span></li>
               <li style="display: flex; gap: 8px;"><span>&check;</span> <span>12 months of SDK updates &amp; email support</span></li>
             </ul>
-            <button id="btn-buy-indie" type="button" class="btn btn-primary" style="width: 100%; text-align: center; margin-top: auto;">Buy Indie License &rarr;</button>
+            <a href="https://buy.stripe.com/9B6eVd10W3bkcZC6jv14400" class="btn btn-primary" style="width: 100%; text-align: center; margin-top: auto;">Buy Indie License &rarr;</a>
           </div>
 
 
@@ -120,7 +119,7 @@
               <li style="display: flex; gap: 8px;"><span>&check;</span> <span>Offline Ed25519 license keys</span></li>
               <li style="display: flex; gap: 8px;"><span>&check;</span> <span>Priority engineering email support &amp; security patches</span></li>
             </ul>
-            <button id="btn-buy-business" type="button" class="btn btn-primary" style="width: 100%; text-align: center; margin-top: auto;">Buy Business License &rarr;</button>
+            <a href="https://buy.stripe.com/8x200j5hc8vE4t67nz14401" class="btn btn-primary" style="width: 100%; text-align: center; margin-top: auto; background-color: var(--accent-cobalt);">Buy Business License &rarr;</a>
           </div>
 
           <!-- Card 4: Enterprise -->
@@ -143,16 +142,16 @@
     </section>
 
 
-    <!-- Merchant of Record Callout -->
+    <!-- Payment Processing & Direct Invoicing Callout -->
     <section class="section-alt" style="padding: 48px 0;">
       <div class="container">
         <div class="bento-card" style="background: #FFFFFF; max-width: 860px; margin: 0 auto; text-align: center; padding: 32px 36px;">
-          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Order Fulfillment &amp; Invoicing via Paddle.com</h3>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Direct Commercial Licensing &amp; Secure Checkout via Stripe</h3>
           <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.6;">
-            Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.
+            All commercial licenses are sold directly by ScutariLabs Ltd. Payment processing and billing are handled securely by Stripe.
           </p>
           <div style="font-size: 0.85rem; color: var(--text-tertiary);">
-            Paddle operates compliant B2B invoicing, handles EU/UK VAT and global sales tax calculation, and accepts major credit cards, Apple Pay, Google Pay, and Wire Transfer (Enterprise).
+            Stripe provides PCI-DSS Level 1 certified security, automatic B2B tax/VAT invoicing, and supports major credit cards, Apple Pay, Google Pay, and bank transfers.
           </div>
         </div>
       </div>
@@ -185,14 +184,14 @@
           <div class="bento-card" style="padding: 28px 32px;">
             <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--text-primary);">How are taxes, VAT, and invoices handled?</h3>
             <p style="font-size: 0.95rem; line-height: 1.6; margin: 0; color: var(--text-secondary);">
-              All checkout transactions are processed by Paddle.com as the Merchant of Record. Paddle automatically calculates and applies the correct local sales tax or VAT rate based on your billing address and company VAT number. Immediately upon purchase, Paddle issues a compliant B2B tax invoice and receipt for your corporate accounting records.
+              All payments are processed securely via Stripe. ScutariLabs Ltd issues compliant B2B VAT invoices and receipts immediately upon purchase, with automated sales tax and VAT calculation powered by Stripe Tax.
             </p>
           </div>
 
           <div class="bento-card" style="padding: 28px 32px;">
             <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--text-primary);">What is your refund policy?</h3>
             <p style="font-size: 0.95rem; line-height: 1.6; margin: 0; color: var(--text-secondary);">
-              All commercial license purchases are backed by a 14-day refund window administered through Paddle in accordance with Paddle's Buyer Terms. Because commercial licenses grant access to digital software assets, issuing a refund permanently revokes the associated license keys and terminates commercial distribution rights. Read our complete <a href="/refund-policy.html" style="color: #0066CC; font-weight: 500;">Refund Policy</a> for full details.
+              All commercial license purchases are backed by a 14-day refund window. Because commercial licenses grant access to digital software assets, issuing a refund permanently revokes the associated license keys and terminates commercial distribution rights. Read our complete <a href="/terms.html#refund-policy" style="color: #0066CC; font-weight: 500;">Refund Policy</a> in our Terms of Service for full details.
             </p>
           </div>
         </div>
@@ -234,7 +233,6 @@
           <li><a href="/contact.html">Contact & Support</a></li>
           <li><a href="/privacy.html">Privacy Policy</a></li>
           <li><a href="/terms.html">Terms of Service</a></li>
-          <li><a href="/refund-policy.html">Refund Policy</a></li>
         </ul>
       </div>
     </div>
@@ -246,61 +244,6 @@
 </footer>
 
 <script src="/js/nav.js"></script>
-<script>
-  // TODO_PADDLE_CONFIG: Replace with your live Paddle Client-Side Token and Price IDs
-  // Remove Paddle.Environment.set("sandbox") when switching to Production
-  const PADDLE_CONFIG = {
-    environment: "sandbox",
-    token: "REPLACE_WITH_PADDLE_CLIENT_TOKEN",
-    prices: {
-      indie: "pri_REPLACE_INDIE_ID",
-      business: "pri_REPLACE_BUSINESS_ID"
-    }
-  };
-
-  // Initialize Paddle.js
-  if (typeof Paddle !== 'undefined') {
-    if (PADDLE_CONFIG.environment === 'sandbox') {
-      Paddle.Environment.set('sandbox');
-    }
-    if (PADDLE_CONFIG.token && PADDLE_CONFIG.token !== 'REPLACE_WITH_PADDLE_CLIENT_TOKEN') {
-      Paddle.Initialize({
-        token: PADDLE_CONFIG.token
-      });
-    }
-  }
-
-  function openCheckout(priceId, tierName) {
-    if (typeof Paddle === 'undefined' || !PADDLE_CONFIG.token || PADDLE_CONFIG.token === 'REPLACE_WITH_PADDLE_CLIENT_TOKEN') {
-      window.location.href = `mailto:support@scutarilabs.com?subject=Commercial%20License%20Order%20-${encodeURIComponent(tierName)}`;
-      return;
-    }
-
-    try {
-      Paddle.Checkout.open({
-        items: [
-          {
-            priceId: priceId,
-            quantity: 1
-          }
-        ]
-      });
-    } catch (err) {
-      console.error('Paddle Checkout error:', err);
-      window.location.href = `mailto:support@scutarilabs.com?subject=Commercial%20License%20Order%20-${encodeURIComponent(tierName)}`;
-    }
-  }
-
-  document.getElementById('btn-buy-indie')?.addEventListener('click', function(e) {
-    e.preventDefault();
-    openCheckout(PADDLE_CONFIG.prices.indie, 'Indie Startup License ($499/yr)');
-  });
-
-  document.getElementById('btn-buy-business')?.addEventListener('click', function(e) {
-    e.preventDefault();
-    openCheckout(PADDLE_CONFIG.prices.business, 'Growth Business License ($1,499/yr)');
-  });
-</script>
 </body>
 </html>
 

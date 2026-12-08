@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScutariLabs | How Multi-Senaor Fusion Detects Hidden Cameras In 60 Seconds</title>
+  <meta name="description" content="Technical research and updates on zero-cloud mobile security and on-device AI by ScutariLabs.">
+  <link rel="stylesheet" href="/css/main.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How Multi-Senaor Fusion Detects Hidden Cameras In 60 Seconds",
+  "datePublished": "",
+  "author": {
+    "@type": "Organization",
+    "name": "ScutariLabs Ltd",
+    "url": "https://scutarilabs.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ScutariLabs Ltd",
+    "url": "https://scutarilabs.com/"
+  },
+  "description": "Technical research and updates on zero-cloud mobile security and on-device AI by ScutariLabs."
+}
+</script>
+</head>
+<body>
+  <!-- Sticky Glassmorphic Top Navigation -->
+  <nav class="site-nav">
+  <div class="container nav-wrapper">
+    <a href="/" class="brand-link">
+      <svg class="brand-logo-icon w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <span>ScutariLabs</span>
+    </a>
+    <div class="nav-desktop">
+      <ul class="nav-links-list">
+        <li class="nav-item"><a href="/#apps">Apps</a></li>
+        <li class="nav-item"><a href="/sdk.html">SDKs</a></li>
+        <li class="nav-item"><a href="/#architecture">Architecture</a></li>
+        <li class="nav-item"><a href="/blog.html">Blog</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/commercial-licensing.html" class="btn btn-secondary btn-sm">Commercial Licensing</a>
+      </div>
+    </div>
+    <button class="mobile-toggle" aria-label="Toggle navigation" type="button">
+      <svg class="w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="mobile-menu-drawer">
+    <ul class="mobile-menu-list">
+      <li><a href="/#apps">Apps</a></li>
+      <li><a href="/sdk.html">SDKs</a></li>
+      <li><a href="/#architecture">Architecture</a></li>
+      <li><a href="/blog.html">Blog</a></li>
+    </ul>
+    <a href="/commercial-licensing.html" class="btn btn-secondary" style="width: 100%; text-align: center;">Commercial Licensing</a>
+  </div>
+</nav>
+
+  <main class="container prose" style="padding-top: 64px; padding-bottom: 96px; max-width: 860px;">
+    <div style="text-align: center; margin-bottom: 48px; border-bottom: 1px solid var(--border-hairline); padding-bottom: 32px;">
+      <div class="hero-pill" style="margin-bottom: 16px;">
+        <span class="hero-pill-dot"></span>
+        <span>Security & Architecture Research</span>
+      </div>
+      <h1 style="font-size: clamp(2rem, 4.2vw, 3.2rem); margin-top: 8px; margin-bottom: 16px; line-height: 1.15;">How Multi-Senaor Fusion Detects Hidden Cameras In 60 Seconds</h1>
+      <div style="font-size: 0.95rem; color: #0066CC; font-weight: 500;"></div>
+    </div>
+
+    <div>
+      <h1>How Multi-Sensor Fusion Detects Hidden Cameras in 60 Seconds</h1>
+<p>If you have ever downloaded a hidden-camera detector app before checking into a short-term rental, you already know how the story ends. You wave your phone near a wall, the magnetometer screams at a steel stud, the Wi-Fi scanner flags the neighbor’s smart thermostat, and five minutes later you are left more paranoid—and no more informed—than when you started.</p>
+<p>Single-sensor bug-sweeping apps fail because they rely on noisy proxies. Every modern hotel room or apartment is packed with ferrous metal, Bluetooth peripherals, and reflective glass. Treating any one of those signals as proof of a covert camera guarantees an unusable false-positive rate.</p>
+<p>As we wrap up final testing on <strong>RoomClear</strong>, we built the app around a different premise: a hidden camera rarely leaves a single unmistakable signature, but it almost always leaves a <em>corroborated</em> one. By fusing three independent hardware streams in real time—entirely on-device and in volatile RAM—RoomClear turns a 60-second room sweep into an actionable, low-noise security check.</p>
+<hr />
+<h2>Why Single-Sensor Sweeps Break Down</h2>
+<p>Covert recording hardware has evolved faster than consumer detection tools. Modern pinhole cameras are often battery-powered, record locally to microSD cards, and sit inside everyday enclosures like USB chargers, smoke detectors, or alarm clocks. That breaks the classic single-method approaches:</p>
+<ul>
+<li><strong>Wi-Fi and network scanners</strong> only see devices connected to the same local subnet. An offline SD-card camera or a device on a segregated guest VLAN is completely invisible.</li>
+<li><strong>Standalone magnetometer sweeps</strong> cannot distinguish the tiny electromagnetic signature of a hidden PCB and lens coil from a speaker magnet, drywall screw, or electrical conduit.</li>
+<li><strong>Basic camera-flash "glint" detectors</strong> light up every shiny screw head, mirror edge, and glossy plastic bezel in the room, forcing the user to manually inspect dozens of false reflections.</li>
+</ul>
+<p>Solving this isn't about cranking up the sensitivity of one sensor. It is about demanding agreement across multiple physical domains.</p>
+<hr />
+<h2>Inside RoomClear’s Three-Layer Fusion Pipeline</h2>
+<p><img alt="RoomClear Multi-Sensor Fusion Pipeline Architecture" src="/assets/images/roomclear-fusion-pipeline.jpg" /></p>
+<p>Rather than running three separate mini-tools behind different tabs, RoomClear ingests sensor telemetry concurrently and correlates anomalies over a rolling 60-second sweep window.</p>
+<h3>1. Calibrated Magnetometer Anomaly Mapping</h3>
+<p>Raw triaxial magnetometer readings fluctuate wildly depending on building structure and device orientation. RoomClear first establishes a local ambient baseline as you begin the sweep, then tracks sharp, localized microtesla (µT) gradients rather than absolute field strength.</p>
+<p>By isolating tight spatial spikes—the kind produced by miniature power-regulation circuitry, voice coils, and shielded camera modules—the engine filters out broad structural interference like rebar or metal bed frames.</p>
+<h3>2. High-Frequency Optical Lens Strobe Reflections</h3>
+<p>Camera lenses are designed to focus light onto an image sensor, which creates a distinct retro-reflective signature when hit at the right angle. Standard glossy surfaces scatter light as the phone moves; optical glass returns a tight, persistent pinpoint reflection.</p>
+<p>RoomClear pulses the device’s illumination in sync with high-frame-rate capture, comparing consecutive frames to separate static specular glare (like chrome fixtures or window reflections) from true optical-cavity returns.</p>
+<h3>3. On-Device BLE Bloom Filters</h3>
+<p>Even when a covert camera does not broadcast an open Wi-Fi SSID, many modern units expose Bluetooth Low Energy (BLE) advertisement packets during pairing, standby, or low-power wake cycles.</p>
+<p>To flag suspicious hardware profiles without querying a cloud database—or storing a log of every innocent device in the building—RoomClear checks incoming BLE advertisement frames against a compact, local Bloom filter of known covert chipset signatures and anomalous manufacturer payloads. Lookups happen in microseconds with a tiny memory footprint and zero outbound network calls.</p>
+<hr />
+<h2>Turning Raw Signals into a 60-Second Verdict</h2>
+<p>The real accuracy gain happens in the fusion layer. Each sensor stream outputs a time-stamped confidence vector rather than a binary alarm:</p>
+<ul>
+<li>A <strong>magnetometer spike alone</strong> near a wall outlet registers as low-priority background noise.</li>
+<li>A <strong>magnetometer spike paired with a localized optical return</strong> at the exact same scan position elevates immediately to a high-confidence inspection target.</li>
+<li>A <strong>BLE signature match</strong> narrows the search radius before you even sweep the perimeter, telling you whether active wireless hardware is present in the room.</li>
+</ul>
+<p>By weighting spatial and temporal overlap across all three feeds, RoomClear cuts out the false alarms that make users give up halfway through a sweep. In internal testing, this multi-modal approach lets someone scan a standard hotel room or rental bedroom in roughly 60 seconds—focusing attention only on objects that trip multiple physical checks.</p>
+<hr />
+<h2>Zero-Cloud Privacy, Even While You Scan</h2>
+<p>A privacy tool that uploads video frames of your hotel room or logs nearby Bluetooth identifiers to a remote server defeats its own purpose.</p>
+<p>Like every product built at ScutariLabs, RoomClear runs completely air-gapped. Optical frames, magnetometer vectors, and BLE payloads are processed strictly in volatile RAM and discarded the moment the sweep ends. Nothing is written to disk, nothing phones home for "cloud verification," and the app works identically on airplane mode.</p>
+<p>RoomClear is in its final stretch of pre-release testing. If you want to follow the rollout—or you are building privacy-critical mobile software and want to see how our underlying sensor and edge-processing primitives work—keep an eye on our upcoming release notes.</p>
+<div style="margin: 32px 0;">
+  <a href="https://play.google.com/store/apps/details?id=com.scutarilabs.travelsafeai" target="_blank" rel="noopener noreferrer" aria-label="Get Travel Safe AI on Google Play" style="display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px; background-color: #181818; border-radius: 9999px; text-decoration: none; transition: background-color 0.2s ease;" onmouseover="this.style.backgroundColor='#2a2a2a'" onmouseout="this.style.backgroundColor='#181818'">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" style="display: block; flex-shrink: 0;">
+      <path d="M6 4l15 8-15 8V4z"/>
+    </svg>
+    <span style="display: flex; flex-direction: column; text-align: left; line-height: 1.1;">
+      <span style="font-size: 11px; color: #cccccc; letter-spacing: 0.05em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-transform: uppercase;">GET IT ON</span>
+      <span style="font-size: 19px; color: #ffffff; font-weight: 700; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.15;">Google Play</span>
+    </span>
+  </a>
+</div>
+
+    </div>
+  </main>
+
+  <!-- Minimalist 4-Column Apple-Style Footer -->
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h4>ScutariLabs Ltd</h4>
+        <p>Air-gapped mobile applications and on-device machine intelligence. Zero cloud servers, zero analytics, strictly local execution.</p>
+        <p style="font-size: 0.8rem; color: #86868B;">
+          ScutariLabs Ltd | Company No. 17615840 (Registered in England and Wales) | Registered Office: 128 City Road, London, EC1V 2NX, United Kingdom
+        </p>
+      </div>
+      <div class="footer-col">
+        <h5>Applications</h5>
+        <ul class="footer-links-list">
+          <li><a href="/travelsafe.html">Travel Safe AI</a></li>
+          <li><a href="/roomclear.html">RoomClear</a></li>
+          <li><a href="/stillnet.html">Stillnet</a></li>
+          <li><a href="/autoinvoice.html">Offline Auto Invoice</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Developer SDKs</h5>
+        <ul class="footer-links-list">
+          <li><a href="/sdk.html">ScutariLabs SDK (B2B)</a></li>
+          <li><a href="/sdk/scutaricore/">ScutariCore SDK</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company & Legal</h5>
+        <ul class="footer-links-list">
+          <li><a href="/blog.html">Research Blog</a></li>
+          <li><a href="/contact.html">Contact & Support</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 ScutariLabs Ltd. All rights reserved. Registered in England &amp; Wales (Company No. 17615840)</div>
+      <div>Direct Contact: <a href="mailto:support@scutarilabs.com" style="color: #0066CC;">support@scutarilabs.com</a></div>
+    </div>
+  </div>
+</footer>
+<script src="/js/nav.js"></script>
+</body>
+</html>

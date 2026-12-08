@@ -1,5 +1,5 @@
 ---
-title: "How Multi-Senaor Fusion Detects Hidden Cameras In 60 Seconds"
+title: "How Multi-Sensor Fusion Detects Hidden Cameras In 60 Seconds"
 date: 2026-12-08
 ---
 

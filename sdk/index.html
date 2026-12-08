@@ -437,19 +437,20 @@
         </div>
 
         <div class="inquiry-card">
-          <form id="sdkInquiryForm" onsubmit="handleInquirySubmit(event)">
+          <form id="sdkInquiryForm" action="https://formsubmit.co/support@scutarilabs.com" method="POST">
+            <input type="hidden" name="_subject" value="New ScutariLabs SDK Commercial Inquiry">
             <div class="form-grid">
               <div class="form-group">
                 <label class="form-label" for="inq_name">Your Name</label>
-                <input class="form-input" type="text" id="inq_name" required placeholder="Alex Turner">
+                <input class="form-input" type="text" id="inq_name" name="name" required placeholder="Alex Turner">
               </div>
               <div class="form-group">
                 <label class="form-label" for="inq_email">Work Email</label>
-                <input class="form-input" type="email" id="inq_email" required placeholder="alex@company.com">
+                <input class="form-input" type="email" id="inq_email" name="email" required placeholder="alex@company.com">
               </div>
               <div class="form-group">
                 <label class="form-label" for="inq_platform">Target Platform</label>
-                <select class="form-select" id="inq_platform">
+                <select class="form-select" id="inq_platform" name="platform">
                   <option value="Flutter (Android & iOS)">Flutter (Android &amp; iOS)</option>
                   <option value="Native Android (Kotlin/Java)">Native Android (Kotlin/Java)</option>
                   <option value="Native iOS (Swift)">Native iOS (Swift)</option>
@@ -458,7 +459,7 @@
               </div>
               <div class="form-group">
                 <label class="form-label" for="inq_devices">Estimated Active Devices</label>
-                <select class="form-select" id="inq_devices">
+                <select class="form-select" id="inq_devices" name="estimated_devices">
                   <option value="< 10,000">&lt; 10,000 devices</option>
                   <option value="10,000 - 100,000">10,000 &ndash; 100,000 devices</option>
                   <option value="100,000 - 1,000,000">100,000 &ndash; 1,000,000 devices</option>
@@ -467,7 +468,7 @@
               </div>
               <div class="form-group full-width">
                 <label class="form-label" for="inq_usecase">Target Use Case &amp; Requirements</label>
-                <textarea class="form-textarea" id="inq_usecase" rows="4" required placeholder="Tell us about your audio/sensor monitoring requirements, target device tiers, and whether you require Scutari Audio Core or ScutariCore foundation..."></textarea>
+                <textarea class="form-textarea" id="inq_usecase" name="use_case_requirements" rows="4" required placeholder="Tell us about your audio/sensor monitoring requirements, target device tiers, and whether you require Scutari Audio Core or ScutariCore foundation..."></textarea>
               </div>
             </div>
 
@@ -536,27 +537,6 @@
         setTimeout(() => this.textContent = 'COPY', 2000);
       });
     });
-
-    function handleInquirySubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('inq_name').value;
-      const email = document.getElementById('inq_email').value;
-      const platform = document.getElementById('inq_platform').value;
-      const devices = document.getElementById('inq_devices').value;
-      const usecase = document.getElementById('inq_usecase').value;
-
-      const subject = encodeURIComponent('Commercial SDK Inquiry: ' + name);
-      const body = encodeURIComponent(
-        'Commercial SDK Licensing Inquiry\n\n' +
-        'Name: ' + name + '\n' +
-        'Work Email: ' + email + '\n' +
-        'Platform: ' + platform + '\n' +
-        'Estimated Devices: ' + devices + '\n\n' +
-        'Use Case & Requirements:\n' + usecase
-      );
-
-      window.location.href = 'mailto:support@scutarilabs.com?subject=' + subject + '&body=' + body;
-    }
   </script>
 </body>
 </html>

@@ -8,7 +8,7 @@ os.makedirs('blog', exist_ok=True)
 with open('blog_template.html', 'r', encoding='utf-8') as f:
     template = f.read()
 
-GPLAY_BUTTON_HTML = """
+ARTICLE_CTA_HTML = """
 <div style="margin: 32px 0;">
   <a href="https://play.google.com/store/apps/details?id=com.scutarilabs.travelsafeai" target="_blank" rel="noopener noreferrer" aria-label="Get Travel Safe AI on Google Play" style="display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px; background-color: #181818; border-radius: 9999px; text-decoration: none; transition: background-color 0.2s ease;" onmouseover="this.style.backgroundColor='#2a2a2a'" onmouseout="this.style.backgroundColor='#181818'">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" style="display: block; flex-shrink: 0;">
@@ -19,6 +19,17 @@ GPLAY_BUTTON_HTML = """
       <span style="font-size: 19px; color: #ffffff; font-weight: 700; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.15;">Google Play</span>
     </span>
   </a>
+</div>
+
+<div class="bento-card" style="margin-top: 40px; padding: 32px; background: #FFFFFF; border: 1px solid var(--border-hairline);">
+  <h3 style="font-size: 1.25rem; margin-bottom: 8px; color: var(--text-primary);">Explore ScutariLabs</h3>
+  <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">
+    Air-gapped mobile applications and on-device machine intelligence SDKs engineered for absolute privacy. Zero cloud telemetry, volatile RAM processing.
+  </p>
+  <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+    <a href="/#apps" class="btn btn-outline btn-sm">Explore Travel Safe AI &amp; RoomClear &rarr;</a>
+    <a href="/sdk.html" class="btn btn-primary btn-sm">Building a privacy-first Flutter app? Explore ScutariLabs SDKs &rarr;</a>
+  </div>
 </div>
 """
 
@@ -67,7 +78,7 @@ for filename in os.listdir('blog_content'):
 }}
 </script>"""
 
-        final_html = template.replace('{{TITLE}}', title).replace('{{DATE}}', date).replace('{{DESCRIPTION}}', description).replace('{{SCHEMA_JSON}}', schema_json).replace('{{CONTENT}}', html_content + GPLAY_BUTTON_HTML)
+        final_html = template.replace('{{TITLE}}', title).replace('{{DATE}}', date).replace('{{DESCRIPTION}}', description).replace('{{SCHEMA_JSON}}', schema_json).replace('{{CONTENT}}', html_content).replace('{{ARTICLE_CTA}}', ARTICLE_CTA_HTML)
 
         out_name = filename.replace('.md', '.html')
         with open(f'blog/{out_name}', 'w', encoding='utf-8') as f:
@@ -93,7 +104,7 @@ blog_index_schema = """<script type="application/ld+json">
 }
 </script>"""
 
-index_html = template.replace('{{TITLE}}', 'Research & Engineering Publications').replace('{{DATE}}', 'All Articles').replace('{{DESCRIPTION}}', 'Technical research publications on on-device machine intelligence, air-gapped security, and offline edge computing by ScutariLabs.').replace('{{SCHEMA_JSON}}', blog_index_schema)
+index_html = template.replace('{{TITLE}}', 'Research & Engineering Publications').replace('{{DATE}}', 'All Articles').replace('{{DESCRIPTION}}', 'Technical research publications on on-device machine intelligence, air-gapped security, and offline edge computing by ScutariLabs.').replace('{{SCHEMA_JSON}}', blog_index_schema).replace('{{ARTICLE_CTA}}', '')
 cards_html = '<div style="display: flex; flex-direction: column; gap: 20px; margin-top: 24px;">'
 for post in post_links:
     cards_html += f'''<a href="{post["url"]}" class="bento-card" style="padding: 24px 28px; text-decoration: none; color: inherit; background: #FFFFFF;">

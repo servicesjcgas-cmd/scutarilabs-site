@@ -10,8 +10,6 @@
 ## Consumer & Utility Applications
 - [Travel Safe AI](https://scutarilabs.com/travelsafe.html): Offline acoustic threat detection and stealth earbud safety alerts for solo travelers, verified 100% offline with zero cloud telemetry.
 - [RoomClear](https://scutarilabs.com/roomclear.html): Tactical counter-surveillance bug-sweeping application detecting hidden lenses, ultrasonic beacons, and rogue BLE trackers in volatile RAM.
-- [Stillnet](https://scutarilabs.com/stillnet.html): Air-gapped local area network vulnerability scanner and active threat countermeasure utility.
-- [Offline Auto Invoice](https://scutarilabs.com/autoinvoice.html): On-device OCR and audit-compliant PDF invoice generator using local edge vision delegates with zero cloud accounting sync.
 
 ## Licensing & Statutory Disclosures
 - [Commercial Licensing & Pricing](https://scutarilabs.com/commercial-licensing.html): Standard B2B pricing grid (Indie £499/yr, Business £1,499/yr, Enterprise from £3,500/yr) and dual-licensing terms with Stripe checkout.

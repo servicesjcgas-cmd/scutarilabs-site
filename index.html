@@ -122,11 +122,48 @@
     </div>
   </div>
 </header>
+  <!-- Audience Split (Two-Track Entry) -->
+  <section class="section-audience" style="padding: 48px 0; background: var(--bg-primary); border-bottom: 1px solid var(--border-hairline);">
+    <div class="container">
+      <div class="bento-grid">
+        <!-- Track A: For Engineering Teams -->
+        <div class="bento-card" style="padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between; background: var(--bg-secondary);">
+          <div>
+            <span class="badge badge-dev" style="margin-bottom: 14px; align-self: flex-start;"><span class="badge-dot"></span> For Engineering Teams</span>
+            <h2 style="font-size: 1.35rem; margin-bottom: 10px; color: var(--text-primary);">B2B Flutter SDKs</h2>
+            <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px;">
+              Zero-cloud inference, ADPF thermal governing, and offline Ed25519 licensing with ScutariCore &amp; Scutari Audio Core.
+            </p>
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="/sdk.html" class="btn btn-primary btn-sm">Explore SDKs &rarr;</a>
+            <a href="/commercial-licensing.html" class="btn btn-outline btn-sm">Commercial Licensing &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Track B: For Individuals -->
+        <div class="bento-card" style="padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between; background: var(--bg-secondary);">
+          <div>
+            <span class="badge badge-live" style="margin-bottom: 14px; align-self: flex-start;"><span class="badge-dot"></span> For Individuals</span>
+            <h2 style="font-size: 1.35rem; margin-bottom: 10px; color: var(--text-primary);">Offline Privacy Apps</h2>
+            <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px;">
+              100% offline personal safety and room privacy apps for Android with zero accounts, zero analytics, and zero data leakage.
+            </p>
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="#apps" class="btn btn-outline btn-sm">Explore Android Apps &darr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
   <section id="apps" class="section-alt">
   <div class="container">
     <div class="section-header">
-      <h2>Applications engineered for high-risk operators.</h2>
-      <p>Purpose-built software tools that deliver institutional-grade safety without data harvesting.</p>
+      <h2>Offline privacy apps built for everyday peace of mind.</h2>
+      <p>Personal safety and room privacy tools running 100% on your device with zero data collection.</p>
     </div>
 
     <div class="bento-grid">
@@ -140,8 +177,8 @@
           <span class="badge badge-live"><span class="badge-dot"></span> Live on Android</span>
         </div>
         <h3>Travel Safe AI</h3>
-        <div class="tagline">Personal Acoustic Guardian & Earbud Alerts</div>
-        <p class="desc">Offline acoustic threat detection and local audio classification for solo travelers. Whispers alerts directly into connected Bluetooth earbuds with zero telemetry.</p>
+        <div class="tagline">Personal Acoustic Guardian &amp; Earbud Alerts</div>
+        <p class="desc">Detects acoustic threats completely offline and alerts you quietly through your Bluetooth earbuds—no account, no cloud, no tracking.</p>
         <div class="bento-actions">
           <a href="/travelsafe.html" class="btn btn-outline btn-sm">View App &rarr;</a>
           <a href="https://play.google.com/store/apps/details?id=com.scutarilabs.travelsafeai" target="_blank" rel="noopener noreferrer" class="btn-playstore">
@@ -163,47 +200,25 @@
               <circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/>
             </svg>
           </div>
-          <span class="badge badge-beta"><span class="badge-dot"></span> In Testing</span>
+          <!-- LAUNCH FLIP: Change badge to "Live on Android" and add Google Play URL -->
+          <span class="badge badge-beta"><span class="badge-dot"></span> Launching Soon</span>
         </div>
         <h3>RoomClear</h3>
-        <div class="tagline">Tactical Counter-Surveillance & Bug-Sweeping</div>
-        <p class="desc">Detect hidden cameras in hotels and rentals in 60 seconds. Cross-references magnetometer spikes, high-frequency optical lens strobe reflections, and BLE bloom filters.</p>
+        <div class="tagline">Tactical Counter-Surveillance &amp; Bug-Sweeping</div>
+        <p class="desc">Scan hotel rooms and rentals for hidden cameras and trackers in 60 seconds—completely offline using your phone's built-in sensors.</p>
         <div class="bento-actions">
           <a href="/roomclear.html" class="btn btn-outline btn-sm">View App &rarr;</a>
-        </div>
-      </div>
-
-      <div class="bento-card">
-        <div class="bento-card-top">
-          <div class="app-icon-badge">
-            <svg class="w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+          <!-- LAUNCH FLIP: Uncomment Google Play button when live
+          <a href="https://play.google.com/store/apps/details?id=com.scutarilabs.roomclear" target="_blank" rel="noopener noreferrer" class="btn-playstore">
+            <svg class="btn-playstore-icon w-5" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 20.5v-17c0-.55.45-1 1-1 .2 0 .38.07.53.18l12.43 8.32a.98.98 0 0 1 0 1.64L4.53 20.97c-.15.11-.33.18-.53.18-.55 0-1-.45-1-1z"/>
             </svg>
-          </div>
-          <span class="badge badge-dev"><span class="badge-dot"></span> In Development</span>
-        </div>
-        <h3>Stillnet</h3>
-        <div class="tagline">Air-Gapped LAN Security Vanguard</div>
-        <p class="desc">100% offline local network vulnerability scanner and active countermeasure utility. Rapidly maps local topologies and checks for malicious nodes without harvesting logs.</p>
-        <div class="bento-actions">
-          <a href="/stillnet.html" class="btn btn-outline btn-sm">View App &rarr;</a>
-        </div>
-      </div>
-
-      <div class="bento-card">
-        <div class="bento-card-top">
-          <div class="app-icon-badge">
-            <svg class="w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
-            </svg>
-          </div>
-          <span class="badge badge-dev"><span class="badge-dot"></span> In Development</span>
-        </div>
-        <h3>Offline Auto Invoice</h3>
-        <div class="tagline">On-Device OCR & PDF Invoicing</div>
-        <p class="desc">Instantly transform receipts into audit-compliant PDF invoices using local edge vision delegates. Zero financial data is ever transmitted to cloud accounting APIs.</p>
-        <div class="bento-actions">
-          <a href="/autoinvoice.html" class="btn btn-outline btn-sm">View App &rarr;</a>
+            <div>
+              <span class="btn-playstore-sub">GET IT ON</span>
+              <span class="btn-playstore-main">Google Play</span>
+            </div>
+          </a>
+          -->
         </div>
       </div>
     </div>
@@ -337,8 +352,6 @@
         <ul class="footer-links-list">
           <li><a href="/travelsafe.html">Travel Safe AI</a></li>
           <li><a href="/roomclear.html">RoomClear</a></li>
-          <li><a href="/stillnet.html">Stillnet</a></li>
-          <li><a href="/autoinvoice.html">Offline Auto Invoice</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -352,7 +365,6 @@
         <h5>Company & Legal</h5>
         <ul class="footer-links-list">
           <li><a href="/blog.html">Research Blog</a></li>
-          <li><a href="/studio/">Studio (Ops &amp; Technical)</a></li>
           <li><a href="/contact.html">Contact & Support</a></li>
           <li><a href="/privacy.html">Privacy Policy</a></li>
           <li><a href="/terms.html">Terms of Service</a></li>

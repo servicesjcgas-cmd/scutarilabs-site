@@ -156,17 +156,9 @@ ScutariLabs SDKs are distributed under a transparent dual-licensing framework go
 - **Privacy Architecture:** 100% on-device processing; airplane mode verified; zero accounts or logins required.
 
 ### RoomClear (`/roomclear.html`)
-- **Status:** In Testing.
+- **Status:** Launching Soon.
 - **Core Functionality:** Tactical counter-surveillance tool detecting hidden cameras and bugging hardware in rentals, hotels, and meeting rooms.
 - **Sensing Primitives:** Magnetometer anomalies, optical lens retro-reflections, ultrasonic FFT beacons (18kHz–22kHz), and BLE tracker Bloom filters.
-
-### Stillnet (`/stillnet.html`)
-- **Status:** In Development.
-- **Core Functionality:** Air-gapped local area network security vanguard. Identifies open ports, suspicious nodes, and MITM traps on local Wi-Fi subnets without sending topology logs off the handset.
-
-### Offline Auto Invoice (`/autoinvoice.html`)
-- **Status:** In Development.
-- **Core Functionality:** Zero-cloud receipt OCR and audit-compliant PDF invoice generator running on local edge vision delegates.
 
 ---
 
@@ -177,4 +169,5 @@ ScutariLabs SDKs are distributed under a transparent dual-licensing framework go
 - **Registered Office:** 128 City Road, London, EC1V 2NX, United Kingdom
 - **Official Website:** https://scutarilabs.com
 - **Public Code Repositories:** https://github.com/ScutariLabs
-- **Commercial & Legal Desk:** support@scutarilabs.com
+- **Commercial & Legal Desk:** admin@scutarilabs.com
+- **Technical & App Support Desk:** support@scutarilabs.com

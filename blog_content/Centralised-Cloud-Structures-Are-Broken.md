@@ -52,7 +52,6 @@ Zero-cloud architecture isn't a theoretical whitepaper—it powers our entire su
 
 * **Travel Safe AI:** Runs offline acoustic threat detection and earbud translation directly on your device—meaning your microphone feed never touches a remote server.
 * **RoomClear:** Performs tactical bug-sweeping and hidden camera detection using local hardware sensors, with zero cloud uploads of your physical environment.
-* **Stillnet:** Operates as a 100% offline local network vulnerability scanner and active threat countermeasure utility, auditing hostile networks without broadcasting your findings back to a central server.
 
 ## Security Is an Architecture, Not a Press Release
 
@@ -60,4 +59,4 @@ After every major breach, organizations publish the same boilerplate statement: 
 
 The late-2026 surge in cyberattacks is a clear signal to developers, enterprises, and everyday users alike: **data minimization is no longer enough—we need data elimination.** By keeping computation strictly on the edge and leaving the cloud out of the equation, the ScutariLabs SDK delivers security that doesn't rely on trust, third-party vendors, or hoping the next firewall patch lands in time.
 
-Ready to experience security that never leaves your device? Explore the **ScutariLabs** suite—including **Travel Safe AI**, **RoomClear**, and **Stillnet**—at [ScutariLabs.com](https://scutarilabs.com).
+Ready to experience security that never leaves your device? Explore the **ScutariLabs** suite—including **Travel Safe AI** and **RoomClear**—at [ScutariLabs.com](https://scutarilabs.com).

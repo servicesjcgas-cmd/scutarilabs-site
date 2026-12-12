@@ -168,6 +168,7 @@ ScutariLabs SDKs are distributed under a transparent dual-licensing framework go
 - **Company Registration Number:** 17615840 (Registered in England and Wales)
 - **Registered Office:** 128 City Road, London, EC1V 2NX, United Kingdom
 - **Official Website:** https://scutarilabs.com
+- **Security & Trust Center:** https://scutarilabs.com/security
 - **Public Code Repositories:** https://github.com/ScutariLabs
 - **Commercial & Legal Desk:** admin@scutarilabs.com
 - **Technical & App Support Desk:** support@scutarilabs.com

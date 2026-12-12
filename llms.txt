@@ -12,6 +12,7 @@
 - [RoomClear](https://scutarilabs.com/roomclear.html): Tactical counter-surveillance bug-sweeping application detecting hidden lenses, ultrasonic beacons, and rogue BLE trackers in volatile RAM.
 
 ## Licensing & Statutory Disclosures
+- [Security & Trust Center](https://scutarilabs.com/security): Enterprise security architecture, zero outbound telemetry, volatile RAM sandboxing, permission minimization matrix, UK GDPR alignment, and independent verification checklist.
 - [Commercial Licensing & Pricing](https://scutarilabs.com/commercial-licensing.html): Standard B2B pricing grid (Indie £499/yr, Business £1,499/yr, Enterprise from £3,500/yr) and dual-licensing terms with Stripe checkout.
 - [Terms of Service & Refund Policy](https://scutarilabs.com/terms.html): Software licensing boundaries governing GPLv3 (open-source non-commercial evaluation), Commercial Royalty-Free Ed25519 offline licenses, and 14-day refund policy under English law.
 - [Privacy Policy](https://scutarilabs.com/privacy.html): Corporate UK GDPR data controller disclosure explaining our zero-cloud, strictly local processing architecture.

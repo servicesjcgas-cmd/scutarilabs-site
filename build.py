@@ -125,6 +125,8 @@ print("Built: blog.html (Apple Card Index page)")
 PROTECTED_STATIC_ROUTES = [
     'studio/index.html',
     'css/studio.css',
+    'security/index.html',
+    'security.html',
 ]
 
 for route in PROTECTED_STATIC_ROUTES:

@@ -5,6 +5,8 @@ import subprocess
 PROTECTED_PATHS = [
     'studio/index.html',
     'css/studio.css',
+    'security/index.html',
+    'security.html',
 ]
 
 def verify_protected_paths():

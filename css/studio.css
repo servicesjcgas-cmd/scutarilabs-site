@@ -457,6 +457,21 @@ body.studio-body {
   margin-top: auto;
 }
 
+.studio-package-sublink {
+  display: block;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--studio-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: 12px;
+  transition: var(--studio-transition);
+}
+
+.studio-package-sublink:hover {
+  color: var(--studio-accent);
+}
+
 
 
 /* ==========================================================================

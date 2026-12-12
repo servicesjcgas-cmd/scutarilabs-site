@@ -7,6 +7,8 @@ PROTECTED_PATHS = [
     'css/studio.css',
     'security/index.html',
     'security.html',
+    'portfolio/index.html',
+    'css/portfolio.css',
 ]
 
 def verify_protected_paths():

@@ -1,0 +1,1200 @@
+/* ==========================================================================
+   Stefan Carrington — Creative Technologist & Rapid Prototyper Portfolio
+   Bright, Minimalist, Apple-Inspired Editorial Aesthetic
+   Zero Heavy JS Frameworks • 100% Responsive • Maximum Craft & Legibility
+   ========================================================================== */
+
+:root {
+  --pf-bg: #FFFFFF;
+  --pf-bg-alt: #F5F5F7;
+  --pf-card: #FFFFFF;
+  --pf-border: #E5E5E7;
+  --pf-border-hairline: rgba(0, 0, 0, 0.08);
+
+  --pf-ink: #1D1D1F;
+  --pf-secondary: #6E6E73;
+  --pf-tertiary: #86868B;
+
+  --pf-blue: #0066CC;
+  --pf-blue-hover: #0077ED;
+  --pf-emerald: #10B981;
+  --pf-emerald-bg: #E8F5E9;
+  --pf-emerald-text: #1B5E20;
+
+  --pf-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --pf-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --pf-max-w: 1120px;
+  --pf-max-w-hero: 740px;
+  --pf-radius-sm: 8px;
+  --pf-radius-md: 14px;
+  --pf-radius-lg: 20px;
+  --pf-radius-xl: 32px;
+  --pf-radius-pill: 9999px;
+
+  --pf-shadow-subtle: 0 2px 10px rgba(0, 0, 0, 0.03);
+  --pf-shadow-card: 0 4px 24px rgba(0, 0, 0, 0.04);
+  --pf-shadow-phone: 0 20px 48px -12px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.05);
+
+  --pf-transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Global Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--pf-bg);
+  color: var(--pf-ink);
+  font-family: var(--pf-font-sans);
+  line-height: 1.5;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.portfolio-body {
+  background-color: var(--pf-bg);
+  color: var(--pf-ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  padding-top: 68px;
+}
+
+/* Layout Containers */
+.pf-container {
+  width: 100%;
+  max-width: var(--pf-max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.pf-container-hero {
+  width: 100%;
+  max-width: var(--pf-max-w-hero);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Typography Base */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--pf-ink);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+p {
+  color: var(--pf-secondary);
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--pf-transition);
+}
+
+/* Section Spacing */
+.pf-section {
+  padding: 104px 0;
+  position: relative;
+  scroll-margin-top: 68px;
+}
+
+.pf-section-band {
+  background-color: var(--pf-bg-alt);
+  border-top: 1px solid var(--pf-border);
+  border-bottom: 1px solid var(--pf-border);
+}
+
+.pf-section-divider {
+  height: 1px;
+  background-color: var(--pf-border);
+  width: 100%;
+  margin: 0;
+}
+
+/* Eyebrows & Badges */
+.pf-eyebrow {
+  display: inline-block;
+  font-family: var(--pf-font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--pf-blue);
+  margin-bottom: 14px;
+}
+
+.pf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-family: var(--pf-font-mono);
+  border-radius: var(--pf-radius-pill);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.pf-badge-live {
+  background-color: var(--pf-emerald-bg);
+  color: var(--pf-emerald-text);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.pf-badge-build {
+  background-color: #EEF2F6;
+  color: #1E293B;
+  border: 1px solid #CBD5E1;
+}
+
+.pf-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+  animation: pf-pulse 2.2s infinite;
+}
+
+@keyframes pf-pulse {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Buttons */
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: var(--pf-radius-pill);
+  border: 1px solid var(--pf-border);
+  background-color: #FFFFFF;
+
+/* ==========================================================================
+   Minimal Top Navigation Bar (Fixed / Frosted Glass)
+   ========================================================================== */
+.pf-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 68px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--pf-border);
+  display: flex;
+  align-items: center;
+}
+
+.pf-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.pf-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pf-nav-back {
+  font-size: 0.84rem;
+  color: var(--pf-secondary);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--pf-radius-pill);
+  background: var(--pf-bg-alt);
+  border: 1px solid var(--pf-border);
+}
+
+.pf-nav-back:hover {
+  color: var(--pf-ink);
+  background: #EBEBED;
+}
+
+.pf-nav-author {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--pf-ink);
+}
+
+.pf-nav-role {
+  font-size: 0.78rem;
+  font-family: var(--pf-font-mono);
+  color: var(--pf-tertiary);
+  border-left: 1px solid var(--pf-border);
+  padding-left: 12px;
+}
+
+.pf-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.pf-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+}
+
+.pf-nav-links a {
+  font-size: 0.88rem;
+  color: var(--pf-secondary);
+  font-weight: 500;
+}
+
+.pf-nav-links a:hover {
+  color: var(--pf-ink);
+}
+
+.pf-nav-email {
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: var(--pf-radius-pill);
+  border: 1px solid var(--pf-border);
+  color: var(--pf-ink);
+  background: #FFFFFF;
+}
+
+.pf-nav-email:hover {
+  background: var(--pf-bg-alt);
+  border-color: #D1D1D6;
+}
+
+/* Mobile Nav Toggle */
+.pf-nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  color: var(--pf-ink);
+}
+
+.pf-mobile-drawer {
+  display: none;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.pf-hero {
+  padding: 96px 0 80px;
+  text-align: center;
+}
+
+.pf-hero h1 {
+  font-size: clamp(2.35rem, 4.8vw, 3.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  margin-bottom: 22px;
+  color: var(--pf-ink);
+}
+
+.pf-hero .pf-lead {
+  font-size: clamp(1.1rem, 1.8vw, 1.25rem);
+  color: var(--pf-secondary);
+  line-height: 1.65;
+  margin-bottom: 36px;
+  font-weight: 400;
+}
+
+.pf-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Case Study Common Layouts
+   ========================================================================== */
+.pf-case-study {
+  padding: 96px 0;
+  position: relative;
+  scroll-margin-top: 72px;
+}
+
+.pf-case-header {
+  margin-bottom: 48px;
+}
+
+.pf-case-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  background: var(--pf-bg-alt);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-md);
+  margin-top: 20px;
+  font-size: 0.88rem;
+}
+
+.pf-meta-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pf-meta-label {
+  font-family: var(--pf-font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  color: var(--pf-tertiary);
+  letter-spacing: 0.05em;
+}
+
+.pf-meta-value {
+  color: var(--pf-ink);
+  font-weight: 500;
+}
+
+.pf-meta-link {
+  color: var(--pf-blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pf-meta-link:hover {
+  color: var(--pf-blue-hover);
+}
+
+  color: var(--pf-ink);
+  cursor: pointer;
+  transition: var(--pf-transition);
+  box-shadow: var(--pf-shadow-subtle);
+}
+
+.pf-btn:hover {
+  background-color: var(--pf-bg-alt);
+  border-color: #D1D1D6;
+  transform: translateY(-1px);
+}
+
+.pf-btn-primary {
+  background-color: var(--pf-ink);
+  color: #FFFFFF;
+  border-color: var(--pf-ink);
+}
+
+.pf-btn-primary:hover {
+  background-color: #333336;
+  border-color: #333336;
+  color: #FFFFFF;
+}
+
+.pf-btn-sm {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   2-Column Hero Split
+   ========================================================================== */
+.pf-case-split {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 56px;
+  align-items: center;
+  margin-bottom: 72px;
+}
+
+.pf-case-split.mirrored {
+  grid-template-columns: 1fr 360px;
+}
+
+.pf-problem-copy h3 {
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  color: var(--pf-ink);
+}
+
+.pf-problem-copy p {
+  font-size: 1.05rem;
+  color: var(--pf-secondary);
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.pf-problem-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.pf-problem-points {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pf-problem-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: var(--pf-secondary);
+  line-height: 1.55;
+}
+
+.pf-point-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--pf-blue);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Phone Mockup & Video Player Slot (9:16 Aspect Ratio)
+   ========================================================================== */
+.pf-phone-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.pf-phone-frame {
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+  aspect-ratio: 9 / 16;
+  background: #000000;
+  border: 11px solid #1A1A1C;
+  border-radius: 44px;
+  box-shadow: var(--pf-shadow-phone);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pf-phone-notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 88px;
+  height: 18px;
+  background: #000000;
+  border-radius: 12px;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12px;
+}
+
+.pf-phone-lens {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1C2333;
+  border: 1px solid #28334E;
+}
+
+.pf-phone-video-slot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0A0D14;
+}
+
+.pf-phone-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Fallback Mockup State */
+.pf-phone-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 38px 20px 24px;
+  background: linear-gradient(180deg, #0F172A 0%, #06090F 100%);
+  color: #FFFFFF;
+  z-index: 5;
+  transition: opacity 0.3s ease;
+}
+
+.pf-fallback-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--pf-font-mono);
+  font-size: 0.68rem;
+  color: #94A3B8;
+}
+
+.pf-fallback-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.pf-fallback-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  color: #FFFFFF;
+}
+
+.pf-fallback-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #FFFFFF;
+}
+
+.pf-fallback-sub {
+  font-size: 0.78rem;
+  color: #94A3B8;
+  line-height: 1.45;
+  margin-bottom: 20px;
+  max-width: 220px;
+}
+
+.pf-fallback-visual {
+  width: 100%;
+  max-width: 220px;
+  height: 80px;
+  margin: 0 auto;
+}
+
+.pf-fallback-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pf-fallback-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-family: var(--pf-font-mono);
+  color: #10B981;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 5px 12px;
+  border-radius: var(--pf-radius-pill);
+}
+
+.pf-fallback-asset-note {
+  font-size: 0.65rem;
+  font-family: var(--pf-font-mono);
+  color: #64748B;
+  text-align: center;
+}
+
+.pf-video-controls {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  z-index: 25;
+}
+
+.pf-play-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--pf-transition);
+}
+
+.pf-play-toggle:hover {
+  background: rgba(0, 0, 0, 0.85);
+  transform: scale(1.06);
+}
+
+.pf-play-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+
+
+/* ==========================================================================
+   3-Card "Interaction & Craft" Grid
+   ========================================================================== */
+.pf-craft-section {
+  margin-bottom: 72px;
+}
+
+.pf-craft-header {
+  margin-bottom: 28px;
+}
+
+.pf-craft-header h4 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.pf-craft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.pf-craft-card {
+  background: #FFFFFF;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--pf-transition);
+  box-shadow: var(--pf-shadow-subtle);
+}
+
+.pf-craft-card:hover {
+  border-color: #D1D1D6;
+  box-shadow: var(--pf-shadow-card);
+  transform: translateY(-2px);
+}
+
+.pf-craft-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--pf-bg-alt);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-md);
+  overflow: hidden;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-craft-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pf-craft-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #F8FAFC 0%, #EEF2F6 100%);
+  color: var(--pf-secondary);
+}
+
+.pf-placeholder-graphic {
+  width: 44px;
+  height: 44px;
+  color: var(--pf-blue);
+  margin-bottom: 8px;
+  opacity: 0.85;
+}
+
+.pf-placeholder-tag {
+  font-family: var(--pf-font-mono);
+  font-size: 0.68rem;
+  color: var(--pf-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pf-craft-content h5 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--pf-ink);
+}
+
+.pf-craft-content p {
+  font-size: 0.9rem;
+  color: var(--pf-secondary);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Horizontal 3-Step "How It Works" Flow Strip
+   ========================================================================== */
+.pf-flow-strip {
+  background: var(--pf-bg-alt);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-lg);
+  padding: 32px 36px;
+  margin-bottom: 48px;
+}
+
+.pf-flow-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--pf-border);
+}
+
+.pf-flow-eyebrow {
+  font-family: var(--pf-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pf-secondary);
+}
+
+.pf-flow-badge {
+  font-family: var(--pf-font-mono);
+  font-size: 0.7rem;
+  color: var(--pf-blue);
+  background: #EBF4FF;
+  padding: 2px 10px;
+  border-radius: var(--pf-radius-pill);
+}
+
+.pf-flow-steps {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.pf-flow-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pf-step-num {
+  font-family: var(--pf-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--pf-blue);
+}
+
+.pf-step-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--pf-ink);
+  letter-spacing: -0.01em;
+}
+
+.pf-step-desc {
+  font-size: 0.86rem;
+  color: var(--pf-secondary);
+  line-height: 1.5;
+}
+
+.pf-flow-arrow {
+  color: var(--pf-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+/* ==========================================================================
+   Highlighted "What Broke & How I Iterated" Callout Card
+   ========================================================================== */
+.pf-iteration-card {
+  background: #FFFFFF;
+  border: 1px solid var(--pf-border);
+  border-left: 4px solid var(--pf-ink);
+  border-radius: var(--pf-radius-md);
+  padding: 32px 36px;
+  box-shadow: var(--pf-shadow-subtle);
+}
+
+.pf-iteration-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--pf-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pf-ink);
+  background: var(--pf-bg-alt);
+  padding: 4px 12px;
+  border-radius: var(--pf-radius-pill);
+  margin-bottom: 14px;
+}
+
+.pf-iteration-card h4 {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  color: var(--pf-ink);
+}
+
+.pf-iteration-card p {
+  font-size: 0.98rem;
+  color: var(--pf-secondary);
+  line-height: 1.7;
+}
+
+.pf-iteration-stat {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  padding: 8px 16px;
+  border-radius: var(--pf-radius-sm);
+  font-family: var(--pf-font-mono);
+  font-size: 0.85rem;
+  color: var(--pf-ink);
+}
+
+.pf-stat-highlight {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--pf-blue);
+}
+
+
+/* ==========================================================================
+   "How I Prototype" Section (Soft Band)
+   ========================================================================== */
+.pf-prototype-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 56px;
+}
+
+.pf-prototype-header h2 {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+}
+
+.pf-prototype-header p {
+  font-size: 1.1rem;
+  color: var(--pf-secondary);
+}
+
+.pf-prototype-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.pf-prototype-col {
+  background: #FFFFFF;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-lg);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--pf-shadow-subtle);
+  transition: var(--pf-transition);
+}
+
+.pf-prototype-col:hover {
+  border-color: #D1D1D6;
+  transform: translateY(-2px);
+  box-shadow: var(--pf-shadow-card);
+}
+
+.pf-proto-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--pf-bg-alt);
+  border: 1px solid var(--pf-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--pf-blue);
+}
+
+.pf-proto-step-num {
+  font-family: var(--pf-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--pf-tertiary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pf-prototype-col h3 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.pf-prototype-col p {
+  font-size: 0.95rem;
+  color: var(--pf-secondary);
+  line-height: 1.65;
+}
+
+.pf-proto-tags {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--pf-border-hairline);
+}
+
+.pf-proto-tag {
+  font-family: var(--pf-font-mono);
+  font-size: 0.72rem;
+  color: var(--pf-secondary);
+  background: var(--pf-bg-alt);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--pf-border);
+}
+
+/* ==========================================================================
+   Minimal Portfolio Footer
+   ========================================================================== */
+.pf-footer {
+  background: #FFFFFF;
+  border-top: 1px solid var(--pf-border);
+  padding: 56px 0 40px;
+  font-size: 0.88rem;
+  color: var(--pf-secondary);
+}
+
+.pf-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.pf-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pf-footer-name {
+  font-weight: 600;
+  color: var(--pf-ink);
+  font-size: 1rem;
+}
+
+.pf-footer-subtitle {
+  font-size: 0.82rem;
+  color: var(--pf-tertiary);
+}
+
+.pf-footer-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.pf-footer-nav a {
+  color: var(--pf-secondary);
+  font-weight: 500;
+}
+
+.pf-footer-nav a:hover {
+  color: var(--pf-ink);
+}
+
+.pf-footer-bottom {
+  padding-top: 24px;
+  border-top: 1px solid var(--pf-border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--pf-tertiary);
+}
+
+/* ==========================================================================
+   Responsive Adaptations (Below 768px Single-Column Stacking)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .pf-case-split,
+  .pf-case-split.mirrored {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .pf-craft-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-flow-steps {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .pf-flow-arrow {
+    transform: rotate(90deg);
+    padding: 0;
+  }
+
+  .pf-prototype-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  body.portfolio-body {
+    padding-top: 60px;
+  }
+
+  .pf-nav {
+    height: 60px;
+  }
+
+  .pf-nav-role {
+    display: none;
+  }
+
+  .pf-nav-links {
+    display: none;
+  }
+
+  .pf-nav-toggle {
+    display: block;
+  }
+
+  .pf-mobile-drawer {
+    display: none;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--pf-border);
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    z-index: 999;
+  }
+
+  .pf-mobile-drawer.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pf-mobile-drawer a {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--pf-ink);
+    padding: 8px 0;
+  }
+
+  .pf-section {
+    padding: 64px 0;
+  }
+
+  .pf-hero {
+    padding: 64px 0 48px;
+  }
+
+  .pf-case-meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* RoomClear mirrored hero stacks phone video on TOP on mobile */
+  .pf-case-split.mirrored {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .pf-phone-frame {
+    max-width: 290px;
+  }
+
+  .pf-flow-strip {
+    padding: 24px 20px;
+  }
+
+  .pf-iteration-card {
+    padding: 24px 20px;
+  }
+
+  .pf-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
+

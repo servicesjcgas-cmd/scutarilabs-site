@@ -127,6 +127,8 @@ PROTECTED_STATIC_ROUTES = [
     'css/studio.css',
     'security/index.html',
     'security.html',
+    'portfolio/index.html',
+    'css/portfolio.css',
 ]
 
 for route in PROTECTED_STATIC_ROUTES:

@@ -184,6 +184,34 @@ a {
   border-radius: var(--pf-radius-pill);
   border: 1px solid var(--pf-border);
   background-color: #FFFFFF;
+  color: var(--pf-ink);
+  cursor: pointer;
+  transition: var(--pf-transition);
+  box-shadow: var(--pf-shadow-subtle);
+}
+
+.pf-btn:hover {
+  background-color: var(--pf-bg-alt);
+  border-color: #D1D1D6;
+  transform: translateY(-1px);
+}
+
+.pf-btn-primary {
+  background-color: var(--pf-ink);
+  color: #FFFFFF;
+  border-color: var(--pf-ink);
+}
+
+.pf-btn-primary:hover {
+  background-color: #333336;
+  border-color: #333336;
+  color: #FFFFFF;
+}
+
+.pf-btn-sm {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+}
 
 /* ==========================================================================
    Minimal Top Navigation Bar (Fixed / Frosted Glass)
@@ -297,6 +325,10 @@ a {
   color: var(--pf-ink);
 }
 
+.pf-nav-toggle svg {
+  display: block;
+}
+
 .pf-mobile-drawer {
   display: none;
 }
@@ -390,35 +422,6 @@ a {
 
 .pf-meta-link:hover {
   color: var(--pf-blue-hover);
-}
-
-  color: var(--pf-ink);
-  cursor: pointer;
-  transition: var(--pf-transition);
-  box-shadow: var(--pf-shadow-subtle);
-}
-
-.pf-btn:hover {
-  background-color: var(--pf-bg-alt);
-  border-color: #D1D1D6;
-  transform: translateY(-1px);
-}
-
-.pf-btn-primary {
-  background-color: var(--pf-ink);
-  color: #FFFFFF;
-  border-color: var(--pf-ink);
-}
-
-.pf-btn-primary:hover {
-  background-color: #333336;
-  border-color: #333336;
-  color: #FFFFFF;
-}
-
-.pf-btn-sm {
-  padding: 6px 14px;
-  font-size: 0.8rem;
 }
 
 /* ==========================================================================
@@ -1123,12 +1126,15 @@ a {
     display: none;
   }
 
-  .pf-nav-links {
+  .pf-nav-links,
+  .pf-nav-email {
     display: none;
   }
 
   .pf-nav-toggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .pf-mobile-drawer {
@@ -1152,11 +1158,16 @@ a {
     gap: 16px;
   }
 
-  .pf-mobile-drawer a {
+  .pf-mobile-drawer a:not(.pf-btn) {
     font-size: 1.05rem;
     font-weight: 500;
     color: var(--pf-ink);
     padding: 8px 0;
+  }
+
+  .pf-mobile-drawer .pf-btn {
+    text-align: center;
+    width: 100%;
   }
 
   .pf-section {

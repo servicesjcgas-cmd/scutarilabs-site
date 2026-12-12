@@ -87,14 +87,6 @@ void initAcousticEngine() async {
 }
 ```
 
-### 2.3 ScutariRecon
-Tactical sensory reconnaissance suite for physical and wireless threat auditing:
-- **Optical Lens Strobe Sweep:** Real-time camera strobe reflection analysis running in ephemeral memory.
-- **Magnetometer Anomaly Profiling:** Micro-Tesla magnetic flux deviation detection for concealed electronics.
-- **BLE Bloom Filters:** Offline Bluetooth Low Energy identifier hashing to spot persistent unwanted smart trackers without external database queries.
-
-
-
 ---
 
 ## 3. Verified Performance & Footprint Benchmarks (2026 Test Environment)
@@ -122,15 +114,37 @@ ScutariLabs SDKs are distributed under a transparent dual-licensing framework go
 - **Permissions:** Academic research, hobbyist projects, open-source development, and non-commercial internal evaluation.
 - **Obligations:** Strong copyleft compliance required. Any downstream application linking to GPLv3 components must release its full source code under GPLv3.
 
-### Tier 2: Commercial Royalty-Free License
-- **Cost:** £349 / month (or £3,500 / year flat fee)
-- **Permissions:** Closed-source commercial applications, enterprise internal tools, white-label distributions.
+### Tier 2: Indie / Startup Commercial License
+- **Cost:** £499 / year
+- **Eligibility:** Commercial teams and startups with under £500k annual revenue.
+- **Scope:** 1 Production App ID (iOS & Android), unlimited devices (zero telemetry, zero MAU caps).
 - **Features Included:**
-  - Android ADPF Thermal & Battery Headroom Governor
-  - Zero-Telemetry Vault, RASP & Offline PDF Audit Kit
-  - Complete exemption from copyleft GPLv3 obligations
-  - Cryptographically signed Ed25519 offline license validation keys
-  - Priority Next-Business-Day Engineering SLA support via `support@scutarilabs.com`
+  - Full suite coverage: ScutariCore + Scutari Audio Core
+  - 100% Closed-Source Clean (zero copyleft obligations)
+  - Cryptographically signed Ed25519 offline license key bound to App ID
+  - Standard Commercial Terms (`/terms.html`)
+  - Email support (2 business days turnaround) via `support@scutarilabs.com`
+
+### Tier 3: Business / Growth Commercial License
+- **Cost:** £1,499 / year
+- **Eligibility:** Commercial teams of any size.
+- **Scope:** Up to 3 Production App IDs (iOS & Android), unlimited devices (zero telemetry, zero MAU caps).
+- **Features Included:**
+  - Full suite coverage: ScutariCore + Scutari Audio Core
+  - 100% Closed-Source Clean (zero copyleft obligations)
+  - Cryptographically signed Ed25519 offline license keys bound to up to 3 App IDs
+  - Priority engineering email support (next-business-day SLA)
+  - Standard Commercial Terms (`/terms.html`)
+
+### Tier 4: Enterprise / Fleet Commercial License
+- **Cost:** From £3,500 / year
+- **Eligibility:** Regulated utilities, defense, OEMs, agencies, and large fleets.
+- **Scope:** Unlimited App IDs, white-label / OEM distribution rights.
+- **Features Included:**
+  - Custom native / C++ FFI builds and optional source code escrow
+  - Custom Master Services Agreement (MSA) with negotiable liability and IP indemnity
+  - Dedicated communication channel and priority architecture reviews
+  - Invoice / Purchase Order (PO) billing via `admin@scutarilabs.com`
 
 ---
 

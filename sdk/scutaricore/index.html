@@ -32,11 +32,11 @@
       },
       {
         "@type": "Offer",
-        "name": "Commercial Royalty-Free License",
-        "price": "349",
+        "name": "Commercial Suite License",
+        "price": "499",
         "priceCurrency": "GBP",
-        "billingDuration": "P1M",
-        "description": "Commercial license for closed-source applications with Ed25519 offline license verification and next-business-day SLA."
+        "billingDuration": "P1Y",
+        "description": "Annual commercial license covering ScutariCore and Scutari Audio Core for closed-source applications with Ed25519 offline verification."
       }
     ]
   }
@@ -98,7 +98,7 @@
             Prevent OOM crashes, govern thermal throttling, and enforce strictly on-device security. Zero telemetry, zero external servers, and offline cryptographic licensing.
           </p>
           <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <a href="mailto:support@scutarilabs.com?subject=Commercial%20SDK%20Licensing%20Inquiry" class="btn btn-primary">Request Commercial License &rarr;</a>
+            <a href="/commercial-licensing.html" class="btn btn-primary">Commercial Licensing &amp; Pricing &rarr;</a>
             <a href="#licensing" class="btn btn-outline">View Dual-Licensing</a>
             <a href="https://github.com/ScutariLabs" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub &rarr;</a>
           </div>
@@ -205,33 +205,34 @@
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 960px; margin: 0 auto;">
           <!-- Tier 1: Open Source -->
-          <div class="bento-card" style="box-shadow: var(--shadow-card);">
-            <span class="badge badge-dev" style="margin-bottom: 16px;"><span class="badge-dot"></span> Open Source / Evaluation</span>
-            <h3>GPLv3 License</h3>
+          <div class="bento-card" style="box-shadow: var(--shadow-card); display: flex; flex-direction: column;">
+            <span class="badge badge-dev" style="margin-bottom: 16px; align-self: flex-start;"><span class="badge-dot"></span> Open Source / Evaluation</span>
+            <h3>Open Source (GPLv3)</h3>
             <div style="font-size: 2.2rem; font-weight: 700; margin: 12px 0 16px; font-family: var(--font-mono);">&pound;0 <span style="font-size: 0.9rem; font-weight: 400; color: var(--text-secondary);">/ forever</span></div>
-            <p class="desc">Free for open-source non-commercial applications, internal testing, and academic evaluation.</p>
-            <ul style="list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; color: var(--text-secondary);">
+            <p class="desc">Free for open-source evaluation, non-commercial builds, and academic research.</p>
+            <ul style="list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; color: var(--text-secondary); flex-grow: 1;">
               <li style="display: flex; gap: 10px;">&check; Full access to open-core Dart/Flutter source</li>
-              <li style="display: flex; gap: 10px;">&check; Device Hardware Profiler & Model Router</li>
+              <li style="display: flex; gap: 10px;">&check; Device Hardware Profiler &amp; Model Router</li>
               <li style="display: flex; gap: 10px;">&check; Community GitHub issue tracker support</li>
               <li style="display: flex; gap: 10px;">&check; Copyleft GPLv3 compliance required</li>
             </ul>
-            <a href="https://github.com/ScutariLabs" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%; text-align: center;">View on GitHub (GPLv3) &rarr;</a>
+            <a href="https://github.com/ScutariLabs" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%; text-align: center; margin-top: auto;">View on GitHub (GPLv3) &rarr;</a>
           </div>
 
-          <!-- Tier 2: Commercial -->
-          <div class="bento-card" style="border: 2px solid #0066CC; box-shadow: var(--shadow-hover);">
-            <span class="badge badge-live" style="margin-bottom: 16px;"><span class="badge-dot"></span> Commercial Royalty-Free</span>
-            <h3>Commercial License</h3>
-            <div style="font-size: 2.2rem; font-weight: 700; margin: 12px 0 16px; font-family: var(--font-mono);">&pound;349 <span style="font-size: 0.9rem; font-weight: 400; color: var(--text-secondary);">/ month (or &pound;3,500 / year)</span></div>
-            <p class="desc">Flat fee for proprietary, closed-source commercial Flutter & Android applications.</p>
-            <ul style="list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; color: var(--text-secondary);">
-              <li style="display: flex; gap: 10px;">&check; Android ADPF Thermal & Battery Headroom Governor</li>
-              <li style="display: flex; gap: 10px;">&check; Zero-Telemetry Vault, RASP & Offline PDF Audit Kit</li>
-              <li style="display: flex; gap: 10px;">&check; Zero Copyleft Obligations (Closed-source clean)</li>
-              <li style="display: flex; gap: 10px;">&check; Priority Next-Business-Day Engineering SLA</li>
+          <!-- Tier 2: Commercial Suite License -->
+          <div class="bento-card" style="border: 2px solid #0066CC; box-shadow: var(--shadow-hover); display: flex; flex-direction: column;">
+            <span class="badge badge-live" style="margin-bottom: 16px; align-self: flex-start;"><span class="badge-dot"></span> Commercial Suite</span>
+            <h3>Commercial Suite License</h3>
+            <div style="font-size: 2.2rem; font-weight: 700; margin: 12px 0 16px; font-family: var(--font-mono);">&pound;499 <span style="font-size: 0.9rem; font-weight: 400; color: var(--text-secondary);">/ year (From)</span></div>
+            <p class="desc">ScutariCore is included in all ScutariLabs commercial tiers alongside Scutari Audio Core for proprietary applications.</p>
+            <ul style="list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; color: var(--text-secondary); flex-grow: 1;">
+              <li style="display: flex; gap: 10px;">&check; 100% Closed-Source Clean (Zero copyleft obligations)</li>
+              <li style="display: flex; gap: 10px;">&check; Android ADPF Thermal &amp; Battery Headroom Governor</li>
+              <li style="display: flex; gap: 10px;">&check; Zero-Telemetry Vault, RASP &amp; Offline Cryptographic Gate</li>
+              <li style="display: flex; gap: 10px;">&check; Signed offline Ed25519 .lic key (zero telemetry)</li>
+              <li style="display: flex; gap: 10px;">&check; Unified suite coverage: ScutariCore + Scutari Audio Core</li>
             </ul>
-            <a href="mailto:support@scutarilabs.com?subject=Commercial%20SDK%20License" class="btn btn-primary" style="width: 100%; text-align: center;">Request Commercial License &rarr;</a>
+            <a href="/commercial-licensing.html" class="btn btn-primary" style="width: 100%; text-align: center; margin-top: auto;">View Commercial Tiers &amp; Pricing &rarr;</a>
           </div>
         </div>
       </div>
@@ -277,7 +278,7 @@
     </div>
     <div class="footer-bottom">
       <div>&copy; 2026 ScutariLabs Ltd. All rights reserved. Registered in England &amp; Wales (Company No. 17615840)</div>
-      <div>Direct Contact: <a href="mailto:support@scutarilabs.com" style="color: #0066CC;">support@scutarilabs.com</a></div>
+      <div>Commercial &amp; Legal: <a href="mailto:admin@scutarilabs.com" style="color: #0066CC;">admin@scutarilabs.com</a> &bull; Support: <a href="mailto:support@scutarilabs.com" style="color: #0066CC;">support@scutarilabs.com</a></div>
     </div>
   </div>
 </footer>

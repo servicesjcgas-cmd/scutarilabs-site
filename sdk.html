@@ -32,11 +32,27 @@
       },
       {
         "@type": "Offer",
-        "name": "Commercial Royalty-Free License",
-        "price": "349",
+        "name": "Indie / Startup Commercial License",
+        "price": "499",
         "priceCurrency": "GBP",
-        "billingDuration": "P1M",
-        "description": "Commercial license for closed-source applications with Ed25519 offline license verification and next-business-day SLA."
+        "billingDuration": "P1Y",
+        "description": "Annual commercial license for teams under £500k revenue. 1 App ID, Ed25519 offline verification."
+      },
+      {
+        "@type": "Offer",
+        "name": "Business / Growth Commercial License",
+        "price": "1499",
+        "priceCurrency": "GBP",
+        "billingDuration": "P1Y",
+        "description": "Annual commercial license for commercial teams. Up to 3 App IDs, priority next-business-day SLA."
+      },
+      {
+        "@type": "Offer",
+        "name": "Enterprise / Fleet Commercial License",
+        "price": "3500",
+        "priceCurrency": "GBP",
+        "billingDuration": "P1Y",
+        "description": "Enterprise fleet license with custom MSA, unlimited App IDs, and dedicated support."
       }
     ]
   }
@@ -176,7 +192,7 @@
               </svg>
             </div>
             <h3>Dual-Licensed</h3>
-            <p>GPLv3 for open-source evaluation and non-commercial builds. Commercial license with closed-source IP indemnity.</p>
+            <p>GPLv3 for open-source evaluation. Flat annual commercial licenses remove all copyleft obligations for closed-source apps.</p>
           </div>
         </div>
       </div>
@@ -364,22 +380,34 @@
                 <td><span style="color: #10B981; font-weight: 600;">100% Closed-Source Clean</span> + optional escrow</td>
               </tr>
               <tr>
+                <td><strong>Application Scope</strong></td>
+                <td>Unlimited open-source applications (GPLv3)</td>
+                <td>1 App ID (Indie) or Up to 3 App IDs (Business), unlimited devices (zero telemetry, zero MAU caps)</td>
+                <td>Unlimited App IDs, white-label / OEM rights, custom native builds</td>
+              </tr>
+              <tr>
                 <td><strong>Offline Ed25519 License</strong></td>
                 <td>Community key / self-signed test key</td>
-                <td>Cryptographically signed commercial <code>.lic</code> key</td>
+                <td>Cryptographically signed commercial <code>.lic</code> key bound to App ID</td>
                 <td>Custom fleet volume licensing &amp; white-label keys</td>
               </tr>
               <tr>
                 <td><strong>Support &amp; SLA</strong></td>
                 <td>GitHub public issue tracker</td>
-                <td>Direct engineering email support (Next-business-day SLA)</td>
-                <td>Dedicated Slack channel &amp; priority architecture reviews</td>
+                <td>Direct email support (Indie: 2 business days / Business: next-business-day SLA)</td>
+                <td>Dedicated channel &amp; priority architecture reviews</td>
               </tr>
               <tr>
                 <td><strong>Commercial Pricing</strong></td>
                 <td><strong>&pound;0</strong> (Free forever)</td>
-                <td><strong>Flat Annual License</strong> (Zero metered API fees)</td>
-                <td><strong>Custom Fleet License</strong> / Multi-app volume</td>
+                <td><strong>From &pound;499 / year</strong> (&pound;499 Indie / &pound;1,499 Business)</td>
+                <td><strong>From &pound;3,500 / year</strong> (Invoice / PO billing)</td>
+              </tr>
+              <tr>
+                <td><strong>Licensing &amp; Purchase</strong></td>
+                <td><a href="https://github.com/ScutariLabs" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View on GitHub &rarr;</a></td>
+                <td><a href="/commercial-licensing.html" class="btn btn-primary btn-sm">View Commercial Tiers &rarr;</a></td>
+                <td><a href="#inquiry" class="btn btn-outline btn-sm">Request Enterprise Quote &rarr;</a></td>
               </tr>
             </tbody>
           </table>
@@ -437,7 +465,7 @@
         </div>
 
         <div class="inquiry-card">
-          <form id="sdkInquiryForm" action="https://formsubmit.co/support@scutarilabs.com" method="POST">
+          <form id="sdkInquiryForm" action="https://formsubmit.co/admin@scutarilabs.com" method="POST">
             <input type="hidden" name="_subject" value="New ScutariLabs SDK Commercial Inquiry">
             <div class="form-grid">
               <div class="form-group">
@@ -478,7 +506,7 @@
               </button>
             </div>
             <div style="text-align: center; margin-top: 16px; font-size: 0.85rem; color: var(--text-tertiary);">
-              Or email our engineering desk directly at <a href="mailto:support@scutarilabs.com?subject=Commercial%20SDK%20Inquiry" style="color: #0066CC; font-weight: 500;">support@scutarilabs.com</a>
+              Or email our commercial desk directly at <a href="mailto:admin@scutarilabs.com?subject=Commercial%20SDK%20Inquiry" style="color: #0066CC; font-weight: 500;">admin@scutarilabs.com</a>
             </div>
           </form>
         </div>
@@ -524,7 +552,7 @@
     </div>
     <div class="footer-bottom">
       <div>&copy; 2026 ScutariLabs Ltd. All rights reserved. Registered in England &amp; Wales (Company No. 17615840)</div>
-      <div>Direct Contact: <a href="mailto:support@scutarilabs.com" style="color: #0066CC;">support@scutarilabs.com</a></div>
+      <div>Commercial &amp; Legal: <a href="mailto:admin@scutarilabs.com" style="color: #0066CC;">admin@scutarilabs.com</a> &bull; Support: <a href="mailto:support@scutarilabs.com" style="color: #0066CC;">support@scutarilabs.com</a></div>
     </div>
   </div>
 </footer>

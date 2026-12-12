@@ -3,10 +3,9 @@
 > ScutariLabs Ltd is a UK-incorporated software engineering firm building air-gapped mobile applications and on-device machine intelligence SDKs for Flutter and Android. Our architecture guarantees zero cloud dependencies, zero network egress (0 bytes transmitted), volatile RAM-only sensory processing, and cryptographically verified Ed25519 offline licensing.
 
 ## B2B Flutter SDKs
-- [ScutariLabs SDK Overview](https://scutarilabs.com/sdk.html): Production-hardened Flutter SDK suite (ScutariCore, Scutari Audio Core, ScutariRecon) for real-time on-device inference and RASP security with zero cloud egress.
+- [ScutariLabs SDK Overview](https://scutarilabs.com/sdk.html): Production-hardened Flutter SDK suite (ScutariCore & Scutari Audio Core) for real-time on-device inference and RASP security with zero cloud egress.
 - [ScutariCore SDK Documentation](https://scutarilabs.com/sdk/scutaricore/): Hardware profiler, Android ADPF thermal and battery governor, ephemeral memory vault, and Ed25519 offline license verification for Flutter.
 - [Scutari Audio Core](https://scutarilabs.com/sdk.html): Sub-18ms local acoustic classification and audio threat analysis running locally via LiteRT and YAMNet on native ARM NPU and GPU hardware delegates.
-- [ScutariRecon](https://scutarilabs.com/sdk.html): Local counter-surveillance sensing combining magnetometer anomaly detectors, BLE Bloom filters, and high-frequency optical strobe analysis.
 
 ## Consumer & Utility Applications
 - [Travel Safe AI](https://scutarilabs.com/travelsafe.html): Offline acoustic threat detection and stealth earbud safety alerts for solo travelers, verified 100% offline with zero cloud telemetry.
@@ -15,7 +14,7 @@
 - [Offline Auto Invoice](https://scutarilabs.com/autoinvoice.html): On-device OCR and audit-compliant PDF invoice generator using local edge vision delegates with zero cloud accounting sync.
 
 ## Licensing & Statutory Disclosures
-- [Commercial Licensing & Pricing](https://scutarilabs.com/commercial-licensing.html): Standard B2B pricing grid (Indie $499/yr, Business $1,499/yr, Enterprise Custom) and dual-licensing terms with Stripe checkout.
+- [Commercial Licensing & Pricing](https://scutarilabs.com/commercial-licensing.html): Standard B2B pricing grid (Indie £499/yr, Business £1,499/yr, Enterprise from £3,500/yr) and dual-licensing terms with Stripe checkout.
 - [Terms of Service & Refund Policy](https://scutarilabs.com/terms.html): Software licensing boundaries governing GPLv3 (open-source non-commercial evaluation), Commercial Royalty-Free Ed25519 offline licenses, and 14-day refund policy under English law.
 - [Privacy Policy](https://scutarilabs.com/privacy.html): Corporate UK GDPR data controller disclosure explaining our zero-cloud, strictly local processing architecture.
 - [Contact & Licensing Desk](https://scutarilabs.com/contact.html): Direct commercial SDK evaluation keys and statutory contact for ScutariLabs Ltd (Company No. 17615840).

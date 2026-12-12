@@ -105,12 +105,12 @@
       <p style="margin-bottom: 6px;"><strong>Company Entity:</strong> ScutariLabs Ltd</p>
       <p style="margin-bottom: 6px;"><strong>Registration:</strong> England &amp; Wales &bull; Company No: 17615840</p>
       <p style="margin-bottom: 6px;"><strong>Registered Office:</strong> 128 City Road, London, EC1V 2NX, United Kingdom</p>
-      <p style="margin-bottom: 0;"><strong>Legal &amp; Commercial Desk:</strong> <a href="mailto:support@scutarilabs.com" style="color: #0066CC;">support@scutarilabs.com</a></p>
+      <p style="margin-bottom: 0;"><strong>Legal &amp; Commercial Desk:</strong> <a href="mailto:admin@scutarilabs.com" style="color: #0066CC;">admin@scutarilabs.com</a></p>
     </div>
 
     <h2>8. Commercial SDK Licensing &amp; Payment Terms</h2>
     <p>
-      The provisions of this Section 8 govern all purchases, evaluations, and enterprise deployments of ScutariLabs developer SDKs (including <strong>ScutariCore</strong>, <strong>Scutari Audio Core</strong>, and <strong>ScutariRecon</strong>).
+      The provisions of this Section 8 govern all purchases, evaluations, and enterprise deployments of ScutariLabs developer SDKs (including <strong>ScutariCore</strong> and <strong>Scutari Audio Core</strong>, plus future SDK modules explicitly published on <code>scutarilabs.com</code>).
     </p>
 
     <h3>8.1 Orders, Billing &amp; Payment Processing via Stripe</h3>
@@ -118,16 +118,21 @@
       All commercial SDK licenses are contracted and sold directly by <strong>ScutariLabs Ltd</strong>. Payment processing, currency conversion, and checkout security are handled by our third-party payment processor, <strong>Stripe</strong> (Stripe Payments Europe, Ltd. and its global affiliates).
     </p>
     <p>
-      By completing a transaction via Stripe Checkout or Stripe Payment Links, you authorize Stripe to process payment card transactions and calculate applicable sales tax or VAT in accordance with <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer" style="color: #0066CC;">Stripe's Privacy Policy</a>. ScutariLabs Ltd remains the direct merchant and contracting party responsible for software delivery, license keys, customer service, and returns.
+      By completing a transaction via Stripe Checkout or Stripe Payment Links, you authorize Stripe to process payment card transactions and calculate applicable sales taxes in accordance with <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer" style="color: #0066CC;">Stripe's Privacy Policy</a>. ScutariLabs Ltd issues compliant UK business invoices and receipts immediately upon purchase. (ScutariLabs Ltd is not currently VAT-registered.) ScutariLabs Ltd remains the direct merchant and contracting party responsible for software delivery, license keys, customer service, and returns.
     </p>
 
-    <h3>8.2 Commercial License Grant &amp; Dual Licensing</h3>
+    <h3>8.2 Commercial License Tiers, Scopes &amp; Grant</h3>
     <p>
       ScutariLabs Ltd operates under a strict dual-licensing framework. Open-source repositories and evaluation artifacts remain licensed under the GNU General Public License v3.0 (GPLv3). Open-source usage remains governed strictly by GPLv3 unless a valid commercial license is held. Any developer or enterprise that builds, links, or distributes proprietary, closed-source applications containing ScutariLabs SDKs must purchase an active Commercial License.
     </p>
     <p>
-      Upon payment confirmation and delivery of a cryptographically signed Ed25519 commercial license key, ScutariLabs Ltd grants the licensee a non-exclusive, non-transferable, revocable commercial license to integrate the SDK and distribute compiled binaries within the customer's own applications according to their purchased tier.
+      Upon payment confirmation and delivery of a cryptographically signed Ed25519 commercial license key, ScutariLabs Ltd grants the licensee a non-exclusive, non-transferable, revocable commercial license to integrate the SDK and distribute compiled binaries within the licensee's own proprietary applications according to their purchased tier:
     </p>
+    <ul>
+      <li><strong>Indie / Startup Tier:</strong> Scoped strictly to <strong>one (1) Production Application Bundle ID</strong> on iOS and Android. Available exclusively to commercial licensees whose total annual gross business revenue does not exceed £500,000 GBP (or local currency equivalent). Permits closed-source commercial distribution with zero copyleft obligations. Verified offline via an Ed25519 cryptographic key file bound to the designated App ID, with unlimited deployed devices and zero runtime telemetry or MAU caps.</li>
+      <li><strong>Business / Growth Tier:</strong> Scoped to <strong>up to three (3) Production Application Bundle IDs</strong> on iOS and Android. Available to commercial teams of any annual revenue size. Permits closed-source commercial distribution with zero copyleft obligations. Verified offline via Ed25519 cryptographic key files bound to designated App IDs, with unlimited deployed devices and zero runtime telemetry or MAU caps.</li>
+      <li><strong>Enterprise / Fleet Tier:</strong> Scoped to unlimited Application Bundle IDs, white-label / OEM distribution rights, custom native/FFI builds, and optional source code escrow. Subject to a tailored Master Services Agreement (MSA) containing negotiated service levels, liability limits, and intellectual property indemnification covenants.</li>
+    </ul>
 
     <h3>8.3 License Restrictions</h3>
     <p>
@@ -145,9 +150,12 @@
       ScutariLabs Ltd retains all intellectual property rights, title, and ownership in and to the SDKs, native binaries, machine learning runtime kernels, and technical documentation. Customers retain full ownership and intellectual property in their own applications that integrate the SDK.
     </p>
 
-    <h3>8.5 Subscriptions, Renewals &amp; Cancellations</h3>
+    <h3>8.5 Subscriptions, Renewals, Expiry &amp; Cancellations</h3>
     <p>
-      Annual recurring commercial licenses auto-renew at the end of each billing cycle unless canceled prior to the renewal date via the customer billing portal link provided on your purchase receipt or by contacting support. Canceling prevents future renewal charges but does not generate a prorated refund for the active cycle.
+      Annual recurring commercial licenses auto-renew at the end of each billing cycle unless canceled prior to the renewal date via the customer billing portal link provided on your purchase receipt or by contacting <a href="mailto:admin@scutarilabs.com" style="color: #0066CC;">admin@scutarilabs.com</a>. Canceling prevents future renewal charges but does not generate a prorated refund for the active cycle.
+    </p>
+    <p>
+      <strong>License Expiry Behavior:</strong> If an annual commercial license expires or is canceled without renewal, any end-user application binaries compiled and distributed during the active license term continue to function normally. However, upon license expiry, the licensee's rights to compile, package, build, or distribute new updates, versions, bug fixes, or releases incorporating ScutariLabs SDKs terminate immediately, as does entitlement to SDK version updates, security patches, and engineering technical support. Releasing subsequent application updates containing ScutariLabs SDK binaries requires an active, renewed commercial license.
     </p>
     <p>
       Commercial license purchases are subject to our 14-day refund policy. For complete terms regarding refunds, cancellation, and license key revocation, please review <a href="#refund-policy" style="color: #0066CC; font-weight: 500;">Section 9 (Refund &amp; Cancellation Policy)</a> below.
@@ -155,12 +163,15 @@
 
     <h3>8.6 Warranty Disclaimer &amp; Liability Cap</h3>
     <p>
-      Commercial SDKs are provided "as is" and "as available". To the maximum extent permitted by applicable law under the laws of England and Wales, the aggregate liability of ScutariLabs Ltd for all commercial SDK claims arising under or in connection with these Terms shall be strictly capped at the total fees paid by the customer for the SDK license in the preceding 12 months. Nothing in these Terms excludes or limits any liability that cannot be excluded under the laws of England and Wales.
+      Standard commercial SDK licenses (Indie / Startup and Business / Growth) are provided strictly on an "as is" and "as available" basis without warranties of any kind. To the maximum extent permitted by applicable law under the laws of England and Wales, the aggregate liability of ScutariLabs Ltd for all claims arising under or in connection with standard commercial licenses shall be strictly capped at the total fees paid by the customer for the SDK license in the preceding 12 months. Nothing in these Terms excludes or limits any liability that cannot be excluded under the laws of England and Wales.
+    </p>
+    <p>
+      Any negotiated intellectual property indemnification covenants, custom warranties, or customized liability caps apply exclusively to Enterprise / Fleet agreements executed under a separate written Master Services Agreement (MSA).
     </p>
 
     <h3>8.7 Governing Law &amp; Entity Details</h3>
     <p>
-      These Commercial SDK Licensing Terms shall be governed by and construed in accordance with the laws of <strong>England and Wales</strong>. Commercial licensing inquiries and support are managed by ScutariLabs Ltd (Company No. 17615840), Email: <a href="mailto:support@scutarilabs.com" style="color: #0066CC;">support@scutarilabs.com</a>.
+      These Commercial SDK Licensing Terms shall be governed by and construed in accordance with the laws of <strong>England and Wales</strong>. Commercial licensing inquiries, enterprise contracting, and legal notices are managed by ScutariLabs Ltd (Company No. 17615840), Email: <a href="mailto:admin@scutarilabs.com" style="color: #0066CC;">admin@scutarilabs.com</a>.
     </p>
 
     <div id="refund-policy"></div>
@@ -186,7 +197,7 @@
 
     <h3>9.4 How to Request a Refund</h3>
     <p>
-      To request a refund, please email our support desk at <a href="mailto:support@scutarilabs.com" style="color: #0066CC; font-weight: 500;">support@scutarilabs.com</a> with your order reference number, date of purchase, and the checkout email address used during purchase. Approved refunds are credited directly back to the original payment method via Stripe within 5 to 10 business days.
+      To request a refund, please email our licensing and support desk at <a href="mailto:admin@scutarilabs.com" style="color: #0066CC; font-weight: 500;">admin@scutarilabs.com</a> (or <a href="mailto:support@scutarilabs.com" style="color: #0066CC; font-weight: 500;">support@scutarilabs.com</a>) with your order reference number, date of purchase, and the checkout email address used during purchase. Approved refunds are credited directly back to the original payment method via Stripe within 5 to 10 business days.
     </p>
 
   </main>
@@ -229,7 +240,7 @@
     </div>
     <div class="footer-bottom">
       <div>&copy; 2026 ScutariLabs Ltd. All rights reserved. Registered in England &amp; Wales (Company No. 17615840)</div>
-      <div>Direct Contact: <a href="mailto:support@scutarilabs.com" style="color: #0066CC;">support@scutarilabs.com</a></div>
+      <div>Commercial &amp; Legal: <a href="mailto:admin@scutarilabs.com" style="color: #0066CC;">admin@scutarilabs.com</a> &bull; Support: <a href="mailto:support@scutarilabs.com" style="color: #0066CC;">support@scutarilabs.com</a></div>
     </div>
   </div>
 </footer>

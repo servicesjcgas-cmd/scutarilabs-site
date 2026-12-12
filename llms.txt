@@ -1,18 +1,18 @@
 # ScutariLabs
 
-> ScutariLabs Ltd is a UK-incorporated software engineering firm building air-gapped mobile applications and on-device machine intelligence SDKs for Flutter and Android. Our architecture guarantees zero cloud dependencies, zero network egress (0 bytes transmitted), volatile RAM-only sensory processing, and cryptographically verified Ed25519 offline licensing.
+> ScutariLabs Ltd is an independent UK on-device AI studio building air-gapped mobile applications and on-device machine intelligence SDKs for Flutter and Android. Our architecture guarantees zero cloud dependencies, zero network egress (0 bytes transmitted), zero disk persistence with short rolling in-memory buffers, and instant offline Ed25519 signature verification.
 
 ## B2B Flutter SDKs
-- [ScutariLabs SDK Overview](https://scutarilabs.com/sdk.html): Production-hardened Flutter SDK suite (ScutariCore & Scutari Audio Core) for real-time on-device inference and RASP security with zero cloud egress.
-- [ScutariCore SDK Documentation](https://scutarilabs.com/sdk/scutaricore/): Hardware profiler, Android ADPF thermal and battery governor, ephemeral memory vault, and Ed25519 offline license verification for Flutter.
-- [Scutari Audio Core](https://scutarilabs.com/sdk.html): Sub-18ms local acoustic classification and audio threat analysis running locally via LiteRT and YAMNet on native ARM NPU and GPU hardware delegates.
+- [ScutariLabs SDK Overview](https://scutarilabs.com/sdk.html): Production-ready Flutter SDK suite (ScutariCore & Scutari Audio Core) for real-time on-device inference and runtime integrity checks with zero cloud egress.
+- [ScutariCore SDK Documentation](https://scutarilabs.com/sdk/scutaricore/): Hardware profiler, Android ADPF thermal and battery governor, device integrity checks, and offline Ed25519 license verification for Flutter.
+- [Scutari Audio Core](https://scutarilabs.com/sdk.html): Real-time local acoustic classification and audio safety alerts running locally via LiteRT and YAMNet with zero cloud egress.
 
 ## Consumer & Utility Applications
 - [Travel Safe AI](https://scutarilabs.com/travelsafe.html): Offline acoustic threat detection and stealth earbud safety alerts for solo travelers, verified 100% offline with zero cloud telemetry.
-- [RoomClear](https://scutarilabs.com/roomclear.html): Tactical counter-surveillance bug-sweeping application detecting hidden lenses, ultrasonic beacons, and rogue BLE trackers in volatile RAM.
+- [RoomClear](https://scutarilabs.com/roomclear.html): Guided privacy sweep application detecting hidden lenses and anomalous wireless and magnetic signals using short rolling in-memory buffers.
 
 ## Licensing & Statutory Disclosures
-- [Security & Trust Center](https://scutarilabs.com/security): Enterprise security architecture, zero outbound telemetry, volatile RAM sandboxing, permission minimization matrix, UK GDPR alignment, and independent verification checklist.
+- [Security & Trust Center](https://scutarilabs.com/security): Enterprise security architecture, zero outbound telemetry, zero disk persistence, permission minimization matrix, UK GDPR alignment, and independent verification checklist.
 - [Commercial Licensing & Pricing](https://scutarilabs.com/commercial-licensing.html): Standard B2B pricing grid (Indie £499/yr, Business £1,499/yr, Enterprise from £3,500/yr) and dual-licensing terms with Stripe checkout.
 - [Terms of Service & Refund Policy](https://scutarilabs.com/terms.html): Software licensing boundaries governing GPLv3 (open-source non-commercial evaluation), Commercial Royalty-Free Ed25519 offline licenses, and 14-day refund policy under English law.
 - [Privacy Policy](https://scutarilabs.com/privacy.html): Corporate UK GDPR data controller disclosure explaining our zero-cloud, strictly local processing architecture.

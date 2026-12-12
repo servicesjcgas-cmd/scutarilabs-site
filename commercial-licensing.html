@@ -129,12 +129,12 @@
             <span class="badge badge-dev" style="margin-bottom: 16px; align-self: flex-start;"><span class="badge-dot"></span> Enterprise / Fleet</span>
             <h3 style="font-size: 1.35rem; margin-bottom: 4px;">Enterprise / Fleet</h3>
             <div style="font-size: 2.2rem; font-weight: 700; margin: 12px 0 16px; font-family: var(--font-mono); color: var(--text-primary);">From £3,500 <span style="font-size: 0.85rem; font-weight: 400; color: var(--text-secondary);">/ year</span></div>
-            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 24px; min-height: 48px;">For regulated utilities, defense, OEMs, and volume fleet deployments.</p>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 24px; min-height: 48px;">For privacy-conscious enterprise teams, OEMs, and volume fleet deployments.</p>
             <ul style="list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--text-secondary); flex-grow: 1;">
               <li style="display: flex; gap: 8px;"><span>&check;</span> <span>Unlimited App IDs &amp; white-label / OEM distribution rights</span></li>
               <li style="display: flex; gap: 8px;"><span>&check;</span> <span>Custom native / C++ FFI builds &amp; optional source escrow</span></li>
               <li style="display: flex; gap: 8px;"><span>&check;</span> <span>Custom MSA (negotiable liability &amp; IP indemnity)</span></li>
-              <li style="display: flex; gap: 8px;"><span>&check;</span> <span>Dedicated channel &amp; priority architecture reviews</span></li>
+              <li style="display: flex; gap: 8px;"><span>&check;</span> <span>Direct founder/developer support &amp; priority architecture reviews</span></li>
               <li style="display: flex; gap: 8px;"><span>&check;</span> <span>Invoice / Purchase Order (PO) B2B billing</span></li>
             </ul>
             <a href="/sdk.html#enterprise-inquiry" class="btn btn-outline" style="width: 100%; text-align: center; margin-top: auto;">Inquire / Request PO &rarr;</a>
@@ -180,14 +180,14 @@
           <div class="bento-card" style="padding: 28px 32px;">
             <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--text-primary);">Does a commercial license cover both ScutariCore and Scutari Audio Core?</h3>
             <p style="font-size: 0.95rem; line-height: 1.6; margin: 0; color: var(--text-secondary);">
-              Yes. All commercial tiers (Indie / Startup, Business / Growth, and Enterprise / Fleet) provide unified commercial coverage across the entire ScutariLabs Flutter SDK suite, including both <strong>ScutariCore</strong> (hardware profiling, ADPF thermal governor, RASP security) and <strong>Scutari Audio Core</strong> (LiteRT acoustic event classification and on-device threat detection).
+              Yes. All commercial tiers (Indie / Startup, Business / Growth, and Enterprise / Fleet) provide unified commercial coverage across the entire ScutariLabs Flutter SDK suite, including both <strong>ScutariCore</strong> (hardware profiling, ADPF thermal governor, runtime integrity checks) and <strong>Scutari Audio Core</strong> (LiteRT acoustic event classification and on-device safety detection).
             </p>
           </div>
 
           <div class="bento-card" style="padding: 28px 32px;">
             <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--text-primary);">How does offline Ed25519 license verification work?</h3>
             <p style="font-size: 0.95rem; line-height: 1.6; margin: 0; color: var(--text-secondary);">
-              ScutariLabs SDKs operate with zero runtime telemetry and zero cloud dependencies. When you purchase a commercial license, you receive a cryptographically signed Ed25519 <code>.lic</code> key file bound to your designated Application Bundle ID(s). On application startup, the SDK executes an asymmetric cryptographic signature verification locally in volatile memory in under 1 ms (&lt;1ms). The SDK never initiates network requests, requires no Internet permission (<code>android.permission.INTERNET</code> is omitted), and never contacts an activation server.
+              ScutariLabs SDKs operate with zero runtime telemetry and zero cloud dependencies. When you purchase a commercial license, you receive a cryptographically signed Ed25519 <code>.lic</code> key file bound to your designated Application Bundle ID(s). On application startup, the SDK executes an instant offline Ed25519 signature verification locally in memory. The SDK never initiates network requests, requires no Internet permission (<code>android.permission.INTERNET</code> is omitted), and never contacts an activation server.
             </p>
           </div>
 

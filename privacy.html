@@ -68,7 +68,7 @@
     </p>
     <ul>
       <li>We do not operate central telemetry ingestion pipelines, cloud databases for consumer audio streams, or remote user tracking servers.</li>
-      <li>Raw audio, sensor telemetry (magnetometer, BLE scans, network probes), and inferenced classifications remain sandboxed in volatile device memory (RAM) and are never transmitted to ScutariLabs.</li>
+      <li>Raw audio, sensor telemetry (magnetometer, BLE scans, network probes), and inferenced classifications remain strictly in short rolling in-memory buffers with zero disk persistence and are never transmitted to ScutariLabs.</li>
       <li>For dedicated disclosures regarding consumer mobile applications, please consult our specific product policies:
         <a href="/travelsafe-privacy.html">Travel Safe AI Privacy Policy</a> and
         <a href="/roomclear-privacy.html">RoomClear Privacy Policy</a>.
@@ -120,7 +120,7 @@
     </p>
     <ul>
       <li><strong>Zero Outbound Telemetry:</strong> The SDK contains zero tracking libraries, behavioral analytics modules, identifier loggers, or background reporting services. The SDK binary explicitly omits network permissions (e.g. <code>android.permission.INTERNET</code>).</li>
-      <li><strong>Local Cryptographic Verification:</strong> Commercial license validity is checked exclusively on-device in volatile system memory via Ed25519 asymmetric signature verification. The SDK never "phones home" to an external activation server at runtime.</li>
+      <li><strong>Local Cryptographic Verification:</strong> Commercial license validity is checked exclusively on-device in memory via instant offline Ed25519 signature verification. The SDK never "phones home" to an external activation server at runtime.</li>
       <li><strong>End-User Data Protection:</strong> All sensory input, acoustic features, and inference classifications processed by applications embedding the SDK remain strictly localized on the host device and are never accessible to, or collected by, ScutariLabs Ltd.</li>
     </ul>
 

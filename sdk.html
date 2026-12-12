@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ScutariLabs SDK | On-Device Acoustic & Sensor Intelligence for Flutter</title>
-  <meta name="description" content="Production-hardened Flutter SDKs (ScutariCore & Scutari Audio Core) for real-time local inference and counter-surveillance sensing. Zero cloud. Zero egress.">
+  <meta name="description" content="Flutter SDK suite (ScutariCore & Scutari Audio Core) for real-time local inference and on-device privacy sensing. Zero cloud. Zero egress.">
   <meta property="og:title" content="ScutariLabs SDK | On-Device Acoustic & Sensor Intelligence">
-  <meta property="og:description" content="Production-hardened Flutter SDKs for real-time local inference and counter-surveillance sensing. Built on LiteRT with offline Ed25519 licensing.">
+  <meta property="og:description" content="Flutter SDK suite for real-time local inference and on-device privacy sensing. Built on LiteRT with offline Ed25519 licensing.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="/css/main.css">
   <script type="application/ld+json">
@@ -16,7 +16,7 @@
     "name": "ScutariLabs SDK Suite",
     "operatingSystem": "Android, Flutter, iOS",
     "applicationCategory": "DeveloperApplication",
-    "description": "Production-hardened Flutter SDKs (ScutariCore & Scutari Audio Core) for real-time local inference, on-device acoustic intelligence, and RASP security with zero cloud egress.",
+    "description": "Flutter SDK suite (ScutariCore & Scutari Audio Core) for real-time local inference, on-device acoustic intelligence, and runtime integrity checks with zero cloud egress.",
     "author": {
       "@type": "Organization",
       "name": "ScutariLabs Ltd",
@@ -52,7 +52,7 @@
         "price": "3500",
         "priceCurrency": "GBP",
         "billingDuration": "P1Y",
-        "description": "Enterprise fleet license with custom MSA, unlimited App IDs, and dedicated support."
+        "description": "Enterprise fleet license with custom MSA, unlimited App IDs, and direct founder/developer support."
       }
     ]
   }
@@ -107,7 +107,7 @@
           On-Device Acoustic & Sensor Intelligence.<br>Zero Cloud. Zero Egress.
         </h1>
         <p class="lead" style="max-width: 760px; margin: 0 auto 36px;">
-          Production-hardened Flutter SDKs (<strong>ScutariCore</strong> &amp; <strong>Scutari Audio Core</strong>) for real-time local inference and counter-surveillance sensing. Built on LiteRT with offline Ed25519 licensing&mdash;no API keys, no server bills, no data leaving the device.
+          Flutter SDK suite (<strong>ScutariCore</strong> &amp; <strong>Scutari Audio Core</strong>) for real-time local inference and on-device privacy sensing. Built on LiteRT with offline Ed25519 licensing&mdash;no API keys, no server bills, no data leaving the device.
         </p>
         <div class="hero-ctas">
           <a href="https://github.com/ScutariLabs" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
@@ -172,7 +172,7 @@
               </svg>
             </div>
             <h3>Ed25519 Offline Licensing</h3>
-            <p>Verified cryptographically in memory on device boot in under 1 ms. Zero licensing server pings or uptime risk.</p>
+            <p>Instant offline Ed25519 signature verification in memory on device launch. Zero licensing server pings or uptime risk.</p>
           </div>
 
           <div class="pillar-card">
@@ -221,10 +221,10 @@
             <h3>Scutari Audio Core</h3>
             <div class="tagline">LiteRT Acoustic Event & Threat Classification</div>
             <p class="desc">
-              Executes continuous, real-time acoustic classification strictly on-device using quantized LiteRT models and low-memory circular ring buffers. Designed for lone-worker monitoring, personal safety apps, and industrial field-service teams operating in signal dead zones.
+              Executes continuous, real-time acoustic classification strictly on-device using quantized LiteRT models and short rolling in-memory buffers. Designed for lone-worker safety, privacy-conscious users, and teams building offline-first mobile tools in signal dead zones.
             </p>
             <div style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 24px;">
-              <strong>Target Use Cases:</strong> Lone-worker Duress Audio, Ultrasonic Beacon Hunting, Personal Travel Safety, Voice Anomaly Scoring.
+              <strong>Target Use Cases:</strong> Lone-worker Safety, Acoustic Hazard Alerts, Personal Travel Safety, Offline Voice Anomaly Detection.
             </div>
             <div class="bento-actions">
               <a href="/commercial-licensing.html" class="btn btn-primary btn-sm">Commercial Licensing &rarr;</a>
@@ -244,12 +244,12 @@
               <span class="badge badge-live"><span class="badge-dot"></span> Core Infrastructure</span>
             </div>
             <h3>ScutariCore</h3>
-            <div class="tagline">Hardware Profiler, ADPF Governor & RASP</div>
+            <div class="tagline">Hardware Profiler, ADPF Governor &amp; Runtime Integrity</div>
             <p class="desc">
-              Unified hardware sensor abstraction, magnetometer anomaly detection, BLE Bloom filter scanners, Android ADPF thermal headroom governor, and offline Ed25519 cryptographic license validation foundation for Flutter.
+              Unified hardware sensor abstraction, magnetometer anomaly detection, lightweight local Bluetooth scanning without logging raw device identifiers, Android ADPF thermal headroom governor, and instant offline Ed25519 signature verification for Flutter.
             </p>
             <div style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 24px;">
-              <strong>Target Use Cases:</strong> Bug Sweepers, Hardware Integrity Checks (Frida/Root), Thermal Scaling, Offline Licensing Gate.
+              <strong>Target Use Cases:</strong> Guided Privacy Sweeps, Device Integrity Checks, Thermal Scaling, Offline Licensing Gate.
             </div>
             <div class="bento-actions">
               <a href="/sdk/scutaricore/" class="btn btn-secondary btn-sm">View ScutariCore Docs &rarr;</a>
@@ -266,7 +266,7 @@
         <div class="section-header">
           <span class="section-eyebrow">RUNTIME ARCHITECTURE & AUDITING</span>
           <h2>Don't Trust Us&mdash;Inspect It.</h2>
-          <p>Strict on-device execution verified by Android Manifest inspections, memory sanitizers, and network sniffer dumps.</p>
+          <p>Strict on-device execution verified by Android Manifest inspections, zero disk persistence audits, and network sniffer dumps.</p>
         </div>
 
         <!-- Clean Visual Flow -->
@@ -284,7 +284,7 @@
             <span class="pipeline-badge">02</span>
             <div>
               <div>Local Ring Buffer</div>
-              <div style="font-size: 0.8rem; color: var(--text-tertiary);">Volatile RAM Only</div>
+              <div style="font-size: 0.8rem; color: var(--text-tertiary);">Short Rolling Buffers</div>
             </div>
           </div>
           <span class="pipeline-arrow">&rarr;</span>
@@ -293,7 +293,7 @@
             <span class="pipeline-badge">03</span>
             <div>
               <div>LiteRT On-Device Model</div>
-              <div style="font-size: 0.8rem; color: var(--text-tertiary);">ARM NPU / GPU Delegate</div>
+              <div style="font-size: 0.8rem; color: var(--text-tertiary);">LiteRT Hardware Acceleration</div>
             </div>
           </div>
           <span class="pipeline-arrow">&rarr;</span>
@@ -322,8 +322,8 @@
               <tbody>
                 <tr>
                   <td><strong>Inference Latency</strong></td>
-                  <td><strong style="color: #0066CC;">&lt; 18ms</strong></td>
-                  <td>Mid-range Android (Google Pixel 7a / Snapdragon 7 Gen 1), ARM NPU delegate</td>
+                  <td><strong style="color: #0066CC;">Real-Time</strong></td>
+                  <td>Real-time on-device inference powered by LiteRT</td>
                 </tr>
                 <tr>
                   <td><strong>Binary Size Impact</strong></td>
@@ -337,8 +337,8 @@
                 </tr>
                 <tr>
                   <td><strong>License Verification</strong></td>
-                  <td><strong style="color: #0066CC;">&lt; 1 ms</strong></td>
-                  <td>Ed25519 asymmetric signature verification performed in volatile memory at boot</td>
+                  <td><strong style="color: #0066CC;">Instant</strong></td>
+                  <td>Instant offline Ed25519 signature verification in memory on application launch</td>
                 </tr>
               </tbody>
             </table>
@@ -371,7 +371,7 @@
                 <td><strong>Best For</strong></td>
                 <td>Open-source projects, academic research, internal evaluation</td>
                 <td>Proprietary commercial mobile applications, commercial startups</td>
-                <td>Defense, regulated utilities, custom fleet deployments</td>
+                <td>Built for privacy-conscious users and teams building offline-first mobile tools</td>
               </tr>
               <tr>
                 <td><strong>Source Code Obligation</strong></td>
@@ -395,7 +395,7 @@
                 <td><strong>Support &amp; SLA</strong></td>
                 <td>GitHub public issue tracker</td>
                 <td>Direct email support (Indie: 2 business days / Business: next-business-day SLA)</td>
-                <td>Dedicated channel &amp; priority architecture reviews</td>
+                <td>Direct founder/developer support &amp; priority architecture reviews</td>
               </tr>
               <tr>
                 <td><strong>Commercial Pricing</strong></td>
@@ -420,8 +420,8 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">FIELD-TESTED IN PRODUCTION</span>
-          <h2>Battle-Hardened in Commercial App Stores.</h2>
-          <p>Our SDKs are not theoretical wrappers. They power our own consumer security and counter-surveillance suite on live devices:</p>
+          <h2>Shipped on Google Play.</h2>
+          <p>Our SDKs power our own consumer privacy and offline safety applications on live devices:</p>
         </div>
 
         <div class="pillars-grid" style="grid-template-columns: repeat(2, 1fr); margin-top: 0;">
@@ -438,7 +438,7 @@
             <!-- LAUNCH FLIP: Change badge to "Live on Android" and add Google Play URL -->
             <span class="badge badge-beta" style="margin-bottom: 12px;"><span class="badge-dot"></span> Launching Soon</span>
             <h3>RoomClear</h3>
-            <p>Production reference implementation of <strong>ScutariCore</strong> for hardware magnetometer sweeps, BLE Bloom filters, and lens strobe hunting.</p>
+            <p>Production reference implementation of <strong>ScutariCore</strong> for hardware magnetometer sweeps, lightweight Bluetooth scanning, and optical lens reflection detection.</p>
             <div style="margin-top: 16px;">
               <a href="/roomclear.html" style="font-size: 0.88rem; color: #0066CC; font-weight: 600;">Inspect Reference App &rarr;</a>
             </div>

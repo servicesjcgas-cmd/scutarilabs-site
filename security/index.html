@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Security &amp; Trust Center | ScutariLabs</title>
-  <meta name="description" content="Verifiable air-gap architecture, zero outbound telemetry, volatile RAM sandboxing, offline Ed25519 licensing, and procurement compliance documentation for ScutariLabs apps and SDKs.">
+  <meta name="description" content="Verifiable air-gap architecture, zero outbound telemetry, zero disk persistence, instant offline Ed25519 licensing, and compliance documentation for ScutariLabs apps and SDKs.">
   <link rel="canonical" href="https://scutarilabs.com/security">
   <meta property="og:title" content="Security &amp; Trust Center | ScutariLabs">
   <meta property="og:description" content="Verifiable on-device execution, zero cloud telemetry, hardware-level air-gap architecture, and corporate UK GDPR compliance facts.">
@@ -83,7 +83,7 @@
           Zero Outbound Telemetry.<br>Verifiable Silicon Boundaries.
         </h1>
         <p class="lead" style="max-width: 800px; margin: 0 auto 36px;">
-          ScutariLabs engineers air-gapped mobile applications and on-device machine intelligence SDKs (<strong>ScutariCore</strong> &amp; <strong>Scutari Audio Core</strong>). Our security posture is built on physical data elimination rather than administrative promises: zero cloud egress, volatile RAM-only sensor inference, and offline cryptographic verification.
+          ScutariLabs engineers air-gapped mobile applications and on-device machine intelligence SDKs (<strong>ScutariCore</strong> &amp; <strong>Scutari Audio Core</strong>). Our security posture is built on physical data elimination rather than administrative promises: zero cloud egress, zero disk persistence with short rolling in-memory buffers, and instant offline Ed25519 signature verification.
         </p>
         <div class="hero-ctas">
           <a href="#verification" class="btn btn-outline btn-lg">Independent Verification Checklist &darr;</a>
@@ -98,14 +98,14 @@
             <div class="bench-desc">Zero egress packets transmitted; Airplane Mode verified</div>
           </div>
           <div class="bench-col">
-            <div class="bench-num">&lt; 1 ms</div>
+            <div class="bench-num">Instant</div>
             <div class="bench-label">Ed25519 Local Check</div>
-            <div class="bench-desc">Offline asymmetric signature check; zero remote activation calls</div>
+            <div class="bench-desc">Instant offline Ed25519 signature verification; zero remote activation calls</div>
           </div>
           <div class="bench-col">
-            <div class="bench-num">Volatile RAM</div>
-            <div class="bench-label">Ephemeral Buffers</div>
-            <div class="bench-desc">Raw sensor streams scrubbed immediately; zero disk writes</div>
+            <div class="bench-num">Zero Disk</div>
+            <div class="bench-label">Persistence</div>
+            <div class="bench-desc">Audio and sensor data processed in rolling in-memory buffers; zero disk writes</div>
           </div>
           <div class="bench-col">
             <div class="bench-num">UK Ltd</div>
@@ -136,9 +136,9 @@
               <span class="badge badge-live"><span class="badge-dot"></span> Air-Gapped</span>
             </div>
             <h3>Local Hardware Execution (Zero Cloud APIs)</h3>
-            <div class="tagline">LiteRT &bull; ARM NPU &bull; Qualcomm Hexagon &bull; Vulkan GPU</div>
+            <div class="tagline">LiteRT &bull; On-Device Machine Learning &bull; Hardware Acceleration</div>
             <p class="desc">
-              All machine learning inference (including YAMNet acoustic classifiers and optical edge models) runs locally on device silicon delegates using Google LiteRT (TensorFlow Lite runtime). The runtime makes zero outbound HTTP/REST calls, loads zero remote model weights at runtime, and contains zero remote analytics, tracking SDKs, or crash telemetry endpoints.
+              All machine learning inference (including YAMNet acoustic classifiers and optical edge models) runs locally on-device using Google LiteRT (TensorFlow Lite runtime). The runtime makes zero outbound HTTP/REST calls, loads zero remote model weights at runtime, and contains zero remote analytics, tracking SDKs, or crash telemetry endpoints.
             </p>
           </div>
 
@@ -151,10 +151,10 @@
               </div>
               <span class="badge badge-live"><span class="badge-dot"></span> Memory Sandboxed</span>
             </div>
-            <h3>Volatile RAM vs. Local Persistence</h3>
-            <div class="tagline">Ephemeral Ring-Buffers vs. User-Controlled Artifacts</div>
+            <h3>In-Memory Processing vs. Local Persistence</h3>
+            <div class="tagline">Short Rolling Buffers vs. User-Controlled Artifacts</div>
             <p class="desc">
-              <strong>Raw Sensor Streams:</strong> Audio PCM samples, optical camera frames, and magnetometer readings reside strictly in ephemeral circular RAM buffers. Once feature extraction and scoring complete, memory buffers are immediately zeroed and scrubbed. Raw streams are never committed to non-volatile flash storage.<br><br>
+              <strong>Raw Sensor Streams:</strong> Audio PCM samples, optical camera frames, and magnetometer readings reside strictly in short rolling in-memory buffers. Audio and sensor data is processed locally and never written to storage or sent off-device. Once feature extraction and classification complete, rolling buffers are overwritten as new samples arrive; raw streams are never committed to non-volatile flash storage.<br><br>
               <strong>Persistent Artifacts:</strong> Any persistence is strictly user-initiated, local, and encrypted (e.g. encrypted SQLite database for audit event logs, offline Ed25519 <code>.lic</code> key files, or user-exported PDF compliance reports).
             </p>
           </div>
@@ -187,31 +187,31 @@
                   <td><strong>Travel Safe AI</strong><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">Acoustic Threat Detection</span></td>
                   <td><code>RECORD_AUDIO</code><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">(Microphone)</span></td>
                   <td><strong style="color: #10B981;">0 Bytes (Air-gapped)</strong></td>
-                  <td>Real-time acoustic inference in volatile RAM only. Audio is classified into threat categories (alarms, glass breaks) and instantly scrubbed. Audio is never saved to disk.</td>
+                  <td>Real-time acoustic inference in short rolling in-memory buffers. Audio is classified into safety categories (alarms, hazards); audio is processed locally and never written to storage or sent off-device.</td>
                 </tr>
                 <tr>
                   <td><strong>RoomClear</strong><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">Bug &amp; Lens Sweeper</span></td>
-                  <td><code>RECORD_AUDIO</code><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">(Ultrasonic FFT Analyzer)</span></td>
+                  <td><code>RECORD_AUDIO</code><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">(Acoustic Frequency Analyzer)</span></td>
                   <td><strong style="color: #10B981;">0 Bytes (Air-gapped)</strong></td>
-                  <td>Executes local Fast Fourier Transforms to detect 18 kHz&ndash;22 kHz near-ultrasound covert audio beacons. Buffer discarded after spectral energy calculation.</td>
+                  <td>Executes local frequency analysis to detect anomalous high-frequency acoustic signals. Buffers are processed strictly in memory and discarded.</td>
                 </tr>
                 <tr>
                   <td><strong>RoomClear</strong><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">Hardware Magnetometer</span></td>
                   <td>Native Sensor Access<br><span style="font-size: 0.8rem; color: var(--text-tertiary);">(No privileged permission)</span></td>
                   <td><strong style="color: #10B981;">0 Bytes (Air-gapped)</strong></td>
-                  <td>Reads local triaxial microtesla (&micro;T) gradients to isolate PCB electromagnetic coils and transformer fields. Retained in RAM during sweep; never logged off-device.</td>
+                  <td>Reads local triaxial microtesla (&micro;T) gradients to isolate PCB electromagnetic coils and transformer fields. Retained in memory during sweep; never logged off-device.</td>
                 </tr>
                 <tr>
                   <td><strong>RoomClear</strong><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">Rogue Tracker Detection</span></td>
                   <td><code>BLUETOOTH_SCAN</code><br><code>ACCESS_FINE_LOCATION</code><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">(Android OS requirement for BLE)</span></td>
                   <td><strong style="color: #10B981;">0 Bytes (Air-gapped)</strong></td>
-                  <td>Scans for unbonded BLE beacons and covert trackers using on-device Bloom filters. GPS coordinates are strictly used locally to stamp PDF audit kits if user requests export.</td>
+                  <td>Lightweight local Bluetooth scanning without logging raw device identifiers to detect anomalous tracker beacons. GPS coordinates are strictly used locally to stamp PDF audit kits if user requests export.</td>
                 </tr>
                 <tr>
                   <td><strong>RoomClear</strong><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">Optical Lens Sweep</span></td>
                   <td><code>CAMERA</code> &amp; Flashlight</td>
                   <td><strong style="color: #10B981;">0 Bytes (Air-gapped)</strong></td>
-                  <td>Drives high-contrast strobe retro-reflection and local ML lens bounding. Video frames stream directly to volatile RAM and are destroyed immediately. Zero photo/video disk writes.</td>
+                  <td>Drives high-contrast strobe reflection assistance and local ML lens bounding. Video frames are processed in short rolling in-memory buffers and are never written to storage or sent off-device.</td>
                 </tr>
               </tbody>
             </table>
@@ -224,7 +224,7 @@
     <section id="hardening">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">// RUNTIME APPLICATION SELF-PROTECTION &amp; CRYPTOGRAPHY</span>
+          <span class="section-eyebrow">// RUNTIME INTEGRITY &amp; CRYPTOGRAPHY</span>
           <h2>Hardened Runtime. Offline Verification.</h2>
           <p>Protecting enterprise intellectual property and host application integrity without relying on continuous cloud telemetry or fragile license servers.</p>
         </div>
@@ -236,9 +236,9 @@
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
               </svg>
             </div>
-            <h3>ScutariVault &amp; RASP</h3>
+            <h3>ScutariVault &amp; Runtime Integrity</h3>
             <p>
-              On-device Runtime Application Self-Protection enforcing window shielding (<code>FLAG_SECURE</code> to block unauthorized screenshots and task switcher previews), Frida/Xposed dynamic hooking awareness, and root/tamper environment flags.
+              On-device runtime application integrity controls providing window shielding (<code>FLAG_SECURE</code> to prevent unauthorized screenshots and task switcher previews), basic execution environment checks, and tamper-resilient local operational safeguards.
             </p>
           </div>
 
@@ -262,7 +262,7 @@
             </div>
             <h3>Offline Ed25519 Cryptography</h3>
             <p>
-              Commercial licenses validate on application boot via local asymmetric Ed25519 public-key signature verification in under 1 ms (&lt;1ms). Zero calls to activation servers, zero runtime license pings, and 100% operational uptime in complete network dead zones.
+              Commercial licenses validate on application boot via instant offline Ed25519 signature verification. Zero calls to activation servers, zero runtime license pings, and 100% operational uptime in complete network dead zones.
             </p>
           </div>
         </div>
@@ -305,7 +305,7 @@
           <div class="bento-card">
             <h3>UK GDPR &amp; Data Minimization</h3>
             <p class="desc" style="margin-bottom: 0;">
-              Under the UK General Data Protection Regulation (UK GDPR) and Data Protection Act 2018 (DPA 2018), personal data requires lawful grounds, minimization, and safeguarding. By architecting our mobile software and SDKs to process sensor streams locally in volatile RAM with zero egress, <strong>ScutariLabs collects, stores, and processes 0 bytes of customer or end-user sensor telemetry</strong>. Because no runtime telemetry crosses device boundaries, enterprise licensees retain complete data sovereignty with zero third-party data processing risk.
+              Under the UK General Data Protection Regulation (UK GDPR) and Data Protection Act 2018 (DPA 2018), personal data requires lawful grounds, minimization, and safeguarding. By architecting our mobile software and SDKs to process sensor streams locally in short rolling in-memory buffers with zero disk persistence and zero egress, <strong>ScutariLabs collects, stores, and processes 0 bytes of customer or end-user sensor telemetry</strong>. Because no runtime telemetry crosses device boundaries, enterprise licensees retain complete data sovereignty with zero third-party data processing risk.
             </p>
           </div>
         </div>
@@ -350,7 +350,7 @@
         <div class="bento-card" style="margin-top: 32px; border-left: 4px solid var(--accent-cobalt); background: #FFFFFF;">
           <h4 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--text-primary);">Scope &amp; Responsible Use Notice</h4>
           <p style="font-size: 0.92rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">
-            ScutariLabs applications and SDKs provide situational awareness, local acoustic scoring, and hardware-level counter-surveillance assistance. They are software engineering utilities and <strong>do not replace statutory emergency dispatch services (such as 999, 112, or 911)</strong>, professional physical security personnel, or certified law-enforcement technical countermeasures. ScutariLabs software must not be deployed in life-critical dispatch systems where software failure could directly cause physical injury or death.
+            ScutariLabs applications and SDKs provide situational awareness, offline acoustic safety alerts, and local room privacy inspection assistance. They are software engineering utilities and <strong>do not replace statutory emergency dispatch services (such as 999, 112, or 911)</strong>, professional physical security personnel, or certified law-enforcement technical countermeasures. ScutariLabs software must not be deployed in life-critical dispatch systems where software failure could directly cause physical injury or death.
           </p>
         </div>
       </div>
@@ -391,7 +391,7 @@
             <div style="flex-grow: 1;">
               <h3 style="font-size: 1.2rem; margin-bottom: 6px;">Offline Ed25519 License Validation</h3>
               <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6;">
-                Sever all Wi-Fi, cellular, and Bluetooth interfaces on the target test device. Provide your signed commercial <code>.lic</code> key file to the SDK initialization routine. Confirm that initialization succeeds in under 1 ms (&lt;1ms) without initiating DNS lookups, TCP handshakes, or throwing network unreachable exceptions.
+                Sever all Wi-Fi, cellular, and Bluetooth interfaces on the target test device. Provide your signed commercial <code>.lic</code> key file to the SDK initialization routine. Confirm that initialization succeeds instantly without initiating DNS lookups, TCP handshakes, or throwing network unreachable exceptions.
               </p>
             </div>
           </div>

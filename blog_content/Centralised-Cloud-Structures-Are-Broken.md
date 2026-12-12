@@ -27,18 +27,18 @@ You cannot patch your way out of an architectural flaw. The only way to guarante
 
 ## Why the ScutariLabs SDK Architecture Is Superior
 
-The **ScutariLabs SDK** is engineered around a strict **zero-cloud, on-device-first architecture**. Instead of offloading intelligence to remote data centers, our SDK executes machine learning inference, signal processing, and threat analysis locally on the device's own silicon—leveraging the native CPU, GPU, and Neural Processing Unit (NPU).
+The **ScutariLabs SDK** is engineered around a strict **zero-cloud, on-device-first architecture**. Instead of offloading intelligence to remote data centers, our SDK executes real-time on-device inference powered by LiteRT, signal processing, and safety analysis locally on the device's own processor.
 
 | Security Dimension | Traditional Cloud-First SDKs | ScutariLabs Zero-Cloud SDK |
 | :--- | :--- | :--- |
-| **Data Processing** | Sent over APIs to remote cloud servers | Executed 100% locally on device silicon (CPU/GPU/NPU) |
+| **Data Processing** | Sent over APIs to remote cloud servers | Real-time on-device inference powered by LiteRT |
 | **Attack Surface** | Cloud databases, API gateways, admin panels, vendor pipelines | Zero backend infrastructure holding user telemetry |
 | **Third-Party Breach Risk** | High (compromised vendors expose customer data) | Eliminated (no third-party cloud data pipelines or analytics trackers) |
 | **Offline Reliability** | Fails or degrades without Wi-Fi or cellular signal | Full operational capability completely offline |
 | **Privacy Model** | Policy-based (*"trust our servers"*) | Architectural guarantee (*"we can't leak what we don't have"*) |
 
 ### 1. Zero Server-Side Honeypots
-Because the ScutariLabs SDK processes all sensor inputs, audio streams, and network scans locally in ephemeral device memory, there is no central database of user activity for ransomware groups to encrypt or exfiltrate. Even if an adversary targeted our infrastructure tomorrow, there is no user vault to steal.
+Because the ScutariLabs SDK processes all sensor inputs, audio streams, and network scans locally in short rolling in-memory buffers with zero disk persistence, there is no central database of user activity for ransomware groups to encrypt or exfiltrate. Even if an adversary targeted our infrastructure tomorrow, there is no user vault to steal.
 
 ### 2. Immunity to Supply-Chain and Credential Cascading
 Many of late 2026's worst breaches didn't involve breaking cryptography—they involved impersonating staff or abusing third-party cloud tokens. By stripping out remote telemetry pipelines, third-party analytics SDKs, and cloud storage dependencies, the ScutariLabs SDK removes the supply-chain links that attackers exploit.
@@ -51,7 +51,7 @@ Security and personal safety tools fail precisely when you need them most if the
 Zero-cloud architecture isn't a theoretical whitepaper—it powers our entire suite of privacy-first mobile security tools for travelers and lone workers:
 
 * **Travel Safe AI:** Runs offline acoustic threat detection and earbud translation directly on your device—meaning your microphone feed never touches a remote server.
-* **RoomClear:** Performs tactical bug-sweeping and hidden camera detection using local hardware sensors, with zero cloud uploads of your physical environment.
+* **RoomClear:** Performs guided 60-second privacy sweeps and hidden camera detection using local hardware sensors, with zero cloud uploads of your physical environment.
 
 ## Security Is an Architecture, Not a Press Release
 

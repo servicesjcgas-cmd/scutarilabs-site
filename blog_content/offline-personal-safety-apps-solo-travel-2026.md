@@ -26,7 +26,7 @@ As security leaders highlighted in 2026, **unnecessary cloud dependence is a maj
 Built by **ScutariLabs**, **Travel Safe AI** is engineered from the ground up to operate **100% offline**. Instead of streaming your environment to a distant data center, it runs lightweight, specialized machine learning models directly on your smartphone's processor.
 
 ### Real-Time On-Device Acoustic Threat Detection
-Travel Safe AI uses local audio classification to monitor your surroundings for acoustic anomalies and potential threats in real time. Because all audio processing happens strictly in your device's volatile memory:
+Travel Safe AI uses local audio classification to monitor your surroundings for acoustic anomalies and potential threats in real time. Because all audio processing happens strictly in short rolling in-memory buffers on your device:
 * **Zero latency:** No waiting for a round-trip server response.
 * **Zero recording:** Audio is analyzed on the fly and immediately discarded—never saved to disk, never uploaded to the cloud, and never reviewed by humans.
 * **Works anywhere:** Full functionality in airplane mode, underground transit, or remote areas without roaming charges.
@@ -38,11 +38,11 @@ Navigating an unfamiliar city at night or handling a tense situation across a la
 
 | Safety Dimension | Cloud-Dependent Safety Apps | Travel Safe AI (ScutariLabs) |
 | :--- | :--- | :--- |
-| **Inference Latency** | 450ms – 2,200ms (Network dependent) | < 18ms (On-device ARM NPU delegate) |
+| **Inference Latency** | 450ms – 2,200ms (Network dependent) | Real-time on-device inference powered by LiteRT |
 | **Dead-Zone Availability** | Zero (Fails in subways, flights & remote areas) | 100% operational in airplane mode |
-| **Microphone Data Handling** | Streamed/stored on third-party cloud servers | Ephemeral RAM only; scrubbed immediately |
-| **Battery Overhead** | High (Constant cellular radio polling) | Low (< 2% battery consumption per 8hr shift) |
-| **Hardware Requirements** | 5G/4G connectivity required | Any Android 10+ handset with local DSP/NPU |
+| **Microphone Data Handling** | Streamed/stored on third-party cloud servers | Short rolling in-memory buffers; zero disk persistence |
+| **Battery Overhead** | High (Constant cellular radio polling) | Low (Duty-cycled background audio sampling) |
+| **Hardware Requirements** | 5G/4G connectivity required | Any modern Android 10+ handset |
 
 ## Built for Solo Travelers, Commuters, and Lone Workers
 

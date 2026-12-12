@@ -9,24 +9,24 @@
 
 ## 1. Architectural Philosophy: The Zero-Cloud Edge Guarantee
 
-ScutariLabs Ltd develops on-device machine intelligence SDKs and tactical utilities for Flutter and Android. Our core engineering principle is **data elimination rather than data minimization**:
+ScutariLabs Ltd is an independent UK on-device AI studio developing on-device machine intelligence SDKs and privacy-first mobile tools for Flutter and Android. Our core engineering principle is **data elimination rather than data minimization**:
 
 1. **Zero Outbound Telemetry (0 Bytes Egress):** SDK binaries omit `android.permission.INTERNET` from their manifests. Sensory data, inference classifications, and device telemetry never cross physical handset boundaries.
-2. **Volatile RAM-Only Processing:** Audio streams and sensory buffers are allocated strictly in ephemeral RAM ring buffers. Raw audio is processed through local feature extractors (Fast Fourier Transforms, Mel-spectrograms) and scrubbed immediately from memory without writing to disk.
-3. **Hardware-Accelerated Silicon Execution:** On-device machine learning inference executes locally via LiteRT (TensorFlow Lite runtime) utilizing native hardware delegates (ARM NPU, Qualcomm Hexagon DSP, Vulkan GPU).
-4. **Cryptographic Ed25519 Offline Licensing:** Commercial licenses are validated locally on handset initialization via Ed25519 asymmetric signature checks (< 1ms execution time). Zero calls to remote license verification servers.
+2. **Zero Disk Persistence:** Audio streams and sensory buffers are allocated strictly in short rolling in-memory buffers. Audio and sensor data is processed locally and never written to storage or sent off-device.
+3. **Real-Time On-Device Inference:** On-device machine learning inference executes locally via LiteRT (TensorFlow Lite runtime) with hardware acceleration where available.
+4. **Instant Offline Ed25519 Signature Verification:** Commercial licenses are validated locally on handset initialization via instant offline Ed25519 signature verification. Zero calls to remote license verification servers.
 
 ---
 
 ## 2. B2B Flutter SDK Suite
 
 ### 2.1 ScutariCore SDK
-ScutariCore is the baseline runtime foundation providing hardware profiling, thermal management, memory governance, and Runtime Application Self-Protection (RASP).
+ScutariCore is the baseline runtime foundation providing hardware profiling, thermal management, memory governance, and runtime application integrity controls.
 
 #### Key Components:
 - **`ScutariProfiler`**: Inspects device SoC, RAM, and NPU availability to route models dynamically between INT8 quantized (low-tier) and FP16 (high-tier) weights.
 - **`ScutariThermalGovernor`**: Integrates directly with Android Dynamic Performance Framework (ADPF) to throttle inference frequency before thermal throttling causes frame drops or OS kills.
-- **`ScutariVault`**: Zero-telemetry security vault enforcing screen shields (`FLAG_SECURE`), Frida/root detection, and encrypted local SQLite storage.
+- **`ScutariVault`**: Zero-telemetry security vault enforcing screen shields (`FLAG_SECURE`), device integrity checks, and encrypted local SQLite storage.
 
 #### Integration Example (Dart / Flutter):
 ```dart
@@ -61,7 +61,7 @@ On-device acoustic classification engine utilizing fine-tuned YAMNet convolution
 
 #### Key Features:
 - Acoustic anomaly detection (breaking glass, sirens, alarms, distress signals).
-- Low latency (< 18ms inference latency on mid-range Android ARM NPU).
+- Real-time on-device inference powered by LiteRT.
 - Continuous background monitoring with dynamic haptic/audio alert routing (stealth alerts directly to Bluetooth earbuds).
 
 #### Integration Example (Dart / Flutter):
@@ -89,18 +89,18 @@ void initAcousticEngine() async {
 
 ---
 
-## 3. Verified Performance & Footprint Benchmarks (2026 Test Environment)
+## 3. Technical Architecture & Performance Profile
 
-Testing conducted on mid-range consumer hardware: **Google Pixel 7a (Tensor G2 / Snapdragon 7 Gen 1 equivalent)**, Android 14/15, Flutter 3.x AOT release build.
+Testing conducted on modern Android hardware with Flutter release builds.
 
 | Benchmark Metric | Measured Value | Test Environment & Methodology |
 | :--- | :--- | :--- |
-| **Inference Latency** | **< 18 ms** | Mid-range SoC, ARM NPU delegate, LiteRT quantized INT8 model |
+| **Inference Latency** | **Real-Time** | Real-time on-device inference powered by LiteRT |
 | **Binary Footprint Impact** | **< 4.2 MB** | Flutter AOT compile overhead with native C++ FFI bindings |
-| **Offline Key Verification** | **< 1 ms** | Ed25519 cryptographic local signature check on application launch |
-| **Volatile RAM Footprint** | **~24 MB** | Peak memory usage during continuous acoustic spectrogram inference |
+| **Offline Key Verification** | **Instant** | Instant offline Ed25519 signature verification on application launch |
+| **In-Memory Footprint** | **~24 MB** | Peak memory usage during continuous acoustic spectrogram inference |
 | **Network Telemetry Egress** | **0 Bytes** | Wi-Fi/Cellular packet sniffer confirmed; zero internet permissions |
-| **Battery Consumption** | **< 2% per 8hr** | Duty-cycled background audio sampling with ADPF thermal scaling |
+| **Battery Overhead** | **Low** | Duty-cycled background audio sampling with ADPF thermal scaling |
 
 ---
 
@@ -138,12 +138,12 @@ ScutariLabs SDKs are distributed under a transparent dual-licensing framework go
 
 ### Tier 4: Enterprise / Fleet Commercial License
 - **Cost:** From £3,500 / year
-- **Eligibility:** Regulated utilities, defense, OEMs, agencies, and large fleets.
+- **Eligibility:** High-assurance enterprise teams, privacy-conscious organizations, OEMs, and volume fleets.
 - **Scope:** Unlimited App IDs, white-label / OEM distribution rights.
 - **Features Included:**
   - Custom native / C++ FFI builds and optional source code escrow
   - Custom Master Services Agreement (MSA) with negotiable liability and IP indemnity
-  - Dedicated communication channel and priority architecture reviews
+  - Direct founder/developer support and priority architecture reviews
   - Invoice / Purchase Order (PO) billing via `admin@scutarilabs.com`
 
 ---
@@ -157,8 +157,8 @@ ScutariLabs SDKs are distributed under a transparent dual-licensing framework go
 
 ### RoomClear (`/roomclear.html`)
 - **Status:** Launching Soon.
-- **Core Functionality:** Tactical counter-surveillance tool detecting hidden cameras and bugging hardware in rentals, hotels, and meeting rooms.
-- **Sensing Primitives:** Magnetometer anomalies, optical lens retro-reflections, ultrasonic FFT beacons (18kHz–22kHz), and BLE tracker Bloom filters.
+- **Core Functionality:** Guided privacy sweep tool detecting hidden cameras and anomalous signals in rentals, hotels, and meeting rooms.
+- **Sensing Primitives:** Magnetometer anomalies, optical lens reflection detection, acoustic frequency analysis, and lightweight local Bluetooth scanning without logging raw device identifiers.
 
 ---
 

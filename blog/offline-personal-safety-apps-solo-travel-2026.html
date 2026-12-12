@@ -88,7 +88,7 @@
 <h2>Enter Travel Safe AI: Situational Awareness Without the Cloud</h2>
 <p>Built by <strong>ScutariLabs</strong>, <strong>Travel Safe AI</strong> is engineered from the ground up to operate <strong>100% offline</strong>. Instead of streaming your environment to a distant data center, it runs lightweight, specialized machine learning models directly on your smartphone's processor.</p>
 <h3>Real-Time On-Device Acoustic Threat Detection</h3>
-<p>Travel Safe AI uses local audio classification to monitor your surroundings for acoustic anomalies and potential threats in real time. Because all audio processing happens strictly in your device's volatile memory:
+<p>Travel Safe AI uses local audio classification to monitor your surroundings for acoustic anomalies and potential threats in real time. Because all audio processing happens strictly in short rolling in-memory buffers on your device:
 * <strong>Zero latency:</strong> No waiting for a round-trip server response.
 * <strong>Zero recording:</strong> Audio is analyzed on the fly and immediately discarded—never saved to disk, never uploaded to the cloud, and never reviewed by humans.
 * <strong>Works anywhere:</strong> Full functionality in airplane mode, underground transit, or remote areas without roaming charges.</p>
@@ -107,7 +107,7 @@
 <tr>
 <td style="text-align: left;"><strong>Inference Latency</strong></td>
 <td style="text-align: left;">450ms – 2,200ms (Network dependent)</td>
-<td style="text-align: left;">&lt; 18ms (On-device ARM NPU delegate)</td>
+<td style="text-align: left;">Real-time on-device inference powered by LiteRT</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Dead-Zone Availability</strong></td>
@@ -117,17 +117,17 @@
 <tr>
 <td style="text-align: left;"><strong>Microphone Data Handling</strong></td>
 <td style="text-align: left;">Streamed/stored on third-party cloud servers</td>
-<td style="text-align: left;">Ephemeral RAM only; scrubbed immediately</td>
+<td style="text-align: left;">Short rolling in-memory buffers; zero disk persistence</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Battery Overhead</strong></td>
 <td style="text-align: left;">High (Constant cellular radio polling)</td>
-<td style="text-align: left;">Low (&lt; 2% battery consumption per 8hr shift)</td>
+<td style="text-align: left;">Low (Duty-cycled background audio sampling)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Hardware Requirements</strong></td>
 <td style="text-align: left;">5G/4G connectivity required</td>
-<td style="text-align: left;">Any Android 10+ handset with local DSP/NPU</td>
+<td style="text-align: left;">Any modern Android 10+ handset</td>
 </tr>
 </tbody>
 </table>
@@ -157,7 +157,7 @@
 <div class="bento-card" style="margin-top: 40px; padding: 32px; background: #FFFFFF; border: 1px solid var(--border-hairline);">
   <h3 style="font-size: 1.25rem; margin-bottom: 8px; color: var(--text-primary);">Explore ScutariLabs</h3>
   <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">
-    Air-gapped mobile applications and on-device machine intelligence SDKs engineered for absolute privacy. Zero cloud telemetry, volatile RAM processing.
+    Air-gapped mobile applications and on-device machine intelligence SDKs engineered for absolute privacy. Zero cloud telemetry, zero disk persistence.
   </p>
   <div style="display: flex; gap: 12px; flex-wrap: wrap;">
     <a href="/#apps" class="btn btn-outline btn-sm">Explore Travel Safe AI &amp; RoomClear &rarr;</a>

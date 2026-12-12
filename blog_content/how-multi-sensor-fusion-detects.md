@@ -9,7 +9,7 @@ If you have ever downloaded a hidden-camera detector app before checking into a 
 
 Single-sensor bug-sweeping apps fail because they rely on noisy proxies. Every modern hotel room or apartment is packed with ferrous metal, Bluetooth peripherals, and reflective glass. Treating any one of those signals as proof of a covert camera guarantees an unusable false-positive rate.
 
-As we wrap up final testing on **RoomClear**, we built the app around a different premise: a hidden camera rarely leaves a single unmistakable signature, but it almost always leaves a *corroborated* one. By fusing three independent hardware streams in real time—entirely on-device and in volatile RAM—RoomClear turns a 60-second room sweep into an actionable, low-noise security check.
+As we wrap up final testing on **RoomClear**, we built the app around a different premise: a hidden camera rarely leaves a single unmistakable signature, but it almost always leaves a *corroborated* one. By fusing three independent hardware streams in real time—entirely on-device using short rolling in-memory buffers—RoomClear turns a 60-second room sweep into an actionable, low-noise privacy check.
 
 ---
 
@@ -41,10 +41,10 @@ Camera lenses are designed to focus light onto an image sensor, which creates a 
 
 RoomClear pulses the device’s illumination in sync with high-frame-rate capture, comparing consecutive frames to separate static specular glare (like chrome fixtures or window reflections) from true optical-cavity returns.
 
-### 3. On-Device BLE Bloom Filters
+### 3. Lightweight Local Bluetooth Scanning
 Even when a covert camera does not broadcast an open Wi-Fi SSID, many modern units expose Bluetooth Low Energy (BLE) advertisement packets during pairing, standby, or low-power wake cycles.
 
-To flag suspicious hardware profiles without querying a cloud database—or storing a log of every innocent device in the building—RoomClear checks incoming BLE advertisement frames against a compact, local Bloom filter of known covert chipset signatures and anomalous manufacturer payloads. Lookups happen in microseconds with a tiny memory footprint and zero outbound network calls.
+To flag suspicious hardware profiles without querying a cloud database—or storing a log of every innocent device in the building—RoomClear uses lightweight local Bluetooth scanning without logging raw device identifiers to check incoming BLE advertisement frames against known IoT chipset signatures and anomalous manufacturer payloads. Lookups happen locally with a tiny memory footprint and zero outbound network calls.
 
 ---
 
@@ -64,6 +64,6 @@ By weighting spatial and temporal overlap across all three feeds, RoomClear cuts
 
 A privacy tool that uploads video frames of your hotel room or logs nearby Bluetooth identifiers to a remote server defeats its own purpose.
 
-Like every product built at ScutariLabs, RoomClear runs completely air-gapped. Optical frames, magnetometer vectors, and BLE payloads are processed strictly in volatile RAM and discarded the moment the sweep ends. Nothing is written to disk, nothing phones home for "cloud verification," and the app works identically on airplane mode.
+Like every product built at ScutariLabs, RoomClear runs completely air-gapped. Optical frames, magnetometer vectors, and BLE payloads are processed strictly in short rolling in-memory buffers and discarded the moment the sweep ends. Zero disk persistence: audio and sensor data is processed locally and never written to storage or sent off-device, nothing phones home for "cloud verification," and the app works identically on airplane mode.
 
 RoomClear is in its final stretch of pre-release testing. If you want to follow the rollout—or you are building privacy-critical mobile software and want to see how our underlying sensor and edge-processing primitives work—keep an eye on our upcoming release notes.

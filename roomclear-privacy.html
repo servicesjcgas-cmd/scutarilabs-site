@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy | RoomClear | ScutariLabs</title>
-  <meta name="description" content="Privacy Policy for RoomClear bug-sweeping tool by ScutariLabs Ltd. 100% on-device processing.">
+  <meta name="description" content="Privacy Policy for RoomClear room privacy inspection tool by ScutariLabs Ltd. 100% on-device processing.">
   <link rel="stylesheet" href="/css/main.css">
 </head>
 <body>
@@ -55,12 +55,12 @@
       Effective Date: November 2026 &bull; Developer Entity: ScutariLabs Ltd
     </div>
 
-    <p>RoomClear by ScutariLabs Ltd is a tactical counter-surveillance and bug-sweeping tool. We operate on a strict "Zero-Trust, Zero-Cloud" architecture. 100% of sensor processing occurs locally on your device hardware.</p>
+    <p>RoomClear by ScutariLabs Ltd is an offline room privacy inspection and guided sweep tool. We operate on a strict "Zero-Trust, Zero-Cloud" architecture. 100% of sensor processing occurs locally on your device hardware.</p>
 
     <h2>1. Hardware Permissions & Data Handling</h2>
     <ul>
-      <li><strong>Camera & Flashlight:</strong> Used exclusively for real-time optical lens hunting (retro-reflective strobe) and Edge ML object detection. Optical frames are processed ephemerally in volatile RAM and are immediately destroyed. Zero video or photos are ever written to disk or transmitted to a cloud server.</li>
-      <li><strong>Microphone (RECORD_AUDIO):</strong> Used exclusively for the Ultrasonic Analyzer to run a local Fast Fourier Transform (FFT) checking for 18kHz-22kHz acoustic beacons. Audio streams are analyzed in volatile RAM and immediately discarded. No audio is ever recorded, stored, or uploaded.</li>
+      <li><strong>Camera & Flashlight:</strong> Used exclusively for real-time optical lens reflection detection and Edge ML object highlighting. Optical frames are processed in short rolling in-memory buffers and are never written to storage or sent off-device.</li>
+      <li><strong>Microphone (RECORD_AUDIO):</strong> Used exclusively to analyze local acoustic frequencies for high-frequency hardware beacons. Audio data is processed locally in short rolling in-memory buffers and never written to storage or sent off-device.</li>
       <li><strong>Bluetooth & Location (ACCESS_FINE_LOCATION):</strong> Android OS requires Fine Location permission to scan for Bluetooth Low Energy (BLE) frequencies and smart trackers. GPS coordinates are strictly used locally to stamp PDF audit logs if the user manually initiates an export. This data never leaves your device.</li>
     </ul>
 

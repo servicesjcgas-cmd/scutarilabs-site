@@ -90,7 +90,7 @@
 </ul>
 <p>You cannot patch your way out of an architectural flaw. The only way to guarantee that user data cannot be stolen from your servers is to <strong>never put it on a server in the first place.</strong></p>
 <h2>Why the ScutariLabs SDK Architecture Is Superior</h2>
-<p>The <strong>ScutariLabs SDK</strong> is engineered around a strict <strong>zero-cloud, on-device-first architecture</strong>. Instead of offloading intelligence to remote data centers, our SDK executes machine learning inference, signal processing, and threat analysis locally on the device's own silicon—leveraging the native CPU, GPU, and Neural Processing Unit (NPU).</p>
+<p>The <strong>ScutariLabs SDK</strong> is engineered around a strict <strong>zero-cloud, on-device-first architecture</strong>. Instead of offloading intelligence to remote data centers, our SDK executes real-time on-device inference powered by LiteRT, signal processing, and safety analysis locally on the device's own processor.</p>
 <table>
 <thead>
 <tr>
@@ -103,7 +103,7 @@
 <tr>
 <td style="text-align: left;"><strong>Data Processing</strong></td>
 <td style="text-align: left;">Sent over APIs to remote cloud servers</td>
-<td style="text-align: left;">Executed 100% locally on device silicon (CPU/GPU/NPU)</td>
+<td style="text-align: left;">Real-time on-device inference powered by LiteRT</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Attack Surface</strong></td>
@@ -128,7 +128,7 @@
 </tbody>
 </table>
 <h3>1. Zero Server-Side Honeypots</h3>
-<p>Because the ScutariLabs SDK processes all sensor inputs, audio streams, and network scans locally in ephemeral device memory, there is no central database of user activity for ransomware groups to encrypt or exfiltrate. Even if an adversary targeted our infrastructure tomorrow, there is no user vault to steal.</p>
+<p>Because the ScutariLabs SDK processes all sensor inputs, audio streams, and network scans locally in short rolling in-memory buffers with zero disk persistence, there is no central database of user activity for ransomware groups to encrypt or exfiltrate. Even if an adversary targeted our infrastructure tomorrow, there is no user vault to steal.</p>
 <h3>2. Immunity to Supply-Chain and Credential Cascading</h3>
 <p>Many of late 2026's worst breaches didn't involve breaking cryptography—they involved impersonating staff or abusing third-party cloud tokens. By stripping out remote telemetry pipelines, third-party analytics SDKs, and cloud storage dependencies, the ScutariLabs SDK removes the supply-chain links that attackers exploit.</p>
 <h3>3. True Offline Resilience</h3>
@@ -137,7 +137,7 @@
 <p>Zero-cloud architecture isn't a theoretical whitepaper—it powers our entire suite of privacy-first mobile security tools for travelers and lone workers:</p>
 <ul>
 <li><strong>Travel Safe AI:</strong> Runs offline acoustic threat detection and earbud translation directly on your device—meaning your microphone feed never touches a remote server.</li>
-<li><strong>RoomClear:</strong> Performs tactical bug-sweeping and hidden camera detection using local hardware sensors, with zero cloud uploads of your physical environment.</li>
+<li><strong>RoomClear:</strong> Performs guided 60-second privacy sweeps and hidden camera detection using local hardware sensors, with zero cloud uploads of your physical environment.</li>
 </ul>
 <h2>Security Is an Architecture, Not a Press Release</h2>
 <p>After every major breach, organizations publish the same boilerplate statement: <em>"We take your privacy seriously and are working with authorities."</em> Those words offer cold comfort once millions of records are already circulating on dark web forums.</p>
@@ -159,7 +159,7 @@
 <div class="bento-card" style="margin-top: 40px; padding: 32px; background: #FFFFFF; border: 1px solid var(--border-hairline);">
   <h3 style="font-size: 1.25rem; margin-bottom: 8px; color: var(--text-primary);">Explore ScutariLabs</h3>
   <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">
-    Air-gapped mobile applications and on-device machine intelligence SDKs engineered for absolute privacy. Zero cloud telemetry, volatile RAM processing.
+    Air-gapped mobile applications and on-device machine intelligence SDKs engineered for absolute privacy. Zero cloud telemetry, zero disk persistence.
   </p>
   <div style="display: flex; gap: 12px; flex-wrap: wrap;">
     <a href="/#apps" class="btn btn-outline btn-sm">Explore Travel Safe AI &amp; RoomClear &rarr;</a>

@@ -25,7 +25,7 @@ Absolute Privacy: Because there are no external API calls, your audio data never
 Dead-Zone Reliability: Whether you are deep in the London Underground or in a remote off-grid location, the threat detection runs flawlessly. It doesn’t care if you have 5G, 3G, or no G.
 
 A First-Principles Engineering Mindset
-We didn't build Travel Safe AI to be a bloated travel planner. It is a focused, tactical utility designed to monitor your environment when your attention is elsewhere. By stripping away third-party cloud integrations and eliminating recurring server overhead, we’ve created a lightweight, highly responsive application that respects both your battery life and your privacy.
+We didn't build Travel Safe AI to be a bloated travel planner. It is a focused, offline safety utility designed to monitor your environment when your attention is elsewhere. By stripping away third-party cloud integrations and eliminating recurring server overhead, we’ve created a lightweight, highly responsive application that respects both your battery life and your privacy.
 
 The application is currently in its closed testing phase and will soon be available on the Google Play Store.
 

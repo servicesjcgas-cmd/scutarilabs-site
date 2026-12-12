@@ -42,7 +42,7 @@ The core principle is simple and absolute: Data that never leaves your device ca
 
 When machine learning models, audio classification, and safety triggers run locally on your hardware:
 
-Data is captured, analyzed in volatile memory, and immediately discarded.
+Data is captured, analyzed in short rolling in-memory buffers, and never written to storage.
 
 No telemetry or location logs are written to an external server.
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ScutariCore SDK | Zero-Cloud Edge AI & RASP for Flutter</title>
-  <meta name="description" content="Zero-cloud edge AI and RASP infrastructure for Flutter. Hardware profiling, Android ADPF thermal governing, and zero-telemetry security primitives.">
+  <title>ScutariCore SDK | Zero-Cloud Edge AI & Runtime Integrity for Flutter</title>
+  <meta name="description" content="Zero-cloud edge AI and runtime integrity infrastructure for Flutter. Hardware profiling, Android ADPF thermal governing, and zero-telemetry security primitives.">
   <meta property="og:title" content="ScutariCore SDK | ScutariLabs">
   <meta property="og:description" content="Hardware profiling, thermal governor telemetry, and offline sensor security primitives for Flutter and Android.">
   <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
     "name": "ScutariCore SDK",
     "operatingSystem": "Android, Flutter, iOS",
     "applicationCategory": "DeveloperApplication",
-    "description": "Zero-cloud edge AI and RASP infrastructure for Flutter. Features hardware profiling, Android ADPF thermal/battery headroom governor, and offline Ed25519 licensing.",
+    "description": "Zero-cloud edge AI and runtime integrity infrastructure for Flutter. Features hardware profiling, Android ADPF thermal/battery headroom governor, and offline Ed25519 licensing.",
     "author": {
       "@type": "Organization",
       "name": "ScutariLabs Ltd",
@@ -92,7 +92,7 @@
             v1.0 Production-Ready
           </div>
           <h1 style="font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 20px; line-height: 1.1;">
-            Zero-Cloud Edge AI & RASP Infrastructure for Flutter.
+            Zero-Cloud Edge AI &amp; Runtime Integrity Infrastructure for Flutter.
           </h1>
           <p style="font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 32px;">
             Prevent OOM crashes, govern thermal throttling, and enforce strictly on-device security. Zero telemetry, zero external servers, and offline cryptographic licensing.
@@ -137,9 +137,9 @@
       <div class="container">
         <div class="benchmarks-strip" style="margin-top: 0;">
           <div class="bench-col">
-            <div class="bench-num">&lt; 18ms</div>
-            <div class="bench-label">Local Inference Latency</div>
-            <div class="bench-desc">Real-time acoustic classification on mid-range ARM NPU</div>
+            <div class="bench-num">Real-Time</div>
+            <div class="bench-label">On-Device Inference</div>
+            <div class="bench-desc">Real-time on-device inference powered by LiteRT</div>
           </div>
           <div class="bench-col">
             <div class="bench-num">&lt; 4.2MB</div>
@@ -147,16 +147,16 @@
             <div class="bench-desc">Zero bloat Flutter C++ FFI native bindings</div>
           </div>
           <div class="bench-col">
-            <div class="bench-num">&lt; 1ms</div>
+            <div class="bench-num">Instant</div>
             <div class="bench-label">Offline Key Verification</div>
-            <div class="bench-desc">Cryptographic Ed25519 local signature validation</div>
+            <div class="bench-desc">Instant offline Ed25519 signature verification</div>
           </div>
         </div>
 
         <div style="margin-top: 48px;">
-          <h3 style="font-size: 1.35rem; margin-bottom: 12px;">Verified Technical Benchmarks (2026 Test Environment)</h3>
+          <h3 style="font-size: 1.35rem; margin-bottom: 12px;">Technical Architecture &amp; Performance Profile</h3>
           <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 20px;">
-            In independent 2026 profiling on mid-range Android hardware (Google Pixel 7a / Snapdragon 7 Gen 1 equivalent), ScutariCore executes local acoustic inference in under 18ms with 0 bytes of network transmission and zero background telemetry.
+            Engineered for modern mobile hardware, ScutariCore coordinates real-time on-device inference powered by LiteRT with 0 bytes of network transmission and zero background telemetry.
           </p>
           <div class="data-table-container">
             <table class="data-table">
@@ -170,8 +170,8 @@
               <tbody>
                 <tr>
                   <td><strong>Inference Latency</strong></td>
-                  <td>&lt; 18 ms</td>
-                  <td>ARM NPU delegate, mid-range SoC (Google Pixel 7a / Snapdragon 7 Gen 1)</td>
+                  <td>Real-Time</td>
+                  <td>Real-time on-device inference powered by LiteRT</td>
                 </tr>
                 <tr>
                   <td><strong>Binary Footprint Impact</strong></td>
@@ -180,8 +180,8 @@
                 </tr>
                 <tr>
                   <td><strong>Offline License Gate</strong></td>
-                  <td>&lt; 1 ms</td>
-                  <td>Ed25519 local public-key signature check on app startup (zero network)</td>
+                  <td>Instant</td>
+                  <td>Instant offline Ed25519 signature verification on app startup (zero network)</td>
                 </tr>
                 <tr>
                   <td><strong>Outbound Telemetry</strong></td>
@@ -228,7 +228,7 @@
             <ul style="list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; color: var(--text-secondary); flex-grow: 1;">
               <li style="display: flex; gap: 10px;">&check; 100% Closed-Source Clean (Zero copyleft obligations)</li>
               <li style="display: flex; gap: 10px;">&check; Android ADPF Thermal &amp; Battery Headroom Governor</li>
-              <li style="display: flex; gap: 10px;">&check; Zero-Telemetry Vault, RASP &amp; Offline Cryptographic Gate</li>
+              <li style="display: flex; gap: 10px;">&check; Zero-Telemetry Vault, Device Integrity Checks &amp; Offline Cryptographic Gate</li>
               <li style="display: flex; gap: 10px;">&check; Signed offline Ed25519 .lic key (zero telemetry)</li>
               <li style="display: flex; gap: 10px;">&check; Unified suite coverage: ScutariCore + Scutari Audio Core</li>
             </ul>

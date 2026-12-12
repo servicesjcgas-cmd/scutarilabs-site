@@ -120,3 +120,15 @@ with open('blog.html', 'w', encoding='utf-8') as f:
     f.write(index_html)
 
 print("Built: blog.html (Apple Card Index page)")
+
+# Safety Guard: Ensure critical static routes are preserved and never deleted
+PROTECTED_STATIC_ROUTES = [
+    'studio/index.html',
+    'css/studio.css',
+]
+
+for route in PROTECTED_STATIC_ROUTES:
+    if not os.path.isfile(route):
+        raise SystemExit(f"CRITICAL ERROR: Protected static file '{route}' is missing. Build halted.")
+
+print(f"Verified {len(PROTECTED_STATIC_ROUTES)} protected static routes intact: {', '.join(PROTECTED_STATIC_ROUTES)}")

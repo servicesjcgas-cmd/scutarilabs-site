@@ -11,7 +11,7 @@ At ScutariLabs, we believe that a safety tool that stops working the moment you 
 The Privacy and Connectivity Problem
 The standard approach in the industry is to trade your privacy for perceived security. Most travel apps track your precise location and beam your environmental data to third-party servers to analyze potential threats. Not only does this drain your battery as your phone constantly hunts for a signal, but it also creates a massive vulnerability regarding where your personal data ends up.
 
-When you are traveling, the last thing you need is a massive subscription-based app silently harvesting your data in the background.
+When you are traveling, the last thing you need is an app silently harvesting your data to remote cloud servers in the background.
 
 The ScutariLabs Approach: On-Device Threat Detection
 Travel Safe AI is engineered from the ground up to operate completely independent of the cloud. Built in Flutter for seamless performance, the core of the application relies on local YAMNet audio threat classification.
@@ -27,6 +27,6 @@ Dead-Zone Reliability: Whether you are deep in the London Underground or in a re
 A First-Principles Engineering Mindset
 We didn't build Travel Safe AI to be a bloated travel planner. It is a focused, offline safety utility designed to monitor your environment when your attention is elsewhere. By stripping away third-party cloud integrations and eliminating recurring server overhead, we’ve created a lightweight, highly responsive application that respects both your battery life and your privacy.
 
-The application is currently in its closed testing phase and will soon be available on the Google Play Store.
+Travel Safe AI is live on the Google Play Store.
 
-Real safety doesn't require a subscription, and it certainly shouldn't require a signal.
+Real safety shouldn't require surrendering your data to cloud servers—and it certainly shouldn't require a cellular signal. Core offline protection runs locally on your hardware, with optional Pro upgrades available for travelers who want advanced detection and features.

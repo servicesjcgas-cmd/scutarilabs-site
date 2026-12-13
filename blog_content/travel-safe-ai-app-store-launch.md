@@ -1,10 +1,10 @@
 ---
-title: "Travel Safe AI Is Officially Live on the App Store"
+title: "Travel Safe AI Is Officially Live on Google Play"
 date: "2026-11-23"
-description: "Travel Safe AI has passed production review and is now available on the App Store."
+description: "Travel Safe AI has passed production review and is now available on Google Play."
 ---
-Travel Safe AI Is Officially Live on the App Store—And It’s Arriving at the Perfect Moment
-After months of building, testing, and refining, we are thrilled to share a major milestone: Travel Safe AI has passed production review and is officially live on the App Store.
+Travel Safe AI Is Officially Live on Google Play—And It’s Arriving at the Perfect Moment
+After months of building, testing, and refining, we are thrilled to share a major milestone: Travel Safe AI has passed production review and is officially live on Google Play.
 
 Getting an AI-powered application through production review is never just a box-ticking exercise. It means our architecture, privacy safeguards, and real-world reliability have cleared the bar for everyday travelers. More importantly, it means you can now carry an intelligent, proactive safety companion in your pocket wherever you go.
 
@@ -26,6 +26,6 @@ Not long ago, people were hesitant to rely on AI for anything beyond basic inspi
 Across the tech landscape, the conversation has shifted from flashy AI demos to operational reliability, security, and real-world utility. Building something that looks impressive in a prototype is easy; shipping a dependable, vetted app through production review is what actually earns a place on your home screen.
 
 What’s Next
-Launching on the App Store is the starting line, not the finish line. As mobile hardware and on-device intelligence continue to evolve, we’re committed to making Travel Safe AI faster, smarter, and even more intuitive for solo travelers, families, and frequent flyers alike.
+Launching on Google Play is the starting line, not the finish line. As mobile hardware and on-device intelligence continue to evolve, we’re committed to making Travel Safe AI faster, smarter, and even more intuitive for solo travelers, families, and frequent flyers alike.
 
-Ready to travel with a little more peace of mind? Download Travel Safe AI on the App Store today, take it on your next trip, and let us know what you think. Here’s to safer, smarter journeys ahead.
+Ready to travel with a little more peace of mind? Download Travel Safe AI on Google Play today, take it on your next trip, and let us know what you think. Here’s to safer, smarter journeys ahead.

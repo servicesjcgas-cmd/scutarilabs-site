@@ -623,7 +623,7 @@ body.studio-body {
 
 .studio-footer-top {
   display: grid;
-  grid-template-columns: 1.8fr repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1.8fr repeat(4, minmax(0, 1fr));
   gap: 40px;
   margin-bottom: 48px;
 }

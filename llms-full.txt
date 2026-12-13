@@ -137,12 +137,12 @@ ScutariLabs SDKs are distributed under a transparent dual-licensing framework go
   - Standard Commercial Terms (`/terms.html`)
 
 ### Tier 4: Enterprise / Fleet Commercial License
-- **Cost:** From £3,500 / year
+- **Cost:** Custom
 - **Eligibility:** High-assurance enterprise teams, privacy-conscious organizations, OEMs, and volume fleets.
 - **Scope:** Unlimited App IDs, white-label / OEM distribution rights.
 - **Features Included:**
   - Custom native / C++ FFI builds and optional source code escrow
-  - Custom Master Services Agreement (MSA) with negotiable liability and IP indemnity
+  - Custom Master Services Agreement (MSA) with negotiable liability and commercial distribution terms
   - Direct founder/developer support and priority architecture reviews
   - Invoice / Purchase Order (PO) billing via `admin@scutarilabs.com`
 

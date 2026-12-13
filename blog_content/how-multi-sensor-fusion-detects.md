@@ -9,7 +9,7 @@ If you have ever downloaded a hidden-camera detector app before checking into a 
 
 Single-sensor bug-sweeping apps fail because they rely on noisy proxies. Every modern hotel room or apartment is packed with ferrous metal, Bluetooth peripherals, and reflective glass. Treating any one of those signals as proof of a covert camera guarantees an unusable false-positive rate.
 
-As we wrap up final testing on **RoomClear**, we built the app around a different premise: a hidden camera rarely leaves a single unmistakable signature, but it almost always leaves a *corroborated* one. By fusing three independent hardware streams in real time—entirely on-device using short rolling in-memory buffers—RoomClear turns a 60-second room sweep into an actionable, low-noise privacy check.
+With **RoomClear** now live on the Google Play Store, we built the app around a different premise: a hidden camera rarely leaves a single unmistakable signature, but it almost always leaves a *corroborated* one. By fusing three independent hardware streams in real time—entirely on-device using short rolling in-memory buffers—RoomClear turns a 60-second room sweep into an actionable, low-noise privacy check.
 
 ---
 
@@ -66,4 +66,4 @@ A privacy tool that uploads video frames of your hotel room or logs nearby Bluet
 
 Like every product built at ScutariLabs, RoomClear runs completely air-gapped. Optical frames, magnetometer vectors, and BLE payloads are processed strictly in short rolling in-memory buffers and discarded the moment the sweep ends. Zero disk persistence: audio and sensor data is processed locally and never written to storage or sent off-device, nothing phones home for "cloud verification," and the app works identically on airplane mode.
 
-RoomClear is in its final stretch of pre-release testing. If you want to follow the rollout—or you are building privacy-critical mobile software and want to see how our underlying sensor and edge-processing primitives work—keep an eye on our upcoming release notes.
+**RoomClear is now live on Google Play.** Download <a href="https://play.google.com/store/apps/details?id=com.scutarilabs.roomclear&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" aria-label="Download RoomClear on Google Play">RoomClear on Google Play</a> to perform guided 60-second privacy sweeps directly on your device. If you are building privacy-critical mobile software and want to see how our underlying sensor and edge-processing primitives work, explore our [developer SDKs](/sdk.html).

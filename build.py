@@ -9,13 +9,22 @@ with open('blog_template.html', 'r', encoding='utf-8') as f:
     template = f.read()
 
 ARTICLE_CTA_HTML = """
-<div style="margin: 32px 0;">
+<div style="margin: 32px 0; display: flex; gap: 16px; flex-wrap: wrap;">
   <a href="https://play.google.com/store/apps/details?id=com.scutarilabs.travelsafeai" target="_blank" rel="noopener noreferrer" aria-label="Get Travel Safe AI on Google Play" style="display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px; background-color: #181818; border-radius: 9999px; text-decoration: none; transition: background-color 0.2s ease;" onmouseover="this.style.backgroundColor='#2a2a2a'" onmouseout="this.style.backgroundColor='#181818'">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" style="display: block; flex-shrink: 0;">
       <path d="M6 4l15 8-15 8V4z"/>
     </svg>
     <span style="display: flex; flex-direction: column; text-align: left; line-height: 1.1;">
-      <span style="font-size: 11px; color: #cccccc; letter-spacing: 0.05em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-transform: uppercase;">GET IT ON</span>
+      <span style="font-size: 11px; color: #cccccc; letter-spacing: 0.05em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-transform: uppercase;">TRAVEL SAFE AI ON</span>
+      <span style="font-size: 19px; color: #ffffff; font-weight: 700; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.15;">Google Play</span>
+    </span>
+  </a>
+  <a href="https://play.google.com/store/apps/details?id=com.scutarilabs.roomclear&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" aria-label="Download RoomClear on Google Play" style="display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px; background-color: #181818; border-radius: 9999px; text-decoration: none; transition: background-color 0.2s ease;" onmouseover="this.style.backgroundColor='#2a2a2a'" onmouseout="this.style.backgroundColor='#181818'">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" style="display: block; flex-shrink: 0;">
+      <path d="M6 4l15 8-15 8V4z"/>
+    </svg>
+    <span style="display: flex; flex-direction: column; text-align: left; line-height: 1.1;">
+      <span style="font-size: 11px; color: #cccccc; letter-spacing: 0.05em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-transform: uppercase;">ROOMCLEAR ON</span>
       <span style="font-size: 19px; color: #ffffff; font-weight: 700; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.15;">Google Play</span>
     </span>
   </a>

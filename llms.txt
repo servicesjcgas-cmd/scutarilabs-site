@@ -9,7 +9,7 @@
 
 ## Consumer & Utility Applications
 - [Travel Safe AI](https://scutarilabs.com/travelsafe.html): Offline acoustic threat detection and stealth earbud safety alerts for solo travelers, verified 100% offline with zero cloud telemetry.
-- [RoomClear](https://scutarilabs.com/roomclear.html): Guided privacy sweep application detecting hidden lenses and anomalous wireless and magnetic signals using short rolling in-memory buffers.
+- [RoomClear](https://scutarilabs.com/roomclear.html): Guided privacy sweep application detecting hidden lenses and anomalous wireless and magnetic signals using short rolling in-memory buffers (Live on Google Play: https://play.google.com/store/apps/details?id=com.scutarilabs.roomclear&pcampaignid=web_share).
 
 ## Licensing & Statutory Disclosures
 - [Security & Trust Center](https://scutarilabs.com/security): Enterprise security architecture, zero outbound telemetry, zero disk persistence, permission minimization matrix, UK GDPR alignment, and independent verification checklist.

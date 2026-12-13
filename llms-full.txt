@@ -156,7 +156,8 @@ ScutariLabs SDKs are distributed under a transparent dual-licensing framework go
 - **Privacy Architecture:** 100% on-device processing; airplane mode verified; zero accounts or logins required.
 
 ### RoomClear (`/roomclear.html`)
-- **Status:** Launching Soon.
+- **Status:** Live on Google Play (`com.scutarilabs.roomclear`).
+- **Google Play URL:** https://play.google.com/store/apps/details?id=com.scutarilabs.roomclear&pcampaignid=web_share
 - **Core Functionality:** Guided privacy sweep tool detecting hidden cameras and anomalous signals in rentals, hotels, and meeting rooms.
 - **Sensing Primitives:** Magnetometer anomalies, optical lens reflection detection, acoustic frequency analysis, and lightweight local Bluetooth scanning without logging raw device identifiers.
 

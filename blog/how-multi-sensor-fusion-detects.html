@@ -78,7 +78,7 @@
       <h1>How Multi-Sensor Fusion Detects Hidden Cameras in 60 Seconds</h1>
 <p>If you have ever downloaded a hidden-camera detector app before checking into a short-term rental, you already know how the story ends. You wave your phone near a wall, the magnetometer screams at a steel stud, the Wi-Fi scanner flags the neighbor’s smart thermostat, and five minutes later you are left more paranoid—and no more informed—than when you started.</p>
 <p>Single-sensor bug-sweeping apps fail because they rely on noisy proxies. Every modern hotel room or apartment is packed with ferrous metal, Bluetooth peripherals, and reflective glass. Treating any one of those signals as proof of a covert camera guarantees an unusable false-positive rate.</p>
-<p>As we wrap up final testing on <strong>RoomClear</strong>, we built the app around a different premise: a hidden camera rarely leaves a single unmistakable signature, but it almost always leaves a <em>corroborated</em> one. By fusing three independent hardware streams in real time—entirely on-device using short rolling in-memory buffers—RoomClear turns a 60-second room sweep into an actionable, low-noise privacy check.</p>
+<p>With <strong>RoomClear</strong> now live on the Google Play Store, we built the app around a different premise: a hidden camera rarely leaves a single unmistakable signature, but it almost always leaves a <em>corroborated</em> one. By fusing three independent hardware streams in real time—entirely on-device using short rolling in-memory buffers—RoomClear turns a 60-second room sweep into an actionable, low-noise privacy check.</p>
 <hr />
 <h2>Why Single-Sensor Sweeps Break Down</h2>
 <p>Covert recording hardware has evolved faster than consumer detection tools. Modern pinhole cameras are often battery-powered, record locally to microSD cards, and sit inside everyday enclosures like USB chargers, smoke detectors, or alarm clocks. That breaks the classic single-method approaches:</p>
@@ -114,15 +114,24 @@
 <h2>Zero-Cloud Privacy, Even While You Scan</h2>
 <p>A privacy tool that uploads video frames of your hotel room or logs nearby Bluetooth identifiers to a remote server defeats its own purpose.</p>
 <p>Like every product built at ScutariLabs, RoomClear runs completely air-gapped. Optical frames, magnetometer vectors, and BLE payloads are processed strictly in short rolling in-memory buffers and discarded the moment the sweep ends. Zero disk persistence: audio and sensor data is processed locally and never written to storage or sent off-device, nothing phones home for "cloud verification," and the app works identically on airplane mode.</p>
-<p>RoomClear is in its final stretch of pre-release testing. If you want to follow the rollout—or you are building privacy-critical mobile software and want to see how our underlying sensor and edge-processing primitives work—keep an eye on our upcoming release notes.</p>
+<p><strong>RoomClear is now live on Google Play.</strong> Download <a href="https://play.google.com/store/apps/details?id=com.scutarilabs.roomclear&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" aria-label="Download RoomClear on Google Play">RoomClear on Google Play</a> to perform guided 60-second privacy sweeps directly on your device. If you are building privacy-critical mobile software and want to see how our underlying sensor and edge-processing primitives work, explore our <a href="/sdk.html">developer SDKs</a>.</p>
       
-<div style="margin: 32px 0;">
+<div style="margin: 32px 0; display: flex; gap: 16px; flex-wrap: wrap;">
   <a href="https://play.google.com/store/apps/details?id=com.scutarilabs.travelsafeai" target="_blank" rel="noopener noreferrer" aria-label="Get Travel Safe AI on Google Play" style="display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px; background-color: #181818; border-radius: 9999px; text-decoration: none; transition: background-color 0.2s ease;" onmouseover="this.style.backgroundColor='#2a2a2a'" onmouseout="this.style.backgroundColor='#181818'">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" style="display: block; flex-shrink: 0;">
       <path d="M6 4l15 8-15 8V4z"/>
     </svg>
     <span style="display: flex; flex-direction: column; text-align: left; line-height: 1.1;">
-      <span style="font-size: 11px; color: #cccccc; letter-spacing: 0.05em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-transform: uppercase;">GET IT ON</span>
+      <span style="font-size: 11px; color: #cccccc; letter-spacing: 0.05em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-transform: uppercase;">TRAVEL SAFE AI ON</span>
+      <span style="font-size: 19px; color: #ffffff; font-weight: 700; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.15;">Google Play</span>
+    </span>
+  </a>
+  <a href="https://play.google.com/store/apps/details?id=com.scutarilabs.roomclear&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" aria-label="Download RoomClear on Google Play" style="display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px; background-color: #181818; border-radius: 9999px; text-decoration: none; transition: background-color 0.2s ease;" onmouseover="this.style.backgroundColor='#2a2a2a'" onmouseout="this.style.backgroundColor='#181818'">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" style="display: block; flex-shrink: 0;">
+      <path d="M6 4l15 8-15 8V4z"/>
+    </svg>
+    <span style="display: flex; flex-direction: column; text-align: left; line-height: 1.1;">
+      <span style="font-size: 11px; color: #cccccc; letter-spacing: 0.05em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-transform: uppercase;">ROOMCLEAR ON</span>
       <span style="font-size: 19px; color: #ffffff; font-weight: 700; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.15;">Google Play</span>
     </span>
   </a>

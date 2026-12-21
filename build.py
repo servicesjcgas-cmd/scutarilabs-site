@@ -1,147 +1,339 @@
-﻿import os
+import html
 import json
+import os
+from datetime import date
+
 import markdown
 
-os.makedirs('blog_content', exist_ok=True)
-os.makedirs('blog', exist_ok=True)
+from site_src.layout import DEMO_URL, SITE_URL, render_page
+from site_src.pages_core import (
+    build_demo,
+    build_engine,
+    build_home,
+    build_labs,
+    build_pricing,
+    build_security,
+)
+from site_src.pages_industries import (
+    build_block_management,
+    build_care_healthcare,
+    build_gas_heating,
+    build_housing,
+    build_industries_hub,
+    build_martyns_law,
+)
+from site_src.pages_legal import (
+    build_privacy,
+    build_roomclear_privacy,
+    build_support,
+    build_terms,
+    build_travelsafe_privacy,
+)
 
-with open('blog_template.html', 'r', encoding='utf-8') as f:
-    template = f.read()
+BUILD_DATE = "2026-12-21"
 
-ARTICLE_CTA_HTML = """
-<div style="margin: 32px 0; display: flex; gap: 16px; flex-wrap: wrap;">
-  <a href="https://play.google.com/store/apps/details?id=com.scutarilabs.travelsafeai" target="_blank" rel="noopener noreferrer" aria-label="Get Travel Safe AI on Google Play" style="display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px; background-color: #181818; border-radius: 9999px; text-decoration: none; transition: background-color 0.2s ease;" onmouseover="this.style.backgroundColor='#2a2a2a'" onmouseout="this.style.backgroundColor='#181818'">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" style="display: block; flex-shrink: 0;">
-      <path d="M6 4l15 8-15 8V4z"/>
-    </svg>
-    <span style="display: flex; flex-direction: column; text-align: left; line-height: 1.1;">
-      <span style="font-size: 11px; color: #cccccc; letter-spacing: 0.05em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-transform: uppercase;">TRAVEL SAFE AI ON</span>
-      <span style="font-size: 19px; color: #ffffff; font-weight: 700; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.15;">Google Play</span>
-    </span>
-  </a>
-  <a href="https://play.google.com/store/apps/details?id=com.scutarilabs.roomclear&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" aria-label="Download RoomClear on Google Play" style="display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px; background-color: #181818; border-radius: 9999px; text-decoration: none; transition: background-color 0.2s ease;" onmouseover="this.style.backgroundColor='#2a2a2a'" onmouseout="this.style.backgroundColor='#181818'">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" style="display: block; flex-shrink: 0;">
-      <path d="M6 4l15 8-15 8V4z"/>
-    </svg>
-    <span style="display: flex; flex-direction: column; text-align: left; line-height: 1.1;">
-      <span style="font-size: 11px; color: #cccccc; letter-spacing: 0.05em; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-transform: uppercase;">ROOMCLEAR ON</span>
-      <span style="font-size: 19px; color: #ffffff; font-weight: 700; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.15;">Google Play</span>
-    </span>
-  </a>
-</div>
+REDIRECTS_CONTENT = """# ScutariLabs Permanent 301 Redirects
+# NOTE: /travel-safe-ai/privacy and /roomclear/privacy are real static HTML files and are NEVER redirected.
 
-<div class="bento-card" style="margin-top: 40px; padding: 32px; background: #FFFFFF; border: 1px solid var(--border-hairline);">
-  <h3 style="font-size: 1.25rem; margin-bottom: 8px; color: var(--text-primary);">Explore ScutariLabs</h3>
-  <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">
-    Air-gapped mobile applications and on-device machine intelligence SDKs engineered for absolute privacy. Zero cloud telemetry, volatile RAM processing.
-  </p>
-  <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-    <a href="/#apps" class="btn btn-outline btn-sm">Explore Travel Safe AI &amp; RoomClear &rarr;</a>
-    <a href="/sdk.html" class="btn btn-primary btn-sm">Building a privacy-first Flutter app? Explore ScutariLabs SDKs &rarr;</a>
-  </div>
-</div>
+/studio                     /                   301
+/studio/                    /                   301
+/studio/*                   /engine             301
+
+/travel-safe-ai             /labs#apps          301
+/travel-safe-ai/            /labs#apps          301
+/travelsafe.html            /labs#apps          301
+/roomclear                  /labs#apps          301
+/roomclear/                 /labs#apps          301
+/roomclear.html             /labs#apps          301
+
+/scutaricore                /labs#sdks          301
+/scutaricore/               /labs#sdks          301
+/scutari-audio-core         /labs#sdks          301
+/sdk                        /labs#sdks          301
+/sdk/                       /labs#sdks          301
+/sdk.html                   /labs#sdks          301
+/sdk/scutaricore            /labs#sdks          301
+/sdk/scutaricore/           /labs#sdks          301
+/sdks                       /labs#sdks          301
+
+/apps                       /labs#apps          301
+/products                   /labs               301
+/commercial-license         /labs#sdk-inquiry   301
+/commercial-licensing.html  /labs#sdk-inquiry   301
+/licensing                  /labs#sdk-inquiry   301
+
+/stillnet                   /labs               301
+/offline-auto-invoice       /labs               301
+/safedrive                  /labs               301
+/dashvault                  /labs               301
+
+/portfolio                  /industries         301
+/portfolio/                 /industries         301
+/portfolio.html             /industries         301
+/security.html              /security           301
 """
 
-post_links = []
+ROBOTS_CONTENT = """User-agent: GPTBot
+Allow: /
 
-for filename in os.listdir('blog_content'):
-    if filename.endswith('.md'):
-        with open(f'blog_content/{filename}', 'r', encoding='utf-8') as f:
-            text = f.read()
+User-agent: OAI-SearchBot
+Allow: /
 
-        parts = text.split('---')
-        title = "Untitled"
-        date = ""
-        description = "Technical research and updates on zero-cloud mobile security and on-device AI by ScutariLabs."
-        if len(parts) >= 3:
-            frontmatter = parts[1]
-            md_content = '---'.join(parts[2:])
-            for line in frontmatter.split('\n'):
-                if line.startswith('title:'):
-                    title = line.replace('title:', '').strip().strip('"').strip("'")
-                if line.startswith('date:'):
-                    date = line.replace('date:', '').strip().strip('"').strip("'")
-                if line.startswith('description:'):
-                    description = line.replace('description:', '').strip().strip('"').strip("'")
-        else:
-            md_content = text
+User-agent: ClaudeBot
+Allow: /
 
-        html_content = markdown.markdown(md_content, extensions=['tables', 'fenced_code'])
-        schema_json = f"""<script type="application/ld+json">
-{{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": {json.dumps(title)},
-  "datePublished": {json.dumps(date)},
-  "author": {{
-    "@type": "Organization",
-    "name": "ScutariLabs Ltd",
-    "url": "https://scutarilabs.com/"
-  }},
-  "publisher": {{
-    "@type": "Organization",
-    "name": "ScutariLabs Ltd",
-    "url": "https://scutarilabs.com/"
-  }},
-  "description": {json.dumps(description)}
-}}
-</script>"""
+User-agent: PerplexityBot
+Allow: /
 
-        final_html = template.replace('{{TITLE}}', title).replace('{{DATE}}', date).replace('{{DESCRIPTION}}', description).replace('{{SCHEMA_JSON}}', schema_json).replace('{{CONTENT}}', html_content).replace('{{ARTICLE_CTA}}', ARTICLE_CTA_HTML)
+User-agent: Google-Extended
+Allow: /
 
-        out_name = filename.replace('.md', '.html')
-        with open(f'blog/{out_name}', 'w', encoding='utf-8') as f:
-            f.write(final_html)
+User-agent: Googlebot
+Allow: /
 
-        post_links.append({'title': title, 'date': date, 'url': f'/blog/{out_name}'})
-        print(f"Built: blog/{out_name}")
+User-agent: *
+Allow: /
 
-post_links.sort(key=lambda x: x['date'], reverse=True)
+Sitemap: https://scutarilabs.com/sitemap.xml
+"""
 
-blog_index_schema = """<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "ScutariLabs Research & Engineering Publications",
-  "url": "https://scutarilabs.com/blog.html",
-  "description": "Technical research publications on on-device machine intelligence, air-gapped security, and offline edge computing by ScutariLabs.",
-  "publisher": {
-    "@type": "Organization",
-    "name": "ScutariLabs Ltd",
-    "url": "https://scutarilabs.com/"
-  }
-}
-</script>"""
-
-index_html = template.replace('{{TITLE}}', 'Research & Engineering Publications').replace('{{DATE}}', 'All Articles').replace('{{DESCRIPTION}}', 'Technical research publications on on-device machine intelligence, air-gapped security, and offline edge computing by ScutariLabs.').replace('{{SCHEMA_JSON}}', blog_index_schema).replace('{{ARTICLE_CTA}}', '')
-cards_html = '<div style="display: flex; flex-direction: column; gap: 20px; margin-top: 24px;">'
-for post in post_links:
-    cards_html += f'''<a href="{post["url"]}" class="bento-card" style="padding: 24px 28px; text-decoration: none; color: inherit; background: #FFFFFF;">
-      <div style="font-size: 0.85rem; color: #0066CC; font-weight: 600; margin-bottom: 6px;">{post["date"]}</div>
-      <h2 style="font-size: 1.35rem; color: #1D1D1F; margin-bottom: 8px;">{post["title"]}</h2>
-      <div style="color: #6E6E73; font-size: 0.95rem; font-weight: 500;">Read publication &rarr;</div>
-    </a>'''
-cards_html += '</div>'
-
-index_html = index_html.replace('{{CONTENT}}', cards_html)
-
-with open('blog.html', 'w', encoding='utf-8') as f:
-    f.write(index_html)
-
-print("Built: blog.html (Apple Card Index page)")
-
-# Safety Guard: Ensure critical static routes are preserved and never deleted
-PROTECTED_STATIC_ROUTES = [
-    'studio/index.html',
-    'css/studio.css',
-    'security/index.html',
-    'security.html',
-    'portfolio/index.html',
-    'css/portfolio.css',
+PROTECTED_PRESERVED_FILES = [
+    "travelsafe-privacy.html",
+    "roomclear-privacy.html",
+    "travelsafe-terms.html",
+    "roomclear-terms.html",
+    "CNAME",
+    ".nojekyll",
 ]
 
-for route in PROTECTED_STATIC_ROUTES:
-    if not os.path.isfile(route):
-        raise SystemExit(f"CRITICAL ERROR: Protected static file '{route}' is missing. Build halted.")
 
-print(f"Verified {len(PROTECTED_STATIC_ROUTES)} protected static routes intact: {', '.join(PROTECTED_STATIC_ROUTES)}")
+def write_file(path, content):
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(content)
+    print(f"Built: {path}")
+
+
+def build_blog():
+    os.makedirs("blog_content", exist_ok=True)
+    os.makedirs("blog", exist_ok=True)
+
+    article_cta = f"""
+      <div class="callout callout-blue mt-32">
+        <h4>Explore ScutariLabs Studio Compliance Engine</h4>
+        <p class="mt-12">The same zero-cloud cryptographic discipline behind our engineering research powers UK statutory compliance portals for Gas &amp; Plant Rooms, Housing Associations, Martyn&#39;s Law estates, BTR/PBSA blocks, and Care Groups.</p>
+        <div class="cta-row mt-16">
+          <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live Gas Demo &rarr;</a>
+          <a href="/engine" class="btn btn-secondary btn-sm">Compliance Engine</a>
+          <a href="/labs" class="btn btn-secondary btn-sm">ScutariLabs Labs</a>
+        </div>
+      </div>"""
+
+    posts = []
+    for filename in sorted(os.listdir("blog_content")):
+        if not filename.endswith(".md"):
+            continue
+        with open(os.path.join("blog_content", filename), "r", encoding="utf-8") as f:
+            raw = f.read()
+
+        parts = raw.split("---")
+        title = filename.replace(".md", "").replace("-", " ")
+        pub_date = BUILD_DATE
+        description = "Engineering research and technical publications from ScutariLabs Ltd."
+        if len(parts) >= 3:
+            frontmatter = parts[1]
+            md_body = "---".join(parts[2:])
+            for line in frontmatter.splitlines():
+                if line.startswith("title:"):
+                    title = line.split(":", 1)[1].strip().strip('"').strip("'")
+                elif line.startswith("date:"):
+                    pub_date = line.split(":", 1)[1].strip().strip('"').strip("'")
+                elif line.startswith("description:"):
+                    description = line.split(":", 1)[1].strip().strip('"').strip("'")
+        else:
+            md_body = raw
+
+        html_body = markdown.markdown(md_body, extensions=["tables", "fenced_code"])
+        out_name = filename.replace(".md", ".html")
+        canonical = f"/blog/{out_name}"
+        article_schema = {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            "headline": title,
+            "datePublished": pub_date,
+            "description": description,
+            "url": f"{SITE_URL}{canonical}",
+            "author": {"@type": "Organization", "name": "ScutariLabs Ltd", "url": f"{SITE_URL}/"},
+            "publisher": {"@type": "Organization", "name": "ScutariLabs Ltd", "url": f"{SITE_URL}/"},
+        }
+        body_html = f"""  <section class="section">
+    <div class="container-narrow prose">
+      <a href="/blog" class="text-muted">&larr; Back to Engineering Blog</a>
+      <h1 class="mt-16">{html.escape(title)}</h1>
+      <p class="text-muted mt-12">Published {html.escape(pub_date)} · ScutariLabs Engineering</p>
+      <div class="mt-32">
+        {html_body}
+      </div>
+      {article_cta}
+    </div>
+  </section>"""
+
+        page_html = render_page(
+            title=f"{html.escape(title)} | ScutariLabs Engineering Blog",
+            description=html.escape(description),
+            canonical_path=canonical,
+            body_html=body_html,
+            active_path="/blog",
+            has_local_scope=False,
+            extra_schemas=[article_schema],
+        )
+        write_file(os.path.join("blog", out_name), page_html)
+        posts.append({"title": title, "date": pub_date, "url": canonical, "description": description})
+
+    posts.sort(key=lambda p: p["date"], reverse=True)
+
+    cards = []
+    for p in posts:
+        cards.append(
+            f"""        <a class="card" href="{p['url']}" style="color: inherit;">
+          <span class="text-muted mono">{html.escape(p['date'])}</span>
+          <h3 class="mt-12">{html.escape(p['title'])}</h3>
+          <p class="mt-12">{html.escape(p['description'])}</p>
+          <div class="card-footer"><span style="color: var(--accent-primary); font-weight: 600;">Read publication &rarr;</span></div>
+        </a>"""
+        )
+
+    index_body = f"""  <section class="hero">
+    <div class="container">
+      <div class="hero-narrow">
+        <span class="eyebrow">Engineering &amp; Security Publications</span>
+        <h1>ScutariLabs Engineering Blog</h1>
+        <p class="lead">Technical publications covering offline cryptography, zero-cloud architectures, edge machine intelligence, and UK compliance engineering.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        {"".join(cards)}
+      </div>
+    </div>
+  </section>"""
+
+    collection_schema = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "ScutariLabs Engineering Blog",
+        "url": f"{SITE_URL}/blog",
+        "publisher": {"@type": "Organization", "name": "ScutariLabs Ltd", "url": f"{SITE_URL}/"},
+    }
+    blog_index_html = render_page(
+        title="Engineering Blog | ScutariLabs Studio",
+        description="Technical research and engineering publications on offline cryptography, zero-cloud systems, and UK compliance infrastructure by ScutariLabs Ltd.",
+        canonical_path="/blog",
+        body_html=index_body,
+        active_path="/blog",
+        has_local_scope=False,
+        extra_schemas=[collection_schema],
+    )
+    write_file("blog/index.html", blog_index_html)
+    write_file("blog.html", blog_index_html)
+    return posts
+
+
+def build_sitemap(blog_posts):
+    core_urls = [
+        ("/", "1.0"),
+        ("/engine", "0.95"),
+        ("/industries", "0.95"),
+        ("/industries/gas-heating", "0.95"),
+        ("/industries/housing-associations", "0.90"),
+        ("/industries/martyns-law", "0.90"),
+        ("/industries/block-management", "0.90"),
+        ("/industries/care-healthcare", "0.90"),
+        ("/pricing", "0.95"),
+        ("/demo", "0.90"),
+        ("/security", "0.90"),
+        ("/labs", "0.85"),
+        ("/blog", "0.80"),
+        ("/privacy", "0.60"),
+        ("/terms", "0.60"),
+        ("/support", "0.60"),
+        ("/travel-safe-ai/privacy", "0.50"),
+        ("/roomclear/privacy", "0.50"),
+    ]
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for path, prio in core_urls:
+        lines.append(
+            f"  <url><loc>{SITE_URL}{path}</loc><lastmod>{BUILD_DATE}</lastmod><priority>{prio}</priority></url>"
+        )
+    for post in blog_posts:
+        lastmod = post["date"] if len(post["date"]) == 10 else BUILD_DATE
+        lines.append(
+            f"  <url><loc>{SITE_URL}{post['url']}</loc><lastmod>{lastmod}</lastmod><priority>0.70</priority></url>"
+        )
+    lines.append("</urlset>\n")
+    write_file("sitemap.xml", "\n".join(lines))
+
+
+def verify_preserved_files():
+    missing = [p for p in PROTECTED_PRESERVED_FILES if not os.path.isfile(p)]
+    if missing:
+        raise SystemExit(f"CRITICAL ERROR: Preserved file(s) missing: {', '.join(missing)}")
+
+
+def main():
+    verify_preserved_files()
+
+    # 1. Core 12 active routes
+    routes = {
+        "index.html": build_home(),
+        "engine/index.html": build_engine(),
+        "industries/index.html": build_industries_hub(),
+        "industries/gas-heating/index.html": build_gas_heating(),
+        "industries/housing-associations/index.html": build_housing(),
+        "industries/martyns-law/index.html": build_martyns_law(),
+        "industries/block-management/index.html": build_block_management(),
+        "industries/care-healthcare/index.html": build_care_healthcare(),
+        "pricing/index.html": build_pricing(),
+        "demo/index.html": build_demo(),
+        "security/index.html": build_security(),
+        "labs/index.html": build_labs(),
+    }
+
+    # 2. Legal, Support & Standalone Google Play Privacy Policies
+    privacy_html = build_privacy()
+    terms_html = build_terms()
+    support_html = build_support()
+    routes.update(
+        {
+            "privacy/index.html": privacy_html,
+            "privacy.html": privacy_html,
+            "terms/index.html": terms_html,
+            "terms.html": terms_html,
+            "support/index.html": support_html,
+            "contact.html": support_html,
+            "travel-safe-ai/privacy/index.html": build_travelsafe_privacy(),
+            "roomclear/privacy/index.html": build_roomclear_privacy(),
+        }
+    )
+
+    for out_path, html_content in routes.items():
+        write_file(out_path, html_content)
+
+    # 3. Blog posts + index
+    blog_posts = build_blog()
+
+    # 4. Redirects, Sitemap, Robots
+    write_file("_redirects", REDIRECTS_CONTENT)
+    write_file("robots.txt", ROBOTS_CONTENT)
+    build_sitemap(blog_posts)
+
+    verify_preserved_files()
+    print(f"Build complete: {len(routes)} core/legal routes + {len(blog_posts)} blog posts verified.")
+
+
+if __name__ == "__main__":
+    main()

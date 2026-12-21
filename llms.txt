@@ -1,30 +1,28 @@
-# ScutariLabs Studio
+# ScutariLabs Studio — Compliance. Verified.
 
-> ScutariLabs Ltd (UK Companies House No. 17615840, 128 City Road, London, EC1V 2NX) engineers the ScutariLabs Studio Compliance Engine — modular, tamper-evident UK statutory compliance infrastructure featuring offline-resilient field capture, AM/PM dispatch, Ed25519 cryptographic signing, and isolated single-tenant databases.
+> ScutariLabs Ltd (UK Companies House No. 17615840, 128 City Road, London, EC1V 2NX). Offline field capture and cryptographically signed records for UK Gas Safety, Fire Risk Assessments (FRA), and statutory estate compliance.
 
-## Flagship Product & Live Reference Demo
-- [ScutariLabs Studio Homepage](https://scutarilabs.com/): Flagship UK tamper-evident compliance infrastructure.
-- [Live Gas & Plant Room Portal Demo](https://demo-gas.scutarilabs.workers.dev): Ungated live production reference build (CP12, IGEM/G/11 GIUSP ID/AR notices, 8-week non-domestic plant room audits, AM/PM dispatch, Ed25519 signed PDFs).
-- [Compliance Engine Architecture](https://scutarilabs.com/engine): 4-layer architecture, offline-resilient capture, Ed25519 signing pipeline, and 5 statutory modules.
-- [Guided Live Demo](https://scutarilabs.com/demo): 60-second walkthrough of the live Gas & Plant Room reference portal.
+## Flagship Platform & Live Sandbox
+- [Homepage](https://scutarilabs.com/): ScutariLabs Studio | Compliance. Verified.
+- [Live Gas & Plant Room Sandbox](https://demo-gas.scutarilabs.workers.dev): Interactive sandbox — use sample data only.
+- [Compliance Engine Architecture](https://scutarilabs.com/engine): Offline capture, AM/PM dispatch, Ed25519 cryptographic signing, and isolated single-tenant PostgreSQL.
+- [Guided Live Demo](https://scutarilabs.com/demo): 60-second sandbox walkthrough.
 
-## UK Statutory Industry Blueprints
-- [Industries Hub](https://scutarilabs.com/industries): Overview of Gas reference build + Track B UK duty-holder blueprints + FRA/Water consultancy callout.
-- [Gas & Commercial Heating](https://scutarilabs.com/industries/gas-heating): CP12, GIUSP ID/AR, 8-week plant room audits, CP17/CP42 on £0-setup Banded SaaS.
-- [Housing Associations](https://scutarilabs.com/industries/housing-associations): Awaab's Law Phase 2 (in force 30 Nov 2026), Big Six compliance, and BSA s.88 Golden Thread.
-- [Martyn's Law Multi-Site Estates](https://scutarilabs.com/industries/martyns-law): Enhanced (800+) & Standard (200–799) multi-venue governance aligned to Home Office s.27 and SIA s.12 guidance.
-- [BTR, PBSA & Block Management](https://scutarilabs.com/industries/block-management): 28-day BSR BAC packs, Residential PEEPs & BEEPs (in force 6 Apr 2026), and s.156 written FRAs.
-- [Care Home & Healthcare Estates](https://scutarilabs.com/industries/care-healthcare): CQC Safe Environments, HTM 04-01 / SHTM 04-01 water safety & TMV D08 scald checks, sleeping-risk FRAs, CP42, and LOLER.
+## Focused UK Statutory Verticals
+- [Industries Hub](https://scutarilabs.com/industries): Overview of Gas Safety, Fire Risk Assessments, Housing Associations, and Block Management.
+- [Gas Safety & Heating](https://scutarilabs.com/industries/gas-heating): CP12, IGEM/G/11 GIUSP, 8-week non-domestic plant room audits, CP17/CP42, AM/PM dispatch.
+- [Fire Risk Assessments (FRA)](https://scutarilabs.com/industries/fire-risk-assessments): BSA s.156 written Type 1–4 FRAs (PAS 79-1/2), fire door inspections, photographic remedial close-out, Residential PEEPs/BEEPs.
+- [Housing Associations](https://scutarilabs.com/industries/housing-associations): Gas Safety, written FRAs, Awaab's Law Phase 2 SLA clocks, BSA s.88 Golden Thread, optional ACOP L8 / EICR / Asbestos registers.
+- [BTR & Block Management](https://scutarilabs.com/industries/block-management): s.156 written FRAs, 28-day BSR BAC packs, Residential PEEPs, communal gas/plant, ACOP L8 water hygiene, unlimited freeholder/RMC portals.
 
-## Option 1 Commercial Pricing (UK GBP)
-- [Pricing (GBP)](https://scutarilabs.com/pricing):
-  - **Path 1 — Banded Compliance SaaS (£0 setup, 5 free office seats, £25/mo extra seat):** Core Team £399/mo (up to 10 field staff), Growth Team £499/mo (11–15), Scale Operations £649/mo (16–20).
-  - **Path 2 — Multi-Module Estate Suites (40/40/20 milestone setup, unlimited free subcontractor uploads):** Estate Standard £9,500 + £1,195/mo (up to 1,000 units or 10 sites), Estate Portfolio £14,500 + £1,895/mo (1,001–5,000 units or 11–25 sites), Enterprise Custom (5,000+ units or 25+ sites).
-  - VAT Note: All fees are stated in GBP. ScutariLabs Ltd is currently below the £90,000 HMRC VAT registration threshold, so no VAT is currently added to invoices.
+## Commercial Pricing (UK GBP)
+- [Pricing](https://scutarilabs.com/pricing):
+  - **Banded Compliance SaaS (£0 setup, 5 free office seats, £30/month extra seat):** Core Team £459/month (up to 10 field staff), Growth Team £619/month (11–15), Scale Operations £769/month (16–20).
+  - **Multi-Module Estate Suites (40/40/20 milestone setup):** Estate Standard £10,950 + £1,450/month (up to 1,000 units or 10 blocks/sites), Estate Portfolio £14,500 + £1,895/month (1,001–5,000 units or 11–25 blocks/sites), Enterprise Custom (5,000+ units or 25+ sites).
+  - Rollout: 4 weeks (up to 28 working days). All prices in GBP. No VAT currently charged (below HMRC £90,000 threshold).
 
-## Security, R&D Labs & Legal
-- [Security & Trust Center](https://scutarilabs.com/security): Ed25519 verification manifest, isolated single-tenant databases, UK GDPR sub-processors, and Track B DPIA procurement pack.
-- [ScutariLabs Labs](https://scutarilabs.com/labs): Zero-cloud R&D proof — `ScutariCore`, `Scutari Audio Core` (GBP commercial licensing), `Travel Safe AI`, and `RoomClear`.
-- [Engineering Blog](https://scutarilabs.com/blog): Technical research publications.
-- [Privacy Policy](https://scutarilabs.com/privacy) | [Terms of Service](https://scutarilabs.com/terms) | [App Support](https://scutarilabs.com/support)
-- Standalone Mobile App Privacy Policies: [Travel Safe AI Privacy](https://scutarilabs.com/travel-safe-ai/privacy) | [RoomClear Privacy](https://scutarilabs.com/roomclear/privacy)
+## Security, Labs & Legal
+- [Security & Trust Center](https://scutarilabs.com/security): Ed25519 manifest specification, London (`eu-west-2`) single-tenant PostgreSQL, UK GDPR DPA & DPIA brief.
+- [Labs](https://scutarilabs.com/labs): `ScutariCore`, `Scutari Audio Core` (GBP commercial licensing), `Travel Safe AI`, and `RoomClear`.
+- [Engineering Blog](https://scutarilabs.com/blog) | [Privacy Policy](https://scutarilabs.com/privacy) | [Terms of Service](https://scutarilabs.com/terms) | [Support](https://scutarilabs.com/support)
+- Standalone Mobile Privacy Policies: [Travel Safe AI](https://scutarilabs.com/travel-safe-ai/privacy) | [RoomClear](https://scutarilabs.com/roomclear/privacy)

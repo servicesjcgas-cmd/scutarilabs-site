@@ -1,39 +1,44 @@
 # ScutariLabs Permanent 301 Redirects
 # NOTE: /travel-safe-ai/privacy and /roomclear/privacy are real static HTML files and are NEVER redirected.
 
-/studio                     /                   301
-/studio/                    /                   301
-/studio/*                   /engine             301
+/studio                         /                   301
+/studio/                        /                   301
+/studio/*                       /engine             301
 
-/travel-safe-ai             /labs#apps          301
-/travel-safe-ai/            /labs#apps          301
-/travelsafe.html            /labs#apps          301
-/roomclear                  /labs#apps          301
-/roomclear/                 /labs#apps          301
-/roomclear.html             /labs#apps          301
+/industries/martyns-law         /industries         301
+/industries/martyns-law/        /industries         301
+/industries/care-healthcare     /industries         301
+/industries/care-healthcare/    /industries         301
 
-/scutaricore                /labs#sdks          301
-/scutaricore/               /labs#sdks          301
-/scutari-audio-core         /labs#sdks          301
-/sdk                        /labs#sdks          301
-/sdk/                       /labs#sdks          301
-/sdk.html                   /labs#sdks          301
-/sdk/scutaricore            /labs#sdks          301
-/sdk/scutaricore/           /labs#sdks          301
-/sdks                       /labs#sdks          301
+/travel-safe-ai                 /labs#apps          301
+/travel-safe-ai/                /labs#apps          301
+/travelsafe.html                /labs#apps          301
+/roomclear                      /labs#apps          301
+/roomclear/                     /labs#apps          301
+/roomclear.html                 /labs#apps          301
 
-/apps                       /labs#apps          301
-/products                   /labs               301
-/commercial-license         /labs#sdk-inquiry   301
-/commercial-licensing.html  /labs#sdk-inquiry   301
-/licensing                  /labs#sdk-inquiry   301
+/scutaricore                    /labs#sdks          301
+/scutaricore/                   /labs#sdks          301
+/scutari-audio-core             /labs#sdks          301
+/sdk                            /labs#sdks          301
+/sdk/                           /labs#sdks          301
+/sdk.html                       /labs#sdks          301
+/sdk/scutaricore                /labs#sdks          301
+/sdk/scutaricore/               /labs#sdks          301
+/sdks                           /labs#sdks          301
 
-/stillnet                   /labs               301
-/offline-auto-invoice       /labs               301
-/safedrive                  /labs               301
-/dashvault                  /labs               301
+/apps                           /labs#apps          301
+/products                       /labs               301
+/commercial-license             /labs#sdk-inquiry   301
+/commercial-licensing.html      /labs#sdk-inquiry   301
+/licensing                      /labs#sdk-inquiry   301
 
-/portfolio                  /industries         301
-/portfolio/                 /industries         301
-/portfolio.html             /industries         301
-/security.html              /security           301
+/stillnet                       /labs               301
+/offline-auto-invoice           /labs               301
+/safedrive                      /labs               301
+/dashvault                      /labs               301
+
+/portfolio                      /industries         301
+/portfolio/                     /industries         301
+/portfolio.html                 /industries         301
+/security.html                  /security           301

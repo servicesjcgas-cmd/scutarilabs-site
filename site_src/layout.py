@@ -1,4 +1,6 @@
+import hashlib
 import json
+import os
 
 SITE_URL = "https://scutarilabs.com"
 DEMO_URL = "https://demo-gas.scutarilabs.workers.dev"
@@ -7,16 +9,25 @@ FORM_ACTION = "https://formsubmit.co/admin@scutarilabs.com"
 FORM_AJAX = "https://formsubmit.co/ajax/admin@scutarilabs.com"
 
 VAT_NOTE_HTML = (
-    '<p class="vat-note">All fees are stated in GBP. ScutariLabs Ltd is currently below the '
-    '£90,000 HMRC VAT registration threshold, so no VAT is currently added to invoices.</p>'
+    '<p class="vat-note">All prices in GBP. No VAT currently charged '
+    '(below HMRC £90,000 threshold).</p>'
 )
+
+DEMO_SANDBOX_NOTE = '<p class="demo-note">Interactive sandbox — use sample data only.</p>'
 
 FOOTER_LEGAL_TEXT = (
     "© 2026 ScutariLabs Ltd. Registered in England &amp; Wales (Company No. 17615840), "
     "128 City Road, London, EC1V 2NX. ScutariLabs aligns compliance workflows with published UK "
-    "statutory guidance and does not claim official Home Office, SIA, BSR, RSH, CQC, or Gas Safe "
-    "Register endorsement."
+    "statutory guidance and does not claim official BSR, RSH, HSE, or Gas Safe Register endorsement."
 )
+
+
+def asset_version(filepath):
+    if os.path.isfile(filepath):
+        with open(filepath, "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()[:8]
+    return "v2"
+
 
 ORG_SCHEMA = {
     "@context": "https://schema.org",
@@ -58,8 +69,8 @@ SOFTWARE_OFFERS_SCHEMA = {
     "operatingSystem": "Web, iOS, Android",
     "url": f"{SITE_URL}/engine",
     "description": (
-        "Modular, tamper-evident UK statutory compliance infrastructure featuring offline-resilient "
-        "field capture, AM/PM dispatch, Ed25519 cryptographic signing, and isolated single-tenant databases."
+        "Offline field capture and cryptographically signed records for UK Gas Safety, "
+        "Fire Risk Assessments (FRA), and statutory estate compliance."
     ),
     "provider": {
         "@type": "Organization",
@@ -70,42 +81,42 @@ SOFTWARE_OFFERS_SCHEMA = {
     "offers": [
         {
             "@type": "Offer",
-            "name": "Core Team (Up to 10 field staff)",
-            "price": "399",
+            "name": "Core Team (Up to 10 field staff + 5 free office seats)",
+            "price": "459",
             "priceCurrency": "GBP",
-            "description": "£0 setup, £399/mo banded compliance SaaS, 1 statutory workflow, 5 free internal office seats.",
+            "description": "£0 setup, £459/month banded compliance SaaS for Gas Safety or Fire Risk Assessments.",
             "url": f"{SITE_URL}/pricing",
         },
         {
             "@type": "Offer",
-            "name": "Growth Team (11–15 field staff)",
-            "price": "499",
+            "name": "Growth Team (11–15 field staff + 5 free office seats)",
+            "price": "619",
             "priceCurrency": "GBP",
-            "description": "£0 setup, £499/mo banded compliance SaaS with AM/PM dispatch board and renewal alerts, 5 free office seats.",
+            "description": "£0 setup, £619/month banded compliance SaaS with AM/PM dispatch and renewal alerts.",
             "url": f"{SITE_URL}/pricing",
         },
         {
             "@type": "Offer",
-            "name": "Scale Operations (16–20 field staff)",
-            "price": "649",
+            "name": "Scale Operations (16–20 field staff + 5 free office seats)",
+            "price": "769",
             "priceCurrency": "GBP",
-            "description": "£0 setup, £649/mo banded compliance SaaS with Xero/Sage webhooks, Priority UK SLA, and quarterly tuning.",
+            "description": "£0 setup, £769/month banded compliance SaaS with Xero/Sage webhooks and Priority UK SLA.",
             "url": f"{SITE_URL}/pricing",
         },
         {
             "@type": "Offer",
-            "name": "Estate Standard Implementation (Up to 1,000 units or 10 sites)",
-            "price": "9500",
+            "name": "Estate Standard Implementation (Up to 1,000 units or 10 blocks/sites)",
+            "price": "10950",
             "priceCurrency": "GBP",
-            "description": "£9,500 milestone implementation plus £1,195/mo operating fee for 2–3 unified statutory modules.",
+            "description": "£10,950 milestone implementation plus £1,450/month for unified Gas Safety, FRA, Awaab's Law, and ACOP L8 workflows.",
             "url": f"{SITE_URL}/pricing",
         },
         {
             "@type": "Offer",
-            "name": "Estate Portfolio Implementation (1,001–5,000 units or 11–25 sites)",
+            "name": "Estate Portfolio Implementation (1,001–5,000 units or 11–25 blocks/sites)",
             "price": "14500",
             "priceCurrency": "GBP",
-            "description": "£14,500 milestone implementation plus £1,895/mo operating fee for the full 5-module statutory stack.",
+            "description": "£14,500 milestone implementation plus £1,895/month for full multi-module estate compliance and two-way sync.",
             "url": f"{SITE_URL}/pricing",
         },
     ],
@@ -126,6 +137,13 @@ def render_json_ld(blocks):
         serialized = json.dumps(block, indent=2, ensure_ascii=False)
         out.append(f'<script type="application/ld+json">\n{serialized}\n</script>')
     return "\n  ".join(out)
+
+
+def render_favicon_links():
+    return """  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">"""
 
 
 def render_header(active_path="/", has_local_scope=True):
@@ -193,17 +211,16 @@ def render_footer():
         <div class="footer-col">
           <h4>Industries</h4>
           <ul>
-            <li><a href="/industries/gas-heating">Gas &amp; Commercial Heating</a></li>
+            <li><a href="/industries/gas-heating">Gas Safety &amp; Heating</a></li>
+            <li><a href="/industries/fire-risk-assessments">Fire Risk Assessments (FRA)</a></li>
             <li><a href="/industries/housing-associations">Housing Associations</a></li>
-            <li><a href="/industries/martyns-law">Martyn&#39;s Law Estates</a></li>
             <li><a href="/industries/block-management">BTR &amp; Block Management</a></li>
-            <li><a href="/industries/care-healthcare">Care &amp; Healthcare Estates</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>R&amp;D &amp; Resources</h4>
           <ul>
-            <li><a href="/labs">ScutariLabs Labs</a></li>
+            <li><a href="/labs">Labs</a></li>
             <li><a href="/blog">Engineering Blog</a></li>
             <li><a href="/labs#apps">Travel Safe AI</a></li>
             <li><a href="/labs#apps">RoomClear</a></li>
@@ -226,25 +243,24 @@ def render_footer():
   </footer>"""
 
 
-def render_scoping_form(source_route, heading="Book a 20-Minute Statutory Scoping Call", subtitle=None, default_org=""):
+def render_scoping_form(source_route, heading="Book a Scoping Call", subtitle=None, default_org=""):
     sub = subtitle or (
-        "Share your statutory workflows, team or estate scale, and current bottleneck. "
-        "We respond within 1 UK business day with an architecture outline and Option 1 GBP pricing confirmation."
+        "Share your statutory workflows and team or estate scale. "
+        "We reply within 1 UK business day with an architecture outline and rollout plan."
     )
     org_options = [
-        "Regulated Gas / Heating / Plant Contractor",
+        "Gas & Commercial Heating Contractor",
+        "Fire Risk Assessment (FRA) Consultancy",
         "Housing Association / Social Landlord",
-        "Multi-Site Venue / Hospitality / Martyn's Law Estate",
         "BTR / PBSA / Block Managing Agent",
-        "Care Home Group / Private Healthcare Estate",
-        "FRA / Water Hygiene Consultancy",
-        "Other UK Statutory Duty-Holder",
+        "In-House DLO / Regulated Estate",
     ]
     org_html = "".join(
         f'<option value="{opt}"{" selected" if opt == default_org else ""}>{opt}</option>'
         for opt in org_options
     )
     tag = f"[Lead: {source_route}]"
+    hp_id = "hp-" + (source_route.strip("/").replace("/", "-") or "home")
     return f"""  <section class="section-subtle" id="scope">
     <div class="container-narrow">
       <div class="section-head">
@@ -258,8 +274,8 @@ def render_scoping_form(source_route, heading="Book a 20-Minute Statutory Scopin
           <input type="hidden" name="_subject" value="ScutariLabs Scoping Enquiry {tag}">
           <input type="hidden" name="_captcha" value="false">
           <div class="hp-field" aria-hidden="true">
-            <label for="hp-{source_route.strip('/').replace('/', '-') or 'home'}">Leave blank</label>
-            <input type="text" id="hp-{source_route.strip('/').replace('/', '-') or 'home'}" name="_honey" tabindex="-1" autocomplete="off">
+            <label for="{hp_id}">Leave blank</label>
+            <input type="text" id="{hp_id}" name="_honey" tabindex="-1" autocomplete="off">
           </div>
 
           <div class="form-grid">
@@ -278,30 +294,28 @@ def render_scoping_form(source_route, heading="Book a 20-Minute Statutory Scopin
               </select>
             </div>
             <div class="form-field">
-              <label class="form-label" for="scope-scale">Target Option 1 scale</label>
-              <select class="form-select" id="scope-scale" name="option1_scale" required>
-                <option value="Core Team (Up to 10 field staff — £399/mo, £0 setup)">Core Team — Up to 10 field staff (£399/mo · £0 setup)</option>
-                <option value="Growth Team (11–15 field staff — £499/mo, £0 setup)">Growth Team — 11–15 field staff (£499/mo · £0 setup)</option>
-                <option value="Scale Operations (16–20 field staff — £649/mo, £0 setup)">Scale Operations — 16–20 field staff (£649/mo · £0 setup)</option>
-                <option value="Estate Standard (Up to 1,000 units or 10 sites — £9,500 + £1,195/mo)">Estate Standard — Up to 1,000 units or 10 sites (£9,500 + £1,195/mo)</option>
-                <option value="Estate Portfolio (1,001–5,000 units or 11–25 sites — £14,500 + £1,895/mo)">Estate Portfolio — 1,001–5,000 units or 11–25 sites (£14,500 + £1,895/mo)</option>
+              <label class="form-label" for="scope-scale">Target tier</label>
+              <select class="form-select" id="scope-scale" name="target_tier" required>
+                <option value="Core Team (Up to 10 field staff — £459/month, £0 setup)">Core Team — Up to 10 field staff (£459/month · £0 setup)</option>
+                <option value="Growth Team (11–15 field staff — £619/month, £0 setup)">Growth Team — 11–15 field staff (£619/month · £0 setup)</option>
+                <option value="Scale Operations (16–20 field staff — £769/month, £0 setup)">Scale Operations — 16–20 field staff (£769/month · £0 setup)</option>
+                <option value="Estate Standard (Up to 1,000 units or 10 blocks — £10,950 + £1,450/month)">Estate Standard — Up to 1,000 units / 10 blocks (£10,950 + £1,450/month)</option>
+                <option value="Estate Portfolio (1,001–5,000 units or 11–25 blocks — £14,500 + £1,895/month)">Estate Portfolio — 1,001–5,000 units / 11–25 blocks (£14,500 + £1,895/month)</option>
                 <option value="Enterprise Custom (5,000+ units or 25+ sites — Scoped)">Enterprise Custom — 5,000+ units or 25+ sites (Scoped)</option>
               </select>
             </div>
             <div class="form-field form-field-full">
-              <span class="form-label">Priority statutory workflows</span>
+              <span class="form-label">Priority workflows</span>
               <div class="checkbox-grid">
                 <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Gas Safety (CP12 / GIUSP / Plant Rooms)"> <span>Gas Safety (CP12, GIUSP, 8-Week Plant)</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Fire Risk Assessments (PAS 79 / s.156 / PEEPs)"> <span>Fire Safety (PAS 79, s.156, PEEPs)</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Water Hygiene (ACOP L8 / HTM 04-01 / TMV)"> <span>Water Hygiene (ACOP L8 / HTM 04-01)</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Awaab's Law Phase 2 & Big Six"> <span>Awaab&#39;s Law Phase 2 &amp; Big Six</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Martyn's Law Multi-Site Estates"> <span>Martyn&#39;s Law Multi-Site Estates</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="BSR Golden Thread & 28-Day BAC Packs"> <span>BSR Golden Thread &amp; 28-Day BAC Packs</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Fire Risk Assessments (s.156 / PAS 79 / Fire Doors)"> <span>Fire Risk Assessments (s.156, PAS 79, Fire Doors)</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Awaab's Law Phase 2 & Housing Compliance"> <span>Awaab&#39;s Law Phase 2 &amp; Housing Compliance</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="BSR 28-Day BAC, PEEPs & ACOP L8 Water"> <span>BSR 28-Day BAC, PEEPs &amp; ACOP L8 Water</span></label>
               </div>
             </div>
             <div class="form-field form-field-full">
-              <label class="form-label" for="scope-notes">Current bottleneck &amp; rollout timeline</label>
-              <textarea class="form-textarea" id="scope-notes" name="bottleneck" required placeholder="Outline your current systems (e.g. spreadsheets, Tradify/Joblogic/Commusoft, legacy CAFM), site/unit count, and target go-live window."></textarea>
+              <label class="form-label" for="scope-notes">Scope &amp; rollout timeline</label>
+              <textarea class="form-textarea" id="scope-notes" name="bottleneck" required placeholder="Briefly describe your site or unit count, current workflow bottlenecks, and target go-live window."></textarea>
             </div>
           </div>
 
@@ -330,6 +344,8 @@ def render_page(
     schemas = [ORG_SCHEMA] + (extra_schemas or [])
     header_html = render_header(active_path or canonical_path, has_local_scope=has_local_scope)
     footer_html = render_footer()
+    css_v = asset_version("css/main.css")
+    js_v = asset_version("js/app.js")
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -352,8 +368,8 @@ def render_page(
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{description}">
   <meta name="twitter:image" content="{OG_IMAGE}">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/css/main.css">
+{render_favicon_links()}
+  <link rel="stylesheet" href="/css/main.css?v={css_v}">
   {render_json_ld(schemas)}
 </head>
 <body>
@@ -362,7 +378,7 @@ def render_page(
 {body_html}
   </main>
 {footer_html}
-  <script src="/js/app.js" defer></script>
+  <script src="/js/app.js?v={js_v}" defer></script>
 </body>
 </html>
 """

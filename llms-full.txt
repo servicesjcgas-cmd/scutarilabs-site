@@ -1,49 +1,39 @@
-# ScutariLabs Studio — Full Technical & Commercial Reference
+# ScutariLabs Studio — Compliance. Verified. (Full Technical & Commercial Reference)
 
 ## 1. Corporate Identity
 - **Legal Entity:** ScutariLabs Ltd (Registered in England & Wales, Company No. 17615840)
 - **Registered Office:** 128 City Road, London, EC1V 2NX, United Kingdom
 - **Primary Website:** https://scutarilabs.com
-- **Live Reference Demo:** https://demo-gas.scutarilabs.workers.dev
+- **Live Sandbox:** https://demo-gas.scutarilabs.workers.dev (Interactive sandbox — use sample data only.)
 - **Commercial Contact:** admin@scutarilabs.com
 - **Security Contact:** security@scutarilabs.com
 - **App Support:** support@scutarilabs.com
 
-## 2. Flagship Platform: ScutariLabs Studio Compliance Engine
-Modular, tamper-evident UK statutory compliance infrastructure built over four shared architectural pillars:
-1. **Offline-Resilient Field Capture:** Local deterministic sync queues preserving capture timestamps in basement plant rooms and low-signal estates.
-2. **AM/PM Dispatch & Statutory Scheduling:** Engineer queues, no-access "all reasonable endeavours" logs, and England & Wales bank-holiday-aware working-day countdowns.
-3. **Ed25519 Cryptographic Signing:** SHA-256 payload and PDF digests signed with tenant Ed25519 keys, exported with machine-readable `ed25519_verification_manifest.json` files for offline verification.
-4. **Isolated Single-Tenant Databases:** Dedicated Postgres isolation in London (`eu-west-2`) / EEA regions with white-label domains, zero outbound third-party telemetry, unlimited free read-only stakeholder portals, and 30-day certified exit deletion.
+## 2. Focused UK Statutory Scope
+- **Gas Safety & Non-Domestic Plant Rooms (`/industries/gas-heating`):** Domestic CP12, IGEM/G/11 GIUSP ID/AR notices, 8-week non-domestic boiler room audits, CP17/CP42 commercial heating & catering, AM/PM dispatch.
+- **Fire Risk Assessments (`/industries/fire-risk-assessments`):** BSA s.156 full written Type 1–4 FRAs (PAS 79-1/2), communal fire door & compartmentation audits, photographic remedial close-out chains, Residential PEEPs/BEEPs.
+- **Housing Associations (`/industries/housing-associations`):** Unified Gas Safety, written FRAs, Awaab's Law Phase 2 SLA clocks (in force 30 Nov 2026), BSA s.88 Golden Thread ZIPs, optional ACOP L8 / EICR / Asbestos registers.
+- **BTR, PBSA & Block Management (`/industries/block-management`):** s.156 written FRAs, 28-day BSR BAC packs, Residential PEEPs (in force 6 Apr 2026), communal gas & plant rooms, ACOP L8 water hygiene, unlimited freeholder/RMC portals.
 
-## 3. Option 1 Commercial Pricing (GBP — No VAT Currently Added)
-*All fees are stated in GBP. ScutariLabs Ltd is currently below the £90,000 HMRC VAT registration threshold, so no VAT is currently added to invoices.*
+## 3. Commercial Pricing (GBP)
+*All prices in GBP. No VAT currently charged (below HMRC £90,000 threshold). Standard rollout: 4 weeks (up to 28 working days).*
 
-### Path 1 — Banded Compliance SaaS (£0 Setup, 12-Month Term, 30-Day Rolling After)
-Includes white-label domain, isolated single-tenant database, daily backups, CSV asset import, live onboarding, offline capture, Ed25519 signing, **5 free internal office seats** (£25/mo per extra internal seat), and **unlimited free read-only landlord/freeholder/auditor portals**.
-- **Core Team** (Up to 10 field staff): £399/mo · Year 1: £4,788 · 3-Year: £14,364 (1 statutory workflow)
-- **Growth Team** (11–15 field staff): £499/mo · Year 1: £5,988 · 3-Year: £17,964 (+ AM/PM dispatch board & renewal alerts)
-- **Scale Operations** (16–20 field staff): £649/mo · Year 1: £7,788 · 3-Year: £23,364 (+ Xero/Sage & webhook sync, Priority UK SLA, quarterly tuning)
+### Path 1 — Banded Compliance SaaS (£0 Setup · 12-Month Term, 30-Day Rolling After)
+For Gas Contractors, FRA Consultancies & In-House DLO Teams (1 core workflow — Gas Safety or Fire Risk Assessments). Includes white-label domain, isolated single-tenant PostgreSQL (`eu-west-2`/EEA), offline capture, Ed25519 signing, **5 free internal office seats** (**£30/month** per extra seat), and unlimited free read-only client portals.
+- **Core Team** (Up to 10 field staff): £459/month · Yr 1: £5,508 · 3-Yr: £16,524
+- **Growth Team** (11–15 field staff): £619/month · Yr 1: £7,428 · 3-Yr: £22,284
+- **Scale Operations** (16–20 field staff): £769/month · Yr 1: £9,228 · 3-Yr: £27,684
 
-### Verified UK Commercial Peer Benchmarks (Ex. VAT, Late 2026)
-Compared strictly against Tradify Plus (£44/u/mo), Joblogic Standard (£49/u/mo, billed annually), and Commusoft Entry (£59/u/mo, 12-month binding):
-- 10 Eng + 2 Office (12 seats · £399/mo · £14,364 3-yr): Save £4,644 (24.4%) vs Tradify, £6,804 (32.1%) vs Joblogic, £11,124 (43.6%) vs Commusoft.
-- 10 Eng + 5 Office (15 seats · £399/mo · £14,364 3-yr): Save £9,396 (39.5%) vs Tradify, £12,096 (45.7%) vs Joblogic, £17,496 (54.9%) vs Commusoft.
-- 15 Eng + 3 Office (18 seats · £499/mo · £17,964 3-yr): Save £10,548 (37.0%) vs Tradify, £13,788 (43.4%) vs Joblogic, £20,268 (53.0%) vs Commusoft.
-- 16 Eng + 4 Office (20 seats · £649/mo · £23,364 3-yr): Save £8,316 (26.2%) vs Tradify, £11,916 (33.8%) vs Joblogic, £19,116 (45.0%) vs Commusoft.
-- 20 Eng + 5 Office (25 seats · £649/mo · £23,364 3-yr): Save £16,236 (41.0%) vs Tradify, £20,736 (47.0%) vs Joblogic, £29,736 (56.0%) vs Commusoft.
+### Path 2 — Multi-Module Estate Suites (Track B Duty-Holders)
+Setup billed 40% / 40% / 20%; 12-month operating term, 30-day rolling after. Includes isolated DB, unlimited free subcontractor certificate uploads, unlimited free stakeholder portals, and UK GDPR DPA + DPIA Technical Input Brief.
+- **Estate Standard** (Up to 1,000 units or 10 blocks/sites): £10,950 setup (£4,380 / £4,380 / £2,190) + £1,450/month · Yr 1: £28,350 · Yr 2+: £17,400/yr · 3-Yr: £63,150
+- **Estate Portfolio** (1,001–5,000 units or 11–25 blocks/sites): £14,500 setup (£5,800 / £5,800 / £2,900) + £1,895/month · Yr 1: £37,240 · Yr 2+: £22,740/yr · 3-Yr: £82,720
+- **Enterprise Custom** (5,000+ units or 25+ sites): Scoped to specification.
 
-### Path 2 — Multi-Module Estate Suites (Track B Statutory Duty-Holders)
-Setup billed 40% kickoff / 40% build / 20% handover; 12-month operating term, 30-day rolling after. Includes isolated DB, portfolio RAG dashboards, unlimited free subcontractor uploads, unlimited free stakeholder portals, and UK GDPR DPA + DPIA pack.
-- **Estate Standard** (Up to 1,000 units or 10 sites): £9,500 setup (£3,800/£3,800/£1,900) + £1,195/mo · Year 1: £23,840 · Year 2+: £14,340/yr · 3-Year: £52,520.
-- **Estate Portfolio** (1,001–5,000 units or 11–25 sites): £14,500 setup (£5,800/£5,800/£2,900) + £1,895/mo · Year 1: £37,240 · Year 2+: £22,740/yr · 3-Year: £82,720.
-- **Enterprise Custom** (5,000+ units or 25+ sites): Scoped SSO/Entra ID, multi-entity isolation, optional client-hosted UK AWS/Azure tenancy.
-
-## 4. ScutariLabs Labs R&D Proof (/labs)
+## 4. Labs R&D Proof (/labs)
 - **ScutariCore:** Flutter/Dart offline security SDK (SQLCipher, Ed25519, ADPF thermal governor, Rust FFI / ML-DSA-65 roadmap), dual-licensed GPLv3 / flat annual GBP commercial.
-- **Scutari Audio Core:** LiteRT/TFLite 100% on-device acoustic classifier with zero cloud upload, dual-licensed GPLv3 / flat annual GBP commercial.
-- **Travel Safe AI / Travel Safe AI Pro:** Live zero-cloud offline safety app on Google Play (`https://scutarilabs.com/travel-safe-ai/privacy`).
-- **RoomClear / RoomClear Pro (£1.99 7-day travel pass & yearly Pro unlock):** Live zero-cloud room privacy sweep app on Google Play (`https://scutarilabs.com/roomclear/privacy`).
+- **Scutari Audio Core:** LiteRT/TFLite 100% on-device acoustic classifier with zero cloud upload.
+- **Travel Safe AI / Travel Safe AI Pro** & **RoomClear / RoomClear Pro (£1.99 7-day travel pass & yearly Pro unlock):** Live zero-cloud apps on Google Play with standalone isolated privacy policies.
 
 ## 5. Regulatory Honesty
-ScutariLabs aligns compliance workflows with published UK statutory guidance and does not claim official Home Office, SIA, BSR, RSH, CQC, HSE, or Gas Safe Register endorsement.
+ScutariLabs aligns compliance workflows with published UK statutory guidance and does not claim official BSR, RSH, HSE, or Gas Safe Register endorsement.

@@ -284,6 +284,26 @@ def verify_preserved_files():
         raise SystemExit(f"CRITICAL ERROR: Preserved file(s) missing: {', '.join(missing)}")
 
 
+def render_redirect_stub(target_path, title="Redirecting… | ScutariLabs Studio"):
+    target_url = f"{SITE_URL}{target_path}"
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="{target_url}">
+  <meta http-equiv="refresh" content="0;url={target_path}">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 48px 24px; color: #0F172A; background: #FFFFFF;">
+  <p>This page has moved to <a href="{target_path}" style="color: #1D4ED8;">{target_url}</a>.</p>
+</body>
+</html>
+"""
+
+
 def main():
     verify_preserved_files()
 
@@ -303,10 +323,12 @@ def main():
         "labs/index.html": build_labs(),
     }
 
-    # 2. Legal, Support & Standalone Google Play Privacy Policies
+    # 2. Legal, Support & Standalone Google Play Privacy Policies (both clean & legacy .html paths)
     privacy_html = build_privacy()
     terms_html = build_terms()
     support_html = build_support()
+    tsai_privacy_html = build_travelsafe_privacy()
+    rc_privacy_html = build_roomclear_privacy()
     routes.update(
         {
             "privacy/index.html": privacy_html,
@@ -315,10 +337,37 @@ def main():
             "terms.html": terms_html,
             "support/index.html": support_html,
             "contact.html": support_html,
-            "travel-safe-ai/privacy/index.html": build_travelsafe_privacy(),
-            "roomclear/privacy/index.html": build_roomclear_privacy(),
+            "travel-safe-ai/privacy/index.html": tsai_privacy_html,
+            "travelsafe-privacy.html": tsai_privacy_html,
+            "roomclear/privacy/index.html": rc_privacy_html,
+            "roomclear-privacy.html": rc_privacy_html,
         }
     )
+
+    # 3. GitHub Pages static redirect stubs for legacy routes (never touching /travel-safe-ai/privacy or /roomclear/privacy)
+    redirect_stubs = {
+        "studio/index.html": "/",
+        "travel-safe-ai/index.html": "/labs#apps",
+        "travelsafe.html": "/labs#apps",
+        "roomclear/index.html": "/labs#apps",
+        "roomclear.html": "/labs#apps",
+        "sdk/index.html": "/labs#sdks",
+        "sdk.html": "/labs#sdks",
+        "sdk/scutaricore/index.html": "/labs#sdks",
+        "scutaricore/index.html": "/labs#sdks",
+        "scutari-audio-core/index.html": "/labs#sdks",
+        "sdks/index.html": "/labs#sdks",
+        "apps/index.html": "/labs#apps",
+        "products/index.html": "/labs",
+        "commercial-licensing.html": "/labs#sdk-inquiry",
+        "commercial-license/index.html": "/labs#sdk-inquiry",
+        "licensing/index.html": "/labs#sdk-inquiry",
+        "portfolio/index.html": "/industries",
+        "portfolio.html": "/industries",
+        "security.html": "/security",
+    }
+    for stub_path, target in redirect_stubs.items():
+        routes[stub_path] = render_redirect_stub(target)
 
     for out_path, html_content in routes.items():
         write_file(out_path, html_content)

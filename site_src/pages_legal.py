@@ -160,6 +160,7 @@ def build_standalone_mobile_policy(*, app_name, pro_tier, canonical_path, permis
   <meta name="description" content="Standalone Privacy Policy for {app_name} by ScutariLabs Ltd. 100% on-device processing, zero cloud servers, and zero personal data collected.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{canonical_url}">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/css/main.css">
   {render_json_ld([ORG_SCHEMA])}
 </head>

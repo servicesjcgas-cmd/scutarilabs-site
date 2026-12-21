@@ -265,11 +265,11 @@ def render_scoping_form(source_route, heading="Book a 20-Minute Statutory Scopin
           <div class="form-grid">
             <div class="form-field">
               <label class="form-label" for="scope-name">Full name</label>
-              <input class="form-input" id="scope-name" name="name" type="text" required placeholder="e.g. Claire Henderson">
+              <input class="form-input" id="scope-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Claire Henderson">
             </div>
             <div class="form-field">
               <label class="form-label" for="scope-email">Work email</label>
-              <input class="form-input" id="scope-email" name="email" type="email" required placeholder="name@organisation.co.uk">
+              <input class="form-input" id="scope-email" name="email" type="email" autocomplete="email" required placeholder="name@organisation.co.uk">
             </div>
             <div class="form-field">
               <label class="form-label" for="scope-org">Organisation type</label>
@@ -352,6 +352,7 @@ def render_page(
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{description}">
   <meta name="twitter:image" content="{OG_IMAGE}">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/css/main.css">
   {render_json_ld(schemas)}
 </head>

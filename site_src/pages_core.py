@@ -1417,15 +1417,15 @@ def build_security():
           <div class="form-grid">
             <div class="form-field">
               <label class="form-label" for="sec-name">Full name &amp; role</label>
-              <input class="form-input" id="sec-name" name="name" type="text" required placeholder="e.g. David Patel — Head of IT / DPO">
+              <input class="form-input" id="sec-name" name="name" type="text" autocomplete="name" required placeholder="e.g. David Patel — Head of IT / DPO">
             </div>
             <div class="form-field">
               <label class="form-label" for="sec-email">Work email</label>
-              <input class="form-input" id="sec-email" name="email" type="email" required placeholder="dpo@organisation.co.uk">
+              <input class="form-input" id="sec-email" name="email" type="email" autocomplete="email" required placeholder="dpo@organisation.co.uk">
             </div>
             <div class="form-field">
               <label class="form-label" for="sec-org">Organisation name</label>
-              <input class="form-input" id="sec-org" name="organisation" type="text" required placeholder="e.g. Pennine Housing Group">
+              <input class="form-input" id="sec-org" name="organisation" type="text" autocomplete="organization" required placeholder="e.g. Pennine Housing Group">
             </div>
             <div class="form-field">
               <label class="form-label" for="sec-tier">Target deployment tier</label>
@@ -1647,11 +1647,11 @@ def build_labs():
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="sdk-name">Your name</label>
-                <input class="form-input" id="sdk-name" name="name" type="text" required placeholder="Alex Turner">
+                <input class="form-input" id="sdk-name" name="name" type="text" autocomplete="name" required placeholder="Alex Turner">
               </div>
               <div class="form-field">
                 <label class="form-label" for="sdk-email">Work email</label>
-                <input class="form-input" id="sdk-email" name="email" type="email" required placeholder="alex@company.co.uk">
+                <input class="form-input" id="sdk-email" name="email" type="email" autocomplete="email" required placeholder="alex@company.co.uk">
               </div>
               <div class="form-field form-field-full">
                 <label class="form-label" for="sdk-module">SDK of interest</label>

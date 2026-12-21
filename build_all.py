@@ -1,27 +1,41 @@
-﻿# Master Site Generator for ScutariLabs (Apple 2030 Design System)
+# Master Site Generator for ScutariLabs Studio Compliance Engine
 import os
 import subprocess
 
-PROTECTED_PATHS = [
-    'studio/index.html',
-    'css/studio.css',
-    'security/index.html',
-    'security.html',
-    'portfolio/index.html',
-    'css/portfolio.css',
+REQUIRED_OUTPUTS = [
+    "index.html",
+    "engine/index.html",
+    "industries/index.html",
+    "industries/gas-heating/index.html",
+    "industries/housing-associations/index.html",
+    "industries/martyns-law/index.html",
+    "industries/block-management/index.html",
+    "industries/care-healthcare/index.html",
+    "pricing/index.html",
+    "demo/index.html",
+    "security/index.html",
+    "labs/index.html",
+    "privacy/index.html",
+    "terms/index.html",
+    "support/index.html",
+    "travel-safe-ai/privacy/index.html",
+    "roomclear/privacy/index.html",
+    "travelsafe-privacy.html",
+    "roomclear-privacy.html",
+    "_redirects",
+    "sitemap.xml",
+    "robots.txt",
 ]
 
-def verify_protected_paths():
-    for path in PROTECTED_PATHS:
-        if not os.path.exists(path):
-            raise SystemExit(f"CRITICAL ERROR: Protected path '{path}' is missing.")
 
 def main():
-    print("ScutariLabs master build script executing...")
-    verify_protected_paths()
+    print("ScutariLabs Studio master build executing...")
     subprocess.run(["python", "build.py"], check=True)
-    verify_protected_paths()
-    print("All blog publications built and protected static routes verified successfully.")
+    missing = [p for p in REQUIRED_OUTPUTS if not os.path.isfile(p)]
+    if missing:
+        raise SystemExit(f"CRITICAL ERROR: Required built routes missing: {', '.join(missing)}")
+    print(f"Verified all {len(REQUIRED_OUTPUTS)} core, legal, Google Play, and SEO routes intact.")
+
 
 if __name__ == "__main__":
     main()

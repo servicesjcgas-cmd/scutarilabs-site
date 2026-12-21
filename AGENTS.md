@@ -15,7 +15,7 @@
 - **Brand Tagline:** **`Compliance. Verified.`** — *Offline field capture and cryptographically signed records for UK Gas Safety, Fire Risk Assessments, and statutory estate compliance.*
 
 ### Focused Product Hierarchy
-1. **Flagship Product:** **ScutariLabs Studio Compliance Engine** — offline field capture, AM/PM dispatch, Ed25519 cryptographic signing, and isolated single-tenant databases.
+1. **Flagship Product:** **ScutariLabs Studio Compliance Engine** — offline field capture, AM/PM dispatch, Ed25519 cryptographic signing, and UK-hosted isolated tenancy (with optional dedicated single-tenant hosting on Enterprise Fleet).
 2. **Two Flagship Workstreams + Two Core Estate Verticals:**
    - **Gas Safety & Non-Domestic Plant Rooms** (`/industries/gas-heating`) — Live reference build (CP12, IGEM/G/11 GIUSP, 8-week plant room audits, CP17/CP42, AM/PM dispatch).
    - **Fire Risk Assessments (FRA) & Fire Safety** (`/industries/fire-risk-assessments`) — Building Safety Act s.156 full written Type 1–4 FRAs (PAS 79-1/2), fire doors, compartmentation, remedial close-out, Residential PEEPs/BEEPs.
@@ -45,23 +45,27 @@
 - Never fabricate ISO 27001, SOC 2, or Cyber Essentials badges.
 - **Compete on features, simplicity, and ownership — NOT price comparisons:** Zero competitor comparison tables, zero interactive savings calculators, zero competitor brand names in public HTML.
 - Standard rollout promise everywhere: **`4 weeks (up to 28 working days)`** (Week 1 scope/CSV/domain; Weeks 2–3 config/templates/offline QA; Week 4 to Working Day 28 onboarding/sign-off/go-live).
-- Understated VAT note wherever prices appear: *"All prices in GBP. No VAT currently charged (below HMRC £90,000 threshold)."*
+- VAT note wherever prices appear: *"All prices exclude UK VAT (20%). Add extra seats anytime with zero forced tier jumps."*
 
 ---
 
-## 3. Single Source of Truth: Current GBP Pricing
+## 3. Single Source of Truth: Current GBP Pricing (`site_src/plans.json`)
 
-### Path 1 — Banded Compliance SaaS (`£0` Setup · 12-Month Term, 30-Day Rolling After)
-For Gas Contractors, FRA Consultancies & In-House DLO Teams (1 core statutory workflow — Gas Safety or Fire Risk Assessments). Includes white-label domain, isolated single-tenant database, daily backups, CSV asset import, offline capture, Ed25519 signing, **5 free internal office seats** (**£30/month** per extra internal seat), and unlimited free read-only external portals.
+All currencies are **GBP (£), ex-VAT (20% UK VAT)**.
 
-| Tier | Field Staff | Monthly Fee | Year 1 Total | 3-Year Total |
-| :--- | :--- | :--- | :--- | :--- |
-| **Core Team** | Up to 10 (+ 5 free office seats) | **£459/month** | £5,508 | **£16,524** |
-| **Growth Team** | 11–15 (+ 5 free office seats) | **£619/month** | £7,428 | **£22,284** |
-| **Scale Operations** | 16–20 (+ 5 free office seats) | **£769/month** | £9,228 | **£27,684** |
+### Path 1 — Commercial Compliance Tiers (Monthly Rolling 90-Day Pilot or Annual Prepay)
+Two billing options:
+- **Monthly Rolling:** 90-day initial pilot period, then 30-day rolling contract (no annual lock-in), plus a one-off White-Glove Onboarding & Data Migration Fee (£500 / £1,000 / £2,000).
+- **Annual Prepay (Best Value — 2 Months Free + £0 Setup):** Pay 12 months upfront for the price of 10 AND 100% setup fee waived.
+
+| Tier | Included Seats | Extra Seats (Flat Overage) | Monthly (Rolling) | One-Off Setup | Annual Prepay (2 Mo Free + £0 Setup) | Year-1 Savings | Portal & Tenancy |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Field Core** | 6 engineers + 2 office | +£35/eng · +£25/office | **£299/mo** | £500 | **£2,990/yr** (£249/mo equiv.) | **Save £1,098** | Per-job signed links · Isolated UK Tenancy |
+| **Commercial Ops** *(Most Popular)* | 15 engineers + 4 office | +£29/eng · +£25/office | **£549/mo** | £1,000 | **£5,490/yr** (£458/mo equiv.) | **Save £2,098** | White-label landlord portal · Isolated UK Tenancy |
+| **Enterprise Fleet** | 35 engineers + 8 office | +£25/eng · +£20/office | **£1,199/mo** | £2,000 | **£11,990/yr** (£999/mo equiv.) | **Save £4,398** | White-label portal · Optional Dedicated Single-Tenant UK Hosting |
 
 ### Path 2 — Multi-Module Estate Suites (Track B Duty-Holders)
-For Housing Associations, BTR/PBSA Operators & Block Managing Agents unifying Gas Safety, s.156 FRAs, Awaab's Law Phase 2, and ACOP L8 Water Hygiene. Setup billed `40% / 40% / 20%`; 12-month operating term, 30-day rolling after. Includes isolated DB, portfolio RAG dashboards, unlimited free subcontractor certificate uploads, unlimited free stakeholder portals, and UK GDPR DPA + DPIA pack.
+For Housing Associations, BTR/PBSA Operators & Block Managing Agents unifying Gas Safety, s.156 FRAs, Awaab's Law Phase 2, and ACOP L8 Water Hygiene. Setup billed `40% / 40% / 20%` on delivery milestones, followed by ongoing monthly operations on 30-day rolling notice. Includes isolated UK DB, portfolio RAG dashboards, unlimited free subcontractor certificate uploads, unlimited free stakeholder portals, and UK GDPR DPA + DPIA pack.
 
 | Estate Tier | Portfolio Scale | Implementation Fee (40/40/20) | Monthly Fee | Year 1 | Year 2+ | 3-Year Total |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -81,7 +85,7 @@ For Housing Associations, BTR/PBSA Operators & Block Managing Agents unifying Ga
 5. `/industries/fire-risk-assessments` — Fire Risk Assessments (FRA) & Fire Safety
 6. `/industries/housing-associations` — Housing Associations & Awaab's Law Phase 2
 7. `/industries/block-management` — BTR, PBSA & Block Management
-8. `/pricing` — Banded SaaS & Multi-Module Estate Suite Pricing (GBP)
+8. `/pricing` — Commercial Compliance Tiers (£299 / £549 / £1,199) & Multi-Module Estate Suite Pricing (GBP ex-VAT)
 9. `/demo` — Live Gas & Plant Room Sandbox Guide
 10. `/security` — Enterprise Security & Trust Center (sole authoritative `security/index.html`; never create root `security.html`)
 11. `/labs` — R&D Proof (`Labs` in footer)

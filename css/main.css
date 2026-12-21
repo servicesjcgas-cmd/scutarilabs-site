@@ -884,7 +884,147 @@ tbody td {
   background: var(--accent-soft);
 }
 
-/* Pricing Cards */
+/* Pricing Cards & Interactive Billing Toggle */
+.pricing-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.billing-toggle-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.billing-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  max-width: 100%;
+}
+
+.billing-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.billing-toggle-btn:hover {
+  color: var(--text-primary);
+}
+
+.billing-toggle-btn.is-active {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-color: var(--border-hairline);
+  box-shadow: var(--shadow-xs);
+}
+
+.billing-pill-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--status-verified-bg);
+  color: var(--status-verified);
+  border: 1px solid var(--status-verified-border);
+  white-space: nowrap;
+}
+
+.billing-pill-tag-muted {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border-color: var(--border-hairline);
+}
+
+.billing-context-note {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.billing-nudge {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--text-primary);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-left: 6px;
+  font-family: var(--font-sans);
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--accent-primary);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.link-btn:hover {
+  color: var(--accent-hover);
+}
+
+.pricing-grid {
+  align-items: stretch;
+}
+
+.pricing-card {
+  position: relative;
+}
+
+.pricing-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pricing-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  min-height: 2.6em;
+}
+
+.pricing-figure {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.pricing-figure[hidden],
+.billing-context-note[hidden],
+.pricing-savings-pill[hidden] {
+  display: none !important;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
 .price-amount {
   font-size: 2.15rem;
   font-weight: 800;
@@ -903,6 +1043,112 @@ tbody td {
   font-size: 0.84rem;
   color: var(--text-muted);
   margin-top: 6px;
+  line-height: 1.45;
+}
+
+.setup-waived s {
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.setup-waived strong {
+  color: var(--status-verified);
+}
+
+.seat-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-featured .seat-box {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.seat-box-primary {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.seat-box-overage {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.check-list li.check-list-lead {
+  padding-left: 0;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.check-list li.check-list-lead::before {
+  content: none;
+}
+
+/* Comparison Matrix Table */
+.comparison-table th,
+.comparison-table td {
+  width: 22%;
+}
+
+.comparison-table th:first-child,
+.comparison-table td:first-child {
+  width: 34%;
+}
+
+.comparison-table .th-sub {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.comparison-table .th-featured {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.comparison-table .td-featured {
+  background: #F8FBFF;
+}
+
+.comparison-table .tr-category th {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 10px 16px;
+}
+
+.matrix-check {
+  color: var(--status-verified);
+  font-weight: 800;
+  margin-right: 4px;
+}
+
+.matrix-dash {
+  color: var(--border-strong);
+  font-weight: 600;
+}
+
+.matrix-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
 }
 
 .vat-note {
@@ -913,6 +1159,10 @@ tbody td {
   border-radius: var(--radius-md);
   background: var(--bg-subtle);
   border: 1px solid var(--border-hairline);
+}
+
+.pricing-widget .vat-note {
+  margin-top: 0;
 }
 
 /* Interactive Tabs (/engine) */
@@ -1290,5 +1540,18 @@ details.faq-item .faq-body {
   .container,
   .container-narrow {
     padding: 0 18px;
+  }
+  .billing-toggle {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    flex-direction: column;
+  }
+  .billing-toggle-btn {
+    width: 100%;
+    justify-content: space-between;
+    border-radius: var(--radius-md);
+  }
+  .pricing-subtitle {
+    min-height: 0;
   }
 }

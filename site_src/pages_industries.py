@@ -6,6 +6,7 @@ from site_src.layout import (
     render_scoping_form,
 )
 from site_src.pages_core import GAS_PORTAL_MOCKUP
+from site_src.pricing_config import render_pricing_section_body
 
 FRA_PORTAL_MOCKUP = """
       <div class="browser-frame" aria-label="Fire Risk Assessment Portal preview">
@@ -55,7 +56,7 @@ def build_industries_hub():
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Flagship Workstreams · Banded Compliance SaaS</span>
+        <span class="eyebrow">Flagship Workstreams · Commercial Compliance Tiers</span>
         <h2>Built for regulated UK field teams and consultancies.</h2>
       </div>
       <div class="grid-2">
@@ -63,7 +64,7 @@ def build_industries_hub():
           <span class="badge badge-green"><span class="badge-dot"></span>Live Reference Build</span>
           <h3 class="mt-12">Gas Safety &amp; Non-Domestic Plant Rooms</h3>
           <p class="mt-12">Domestic CP12s, IGEM/G/11 (GIUSP) ID/AR warning notices, 8-week non-domestic boiler room audits, commercial CP17/CP42 certificates, and AM/PM dispatch.</p>
-          <p class="text-muted mt-12">Banded SaaS from £459/month (£0 setup · 5 free office seats).</p>
+          <p class="text-muted mt-12">Field Core from £299/mo ex-VAT (90-day pilot, then 30-day rolling · 2 months free &amp; £0 setup on Annual Prepay).</p>
           <div class="cta-row mt-16">
             <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live Gas Demo &rarr;</a>
             <a href="/industries/gas-heating" class="btn btn-secondary btn-sm">Gas Safety Page</a>
@@ -75,7 +76,7 @@ def build_industries_hub():
           <span class="badge badge-blue">BSA s.156 · PAS 79-1/2</span>
           <h3 class="mt-12">Fire Risk Assessments (FRA) &amp; Fire Safety</h3>
           <p class="mt-12">Full written Type 1–4 FRAs, communal fire door &amp; compartmentation inspections, photographic remedial close-out chains, and Residential PEEPs/BEEPs tracking.</p>
-          <p class="text-muted mt-12">Banded SaaS from £459/month (£0 setup) or Estate Suites.</p>
+          <p class="text-muted mt-12">Commercial tiers from £299/mo ex-VAT or Multi-Module Estate Suites.</p>
           <div class="cta-row mt-16">
             <a href="/industries/fire-risk-assessments" class="btn btn-secondary btn-sm">Explore FRA Blueprint &rarr;</a>
           </div>
@@ -124,6 +125,11 @@ def build_industries_hub():
 
 
 def build_gas_heating():
+    gas_pricing_html = render_pricing_section_body(
+        show_full_features=True,
+        cta_href="#scope",
+        section_instance_id="gas-pricing",
+    )
     body = f"""  <section class="hero">
     <div class="container">
       <div class="hero-split">
@@ -131,7 +137,7 @@ def build_gas_heating():
           <span class="eyebrow">Flagship Workstream · Gas Safety &amp; Plant Rooms</span>
           <h1>Offline CP12, GIUSP &amp; plant room records sealed with Ed25519 proof.</h1>
           <p class="lead">
-            Built for UK domestic and commercial gas teams. Run CP12s, IGEM/G/11 unsafe-situation notices, 8-week boiler room audits, and AM/PM dispatch on an isolated single-tenant portal.
+            Built for UK domestic and commercial gas teams. Run CP12s, IGEM/G/11 unsafe-situation notices, 8-week boiler room audits, and AM/PM dispatch on an isolated UK compliance portal.
           </p>
           <div class="cta-row">
             <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Live Gas Demo &rarr;</a>
@@ -167,43 +173,21 @@ def build_gas_heating():
 
       <div class="grid-4 mt-32">
         <div class="card"><h3>Offline Basements</h3><p>Capture combustion readings and photos in zero-signal plant rooms with automatic sync.</p></div>
-        <div class="card"><h3>5 Free Office Seats</h3><p>Include dispatchers and compliance leads cleanly (£30/month per extra internal seat).</p></div>
-        <div class="card"><h3>Free Client Portals</h3><p>Unlimited read-only portals for letting agents, housing providers, and commercial clients.</p></div>
-        <div class="card"><h3>Ed25519 Sealing</h3><p>Every CP12 and GIUSP notice locks with SHA-256 and Ed25519 tamper evidence.</p></div>
+        <div class="card"><h3>Zero Tier Cliffs</h3><p>Add extra engineer (+£35/£29/£25) or office (+£25/£25/£20) seats anytime at flat monthly rates.</p></div>
+        <div class="card"><h3>Branded Portals</h3><p>Per-job verification links on Field Core; unlimited white-label landlord portals on Commercial Ops+.</p></div>
+        <div class="card"><h3>Ed25519 Sealing</h3><p>Every CP12 and GIUSP notice locks on-device with SHA-256 and Ed25519 tamper evidence.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section-subtle">
+  <section class="section-subtle" id="gas-pricing">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Banded Compliance SaaS · £0 Setup</span>
-        <h2>Predictable monthly bands with 4-week guided rollout.</h2>
+        <span class="eyebrow">Commercial Pricing · GBP ex-VAT</span>
+        <h2>Three clear tiers built for domestic, commercial &amp; multi-branch gas fleets.</h2>
+        <p>Start with a 90-day pilot moving to 30-day rolling terms, or choose Annual Prepay for 2 months free and £0 setup.</p>
       </div>
-      <div class="grid-3">
-        <div class="card">
-          <span class="badge">Up to 10 Engineers</span>
-          <h3 class="mt-12">Core Team</h3>
-          <div class="mt-12"><span class="price-amount">£459</span><span class="price-unit">/month</span></div>
-          <div class="price-meta">£0 setup · Yr 1: £5,508 · 3-Yr: £16,524</div>
-          <p class="mt-12">CP12, GIUSP, and plant room workflows with Ed25519 PDFs and 5 free office seats.</p>
-        </div>
-        <div class="card card-featured">
-          <span class="badge badge-blue">Most Popular · 11–15 Engineers</span>
-          <h3 class="mt-12">Growth Team</h3>
-          <div class="mt-12"><span class="price-amount">£619</span><span class="price-unit">/month</span></div>
-          <div class="price-meta">£0 setup · Yr 1: £7,428 · 3-Yr: £22,284</div>
-          <p class="mt-12">Core Team + AM/PM Dispatch Board, no-access packs, and automated renewal alerts.</p>
-        </div>
-        <div class="card">
-          <span class="badge">16–20 Engineers</span>
-          <h3 class="mt-12">Scale Operations</h3>
-          <div class="mt-12"><span class="price-amount">£769</span><span class="price-unit">/month</span></div>
-          <div class="price-meta">£0 setup · Yr 1: £9,228 · 3-Yr: £27,684</div>
-          <p class="mt-12">Growth Team + Xero/Sage webhooks, Priority UK SLA, and quarterly template tuning.</p>
-        </div>
-      </div>
-      {VAT_NOTE_HTML}
+{gas_pricing_html}
     </div>
   </section>
 
@@ -211,9 +195,9 @@ def build_gas_heating():
     <div class="container-narrow">
       <div class="section-head"><span class="eyebrow">Gas Safety FAQs</span><h2>Four common operational questions.</h2></div>
       <div class="faq-list">
-        <details class="faq-item"><summary>How long does CSV import and rollout take?</summary><div class="faq-body">Full rollout completes within 4 weeks (up to 28 working days), covering CSV property/boiler import, custom domain provisioning, offline field QA, and team onboarding.</div></details>
+        <details class="faq-item"><summary>What does white-glove onboarding &amp; CSV migration include?</summary><div class="faq-body">We import your existing landlord and property asset registers, migrate CP12 renewal dates, configure your branding, and onboard your dispatchers and engineers so you are live inside 7 days. The one-off setup fee (£500 / £1,000 / £2,000) is 100% waived on Annual Prepay.</div></details>
         <details class="faq-item"><summary>Does capture work in basement boiler houses without mobile signal?</summary><div class="faq-body">Yes. Drafts, readings, and photos cache locally on the engineer&#39;s device and synchronise deterministically once connectivity returns.</div></details>
-        <details class="faq-item"><summary>Can landlords and letting agents download certificates directly?</summary><div class="faq-body">Yes. Unlimited free read-only client portals let landlords and managing agents view live compliance status and download Ed25519-signed PDFs.</div></details>
+        <details class="faq-item"><summary>Can landlords and letting agents download certificates directly?</summary><div class="faq-body">Yes. Field Core includes per-job cryptographically signed verification links for landlords and clients, while Commercial Ops and Enterprise Fleet include a branded white-label landlord &amp; managing-agent portfolio portal with unlimited read-only access.</div></details>
         <details class="faq-item"><summary>Does ScutariLabs claim Gas Safe Register endorsement?</summary><div class="faq-body">No. Workflows align with GSIUR 1998 and IGEM/G/11 guidance; legal certification responsibility remains solely with the Gas Safe registered business and engineer.</div></details>
       </div>
     </div>
@@ -289,10 +273,10 @@ def build_fra():
       </div>
       <div class="grid-2">
         <div class="card">
-          <span class="badge badge-blue">FRA Consultancies · Banded SaaS</span>
-          <h3 class="mt-12">£459 / £619 / £769 per month · £0 Setup</h3>
-          <p class="mt-12">For 1–20 fire risk assessors. Includes white-label client portals, offline capture, Ed25519 signed PDFs, and 5 free office seats (£30/month extra seat).</p>
-          <div class="card-footer"><a href="/pricing#banded-saas">View Banded SaaS Tiers &rarr;</a></div>
+          <span class="badge badge-blue">FRA Consultancies · Commercial Tiers</span>
+          <h3 class="mt-12">£299 / £549 / £1,199 per month · ex-VAT</h3>
+          <p class="mt-12">Field Core (up to 6 staff + 2 office), Commercial Ops (up to 15 + 4 office, white-label client portal), and Enterprise Fleet (up to 35 + 8 office). Save up to £4,398 with 2 months free &amp; £0 setup on Annual Prepay.</p>
+          <div class="card-footer"><a href="/pricing#commercial-tiers">View Commercial Tiers &rarr;</a></div>
         </div>
         <div class="card card-featured">
           <span class="badge badge-green">Estate Duty-Holders · Track B Suites</span>
@@ -412,11 +396,11 @@ def build_housing():
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Tier</th><th>Scope</th><th>Setup (40/40/20)</th><th>Monthly</th><th>3-Year Total</th></tr></thead>
+          <thead><tr><th>Tier</th><th>Scope</th><th>Setup</th><th>Monthly (ex-VAT)</th><th>Annual / 3-Year</th></tr></thead>
           <tbody>
-            <tr><td class="td-strong">Banded SaaS (DLO Pilot)</td><td>Up to 20 field staff (Gas or FRA) + 5 free office seats</td><td class="td-strong">£0</td><td>£459–£769/month</td><td>£16,524–£27,684</td></tr>
-            <tr><td class="td-strong">Estate Standard</td><td>Up to 1,000 units · 2–3 unified modules</td><td class="td-strong">£10,950</td><td>£1,450/month</td><td class="td-strong">£63,150</td></tr>
-            <tr class="tr-highlight"><td class="td-strong">Estate Portfolio</td><td>1,001–5,000 units · Full stack + two-way HMS sync</td><td class="td-strong">£14,500</td><td>£1,895/month</td><td class="td-strong">£82,720</td></tr>
+            <tr><td class="td-strong">Field Core / Commercial Ops / Enterprise Fleet</td><td>Up to 6 / 15 / 35 engineers + 2 / 4 / 8 office seats</td><td class="td-strong">£500–£2,000 (£0 on Annual)</td><td>£299–£1,199/month</td><td>£2,990–£11,990/yr (Annual Prepay)</td></tr>
+            <tr><td class="td-strong">Estate Standard</td><td>Up to 1,000 units · 2–3 unified modules</td><td class="td-strong">£10,950 (40/40/20)</td><td>£1,450/month</td><td class="td-strong">£63,150 (3-Yr)</td></tr>
+            <tr class="tr-highlight"><td class="td-strong">Estate Portfolio</td><td>1,001–5,000 units · Full stack + two-way HMS sync</td><td class="td-strong">£14,500 (40/40/20)</td><td>£1,895/month</td><td class="td-strong">£82,720 (3-Yr)</td></tr>
             <tr><td class="td-strong">Enterprise Custom</td><td>5,000+ units · Entra ID SSO &amp; UK AWS/Azure option</td><td>Scoped</td><td>Scoped</td><td>Scoped</td></tr>
           </tbody>
         </table>

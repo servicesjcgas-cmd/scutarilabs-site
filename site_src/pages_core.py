@@ -8,6 +8,11 @@ from site_src.layout import (
     render_page,
     render_scoping_form,
 )
+from site_src.pricing_config import (
+    render_comparison_matrix_html,
+    render_pricing_faqs_html,
+    render_pricing_section_body,
+)
 
 GAS_PORTAL_MOCKUP = """
       <div class="browser-frame" aria-label="Live Gas &amp; Plant Room Portal preview">
@@ -93,8 +98,8 @@ def build_home():
           <span>Every record and PDF is SHA-256 hashed and sealed at capture.</span>
         </div>
         <div class="trust-item">
-          <strong>Single-Tenant Isolation</strong>
-          <span>Dedicated UK/EEA database, custom domain, and zero outbound telemetry.</span>
+          <strong>Isolated UK Tenancy</strong>
+          <span>UK-hosted data residency, zero outbound telemetry, and dedicated single-tenant Enterprise options.</span>
         </div>
         <div class="trust-item">
           <strong>UK Registered Ltd</strong>
@@ -188,7 +193,7 @@ def build_home():
         </div>
         <div class="card">
           <h3>Owned</h3>
-          <p>Isolated single-tenant database, flat-band pricing, and full SQL/PDF exit exports.</p>
+          <p>Isolated UK tenancy, flat seat overages with zero forced tier jumps, and full SQL/PDF exit exports.</p>
         </div>
       </div>
     </div>
@@ -228,10 +233,10 @@ def build_home():
       </div>
       <div class="grid-2">
         <div class="card">
-          <span class="badge badge-blue">Banded Compliance SaaS</span>
-          <h3 class="mt-12">From £459/month · £0 Setup</h3>
-          <p class="mt-12">For Gas Contractors, FRA Consultancies, and in-house DLO teams. Includes 5 free internal office seats and unlimited read-only client portals.</p>
-          <div class="card-footer"><a href="/pricing#banded-saas">View Banded SaaS Tiers &rarr;</a></div>
+          <span class="badge badge-blue">Gas &amp; Commercial Compliance Tiers</span>
+          <h3 class="mt-12">From £299/month ex-VAT</h3>
+          <p class="mt-12">Field Core (£299/mo), Commercial Ops (£549/mo), and Enterprise Fleet (£1,199/mo). Start with a 90-day pilot then 30-day rolling — or save up to £4,398 with 2 months free &amp; £0 setup on Annual Prepay.</p>
+          <div class="card-footer"><a href="/pricing#commercial-tiers">View Commercial Tiers &rarr;</a></div>
         </div>
         <div class="card card-featured">
           <span class="badge badge-green">Multi-Module Estate Suites</span>
@@ -264,7 +269,7 @@ def build_engine():
         <span class="eyebrow">Compliance Engine Architecture</span>
         <h1>Offline field capture and verifiable proof on one isolated platform.</h1>
         <p class="lead">
-          Purpose-built for UK Gas Safety, Fire Risk Assessments (FRA), and statutory residential estates — combining offline queues, AM/PM dispatch, Ed25519 signing, and single-tenant PostgreSQL isolation.
+          Purpose-built for UK Gas Safety, Fire Risk Assessments (FRA), and statutory residential estates — combining offline queues, AM/PM dispatch, Ed25519 signing, and UK-hosted isolated PostgreSQL tenancy.
         </p>
         <div class="cta-row">
           <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Live Gas Demo &rarr;</a>
@@ -283,8 +288,8 @@ def build_engine():
           <span>Cryptographic signing at point of submission with offline-verifiable manifests.</span>
         </div>
         <div class="trust-item">
-          <strong>Single-Tenant DB</strong>
-          <span>Dedicated London (<code>eu-west-2</code>) / EEA PostgreSQL with daily encrypted backups.</span>
+          <strong>Isolated UK Tenancy</strong>
+          <span>London (<code>eu-west-2</code>) isolated PostgreSQL with daily encrypted backups and dedicated single-tenant Enterprise options.</span>
         </div>
         <div class="trust-item">
           <strong>Zero Telemetry</strong>
@@ -328,7 +333,7 @@ def build_engine():
             <tr>
               <td class="td-strong">4. Isolated Tenancy Layer</td>
               <td>Data sovereignty &amp; integrations</td>
-              <td>Dedicated single-tenant PostgreSQL, white-label domain, magic-link portals, Xero/Sage/HMS sync</td>
+              <td>Isolated UK PostgreSQL (optional dedicated single-tenant on Enterprise Fleet), branded portals, Xero/Sage/QuickBooks &amp; CAFM API sync</td>
             </tr>
           </tbody>
         </table>
@@ -394,17 +399,17 @@ def build_engine():
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Architecture Boundaries</span>
-        <h2>Single-tenant ownership by default.</h2>
+        <h2>Isolated UK ownership with predictable scaling.</h2>
       </div>
       <div class="grid-2">
         <div class="card">
           <h3>Enterprise Security &amp; Governance</h3>
-          <p>Inspect our Ed25519 manifest format, London (<code>eu-west-2</code>) single-tenant controls, and UK GDPR DPA/DPIA brief.</p>
+          <p>Inspect our Ed25519 manifest format, London (<code>eu-west-2</code>) isolated &amp; dedicated tenancy controls, and UK GDPR DPA/DPIA brief.</p>
           <div class="card-footer"><a href="/security">Security &amp; Trust Center &rarr;</a></div>
         </div>
         <div class="card">
-          <h3>Predictable Flat-Band Pricing</h3>
-          <p>Deploy Banded Compliance SaaS from £459/month (£0 setup) or Multi-Module Estate Suites from £10,950 setup + £1,450/month.</p>
+          <h3>Transparent Commercial Tiers</h3>
+          <p>Deploy Field Core from £299/month ex-VAT, Commercial Ops at £549/month, Enterprise Fleet at £1,199/month, or Multi-Module Estate Suites for duty-holders.</p>
           <div class="card-footer"><a href="/pricing">View GBP Pricing &rarr;</a></div>
         </div>
       </div>
@@ -415,7 +420,7 @@ def build_engine():
 """
     return render_page(
         title="Compliance Engine Architecture | ScutariLabs Studio",
-        description="Offline field capture, AM/PM dispatch, Ed25519 cryptographic signing, and isolated single-tenant PostgreSQL for UK Gas Safety, Fire Risk Assessments, and estates.",
+        description="Offline field capture, AM/PM dispatch, Ed25519 cryptographic signing, and UK-hosted isolated PostgreSQL for UK Gas Safety, Fire Risk Assessments, and estates.",
         canonical_path="/engine",
         body_html=body,
         active_path="/engine",
@@ -424,16 +429,24 @@ def build_engine():
 
 
 def build_pricing():
+    pricing_grid_html = render_pricing_section_body(
+        show_full_features=True,
+        cta_href="#scope",
+        section_instance_id="pricing-main",
+    )
+    comparison_html = render_comparison_matrix_html()
+    faqs_html = render_pricing_faqs_html()
+
     body = f"""  <section class="hero">
     <div class="container">
       <div class="hero-narrow">
-        <span class="eyebrow">Pricing (UK GBP)</span>
-        <h1>Predictable flat-band pricing built for ownership.</h1>
+        <span class="eyebrow">Pricing (UK GBP · ex-VAT)</span>
+        <h1>Predictable commercial pricing with zero per-user cliffs.</h1>
         <p class="lead">
-          Two clear paths: <strong>£0-setup Banded Compliance SaaS</strong> for Gas Contractors, FRA Consultancies, and DLOs, or <strong>Multi-Module Estate Suites</strong> for UK duty-holders.
+          Three clear tiers for UK gas and commercial compliance teams — <strong>Field Core (£299/mo)</strong>, <strong>Commercial Ops (£549/mo)</strong>, and <strong>Enterprise Fleet (£1,199/mo)</strong> — with <strong>2 months free + £0 setup</strong> on Annual Prepay, plus Multi-Module Estate Suites for duty-holders.
         </p>
         <div class="cta-row">
-          <a href="#scope" class="btn btn-primary btn-lg">Book Scoping Call</a>
+          <a href="#commercial-tiers" class="btn btn-primary btn-lg">Compare Commercial Tiers</a>
           <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">Launch Live Gas Demo &rarr;</a>
         </div>
         {DEMO_SANDBOX_NOTE}
@@ -441,70 +454,37 @@ def build_pricing():
     </div>
   </section>
 
-  <section class="section" id="banded-saas">
+  <section class="section" id="commercial-tiers">
+    <div id="banded-saas"></div>
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Path 1 · Banded Compliance SaaS</span>
-        <h2>Gas Contractors, FRA Consultancies &amp; In-House DLOs.</h2>
-        <p>£0 upfront setup · 12-month initial term, 30-day rolling after. Includes 1 core statutory workflow (Gas Safety or Fire Risk Assessments), 5 free internal office seats, and unlimited free read-only external portals.</p>
+        <span class="eyebrow">Path 1 · UK Gas &amp; Commercial Compliance Tiers</span>
+        <h2>Field Core, Commercial Ops &amp; Enterprise Fleet.</h2>
+        <p>Start with a 90-day pilot moving to 30-day rolling terms, or lock in Annual Prepay to receive 2 months free and 100% waived white-glove onboarding &amp; CSV migration.</p>
       </div>
 
-      <div class="grid-3">
-        <div class="card">
-          <span class="badge">Up to 10 Field Staff</span>
-          <h3 class="mt-12">Core Team</h3>
-          <div class="mt-12"><span class="price-amount">£459</span><span class="price-unit">/month</span></div>
-          <div class="price-meta">£0 setup · Yr 1: £5,508 · 3-Yr: £16,524</div>
-          <ul class="check-list">
-            <li>1 core workflow (Gas Safety or Fire Risk Assessments)</li>
-            <li>White-label domain &amp; isolated single-tenant DB</li>
-            <li>Offline mobile capture &amp; Ed25519 signed PDFs</li>
-            <li>5 free internal office seats (£30/month extra seat)</li>
-            <li>Unlimited free read-only client &amp; auditor portals</li>
-          </ul>
-          <div class="card-footer"><a href="#scope" class="btn btn-secondary btn-block">Scope Core Team</a></div>
-        </div>
-
-        <div class="card card-featured">
-          <span class="badge badge-blue">Most Popular · 11–15 Field Staff</span>
-          <h3 class="mt-12">Growth Team</h3>
-          <div class="mt-12"><span class="price-amount">£619</span><span class="price-unit">/month</span></div>
-          <div class="price-meta">£0 setup · Yr 1: £7,428 · 3-Yr: £22,284</div>
-          <ul class="check-list">
-            <li>Everything in Core Team, plus:</li>
-            <li>AM/PM Dispatch Board &amp; engineer run scheduling</li>
-            <li>Automated renewal alerts &amp; no-access packs</li>
-            <li>5 free internal office seats (£30/month extra seat)</li>
-            <li>Unlimited free read-only client &amp; auditor portals</li>
-          </ul>
-          <div class="card-footer"><a href="#scope" class="btn btn-primary btn-block">Scope Growth Team</a></div>
-        </div>
-
-        <div class="card">
-          <span class="badge">16–20 Field Staff</span>
-          <h3 class="mt-12">Scale Operations</h3>
-          <div class="mt-12"><span class="price-amount">£769</span><span class="price-unit">/month</span></div>
-          <div class="price-meta">£0 setup · Yr 1: £9,228 · 3-Yr: £27,684</div>
-          <ul class="check-list">
-            <li>Everything in Growth Team, plus:</li>
-            <li>Xero / Sage &amp; webhook integration sync</li>
-            <li>Priority UK business-hours support SLA</li>
-            <li>Quarterly statutory template tuning</li>
-            <li>5 free internal office seats (£30/month extra seat)</li>
-          </ul>
-          <div class="card-footer"><a href="#scope" class="btn btn-secondary btn-block">Scope Scale Operations</a></div>
-        </div>
-      </div>
-      {VAT_NOTE_HTML}
+{pricing_grid_html}
     </div>
   </section>
 
-  <section class="section-subtle" id="estate-suites">
+  <section class="section-subtle" id="compare-features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Full Feature Comparison</span>
+        <h2>Every seat limit, portal boundary &amp; architecture tier at a glance.</h2>
+        <p>Clear separation between UK-hosted isolated tenancy (Field Core &amp; Commercial Ops) and optional dedicated single-tenant UK hosting (Enterprise Fleet).</p>
+      </div>
+
+{comparison_html}
+    </div>
+  </section>
+
+  <section class="section" id="estate-suites">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Path 2 · Multi-Module Estate Suites</span>
         <h2>Housing Associations, BTR/PBSA &amp; Block Managing Agents.</h2>
-        <p>Unifying Gas Safety, s.156 Fire Risk Assessments, Awaab&#39;s Law Phase 2, and ACOP L8 Water Hygiene. Setup billed 40% / 40% / 20%; 12-month operating term, 30-day rolling after.</p>
+        <p>Unifying Gas Safety, s.156 Fire Risk Assessments, Awaab&#39;s Law Phase 2, and ACOP L8 Water Hygiene. Implementation billed 40% / 40% / 20% on delivery milestones, followed by ongoing monthly platform operations on 30-day rolling notice.</p>
       </div>
 
       <div class="grid-3">
@@ -512,10 +492,10 @@ def build_pricing():
           <span class="badge">Up to 1,000 Units / 10 Blocks</span>
           <h3 class="mt-12">Estate Standard</h3>
           <div class="mt-12"><span class="price-amount">£1,450</span><span class="price-unit">/month</span></div>
-          <div class="price-meta">£10,950 setup (£4,380 / £4,380 / £2,190)</div>
+          <div class="price-meta">£10,950 setup (£4,380 / £4,380 / £2,190) · ex-VAT</div>
           <div class="price-meta">Yr 1: £28,350 · Yr 2+: £17,400/yr · 3-Yr: £63,150</div>
           <ul class="check-list">
-            <li>2–3 unified statutory modules on isolated DB</li>
+            <li>2–3 unified statutory modules on isolated UK DB</li>
             <li>Unlimited free subcontractor certificate uploads</li>
             <li>Unlimited free board, freeholder &amp; RMC portals</li>
             <li>Webhook / Xero / Sage integration sync</li>
@@ -528,7 +508,7 @@ def build_pricing():
           <span class="badge badge-blue">Recommended · 1,001–5,000 Units / 11–25 Blocks</span>
           <h3 class="mt-12">Estate Portfolio</h3>
           <div class="mt-12"><span class="price-amount">£1,895</span><span class="price-unit">/month</span></div>
-          <div class="price-meta">£14,500 setup (£5,800 / £5,800 / £2,900)</div>
+          <div class="price-meta">£14,500 setup (£5,800 / £5,800 / £2,900) · ex-VAT</div>
           <div class="price-meta">Yr 1: £37,240 · Yr 2+: £22,740/yr · 3-Yr: £82,720</div>
           <ul class="check-list">
             <li>Full statutory stack (Gas, FRA, Awaab&#39;s, BAC/PEEPs, L8)</li>
@@ -548,7 +528,7 @@ def build_pricing():
           <ul class="check-list">
             <li>Microsoft Entra ID / SAML SSO</li>
             <li>Multi-entity &amp; fund-level logical isolation</li>
-            <li>Optional client-hosted UK AWS or Azure tenancy</li>
+            <li>Optional dedicated single-tenant UK AWS/Azure hosting</li>
             <li>Custom statutory workflow &amp; ERP engineering</li>
             <li>Dedicated enterprise SLA &amp; MSA</li>
           </ul>
@@ -559,59 +539,14 @@ def build_pricing():
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Included in Every Rollout</span>
-        <h2>4 weeks (up to 28 working days) from kickoff to go-live.</h2>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <span class="step-num">WEEK 1</span>
-          <h3>Scope, CSV &amp; Domain</h3>
-          <p>Workflow alignment, CSV property and asset import, and custom white-label domain setup.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">WEEKS 2–3</span>
-          <h3>Portal Build &amp; Offline QA</h3>
-          <p>Isolated single-tenant database provisioning, statutory templates, Ed25519 keys, and offline QA.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">WEEK 4 · TO DAY 28</span>
-          <h3>Onboarding &amp; Go-Live</h3>
-          <p>Live training for office and field staff, staging sign-off, and production handover.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-subtle">
+  <section class="section-subtle" id="pricing-faq">
     <div class="container-narrow">
       <div class="section-head">
-        <span class="eyebrow">Commercial FAQs</span>
-        <h2>Five key procurement questions.</h2>
+        <span class="eyebrow">Pricing &amp; Commercial FAQs</span>
+        <h2>Five key commercial questions.</h2>
       </div>
       <div class="faq-list">
-        <details class="faq-item">
-          <summary>How long does deployment take?</summary>
-          <div class="faq-body">Standard rollouts complete within 4 weeks (up to 28 working days): Week 1 scope, CSV intake, and domain setup; Weeks 2–3 portal configuration and offline field QA; Week 4 (to Working Day 28) onboarding, staging sign-off, and go-live.</div>
-        </details>
-        <details class="faq-item">
-          <summary>How are extra internal office seats and external portals handled?</summary>
-          <div class="faq-body">Banded Compliance SaaS includes 5 free internal office seats, with additional internal office seats billed at £30/month each. External read-only portals for landlords, freeholders, RMCs, and auditors are unlimited and free across all tiers.</div>
-        </details>
-        <details class="faq-item">
-          <summary>Do subcontractors pay licence fees on Estate Suites?</summary>
-          <div class="faq-body">No. Both Estate Standard and Estate Portfolio include unlimited free subcontractor certificate upload portals via scoped magic links.</div>
-        </details>
-        <details class="faq-item">
-          <summary>What happens if field headcount exceeds our current Banded SaaS tier?</summary>
-          <div class="faq-body">Active field headcount above 10 steps automatically into Growth Team (£619/month) and above 15 into Scale Operations (£769/month) on the next billing cycle, with zero data migration or downtime.</div>
-        </details>
-        <details class="faq-item">
-          <summary>What are the contract term and exit data portability guarantees?</summary>
-          <div class="faq-body">Initial term is 12 months, rolling onto 30-day notice thereafter. Upon termination, you have a 30-day export window for complete SQL/JSON records, signed PDFs, and Ed25519 manifests, followed by certified permanent destruction.</div>
-        </details>
+{faqs_html}
       </div>
     </div>
   </section>
@@ -620,7 +555,7 @@ def build_pricing():
 """
     return render_page(
         title="Pricing (UK GBP) | ScutariLabs Studio",
-        description="GBP pricing for ScutariLabs Studio Compliance Engine: £0-setup Banded SaaS (£459–£769/month) and Multi-Module Estate Suites (£10,950 / £14,500 setup).",
+        description="UK GBP ex-VAT pricing for ScutariLabs Studio: Field Core (£299/mo), Commercial Ops (£549/mo), and Enterprise Fleet (£1,199/mo) with 2 months free + £0 setup on Annual Prepay.",
         canonical_path="/pricing",
         body_html=body,
         active_path="/pricing",
@@ -742,7 +677,7 @@ def build_security():
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Infrastructure &amp; Tenancy Control Matrix</span>
-        <h2>Hardened single-tenant controls by default.</h2>
+        <h2>Isolated UK tenancy by default, with dedicated single-tenant Enterprise options.</h2>
       </div>
       <div class="table-wrap">
         <table>
@@ -750,7 +685,7 @@ def build_security():
             <tr><th>Control</th><th>Implementation</th></tr>
           </thead>
           <tbody>
-            <tr><td class="td-strong">Single-Tenant PostgreSQL</td><td>Dedicated database &amp; storage isolation per client in London (<code>eu-west-2</code>) / EEA.</td></tr>
+            <tr><td class="td-strong">UK Tenancy &amp; Data Residency</td><td>UK-hosted isolated PostgreSQL tenancy in London (<code>eu-west-2</code>) on Field Core &amp; Commercial Ops; optional dedicated single-tenant UK hosting architecture on Enterprise Fleet &amp; Estate Suites.</td></tr>
             <tr><td class="td-strong">Transport &amp; Rest Encryption</td><td>TLS 1.3 with HSTS in transit; AES-256 encryption at rest across storage and daily backups.</td></tr>
             <tr><td class="td-strong">Least-Privilege RBAC</td><td>Scoped roles for Admins, Dispatchers, Field Staff, Read-Only Stakeholders, and Subcontractor Magic Links.</td></tr>
             <tr><td class="td-strong">Offline Draft Auto-Flush</td><td>Local offline drafts flush automatically from browser storage upon confirmed server sync.</td></tr>
@@ -787,7 +722,7 @@ def build_security():
         <table>
           <thead><tr><th>Sub-Processor</th><th>Role</th><th>Region &amp; Boundary</th></tr></thead>
           <tbody>
-            <tr><td class="td-strong">Supabase (AWS)</td><td>Isolated single-tenant PostgreSQL &amp; object storage</td><td>London (<code>eu-west-2</code>) / EEA</td></tr>
+            <tr><td class="td-strong">Supabase (AWS)</td><td>UK-hosted isolated PostgreSQL &amp; object storage (optional dedicated single-tenant on Enterprise Fleet)</td><td>London (<code>eu-west-2</code>) / EEA</td></tr>
             <tr><td class="td-strong">Cloudflare, Inc.</td><td>Edge TLS 1.3, Workers runtime, DNS &amp; DDoS mitigation</td><td>UK / Global Edge (transit only)</td></tr>
             <tr><td class="td-strong">Stripe / Monzo Business</td><td>Commercial invoicing &amp; B2B payment settlement</td><td>UK / EEA (billing metadata only)</td></tr>
           </tbody>
@@ -847,9 +782,11 @@ def build_security():
             <div class="form-field">
               <label class="form-label" for="sec-tier">Target tier</label>
               <select class="form-select" id="sec-tier" name="tier">
-                <option value="Banded Compliance SaaS (£459–£769/month)">Banded Compliance SaaS (£459–£769/month)</option>
-                <option value="Estate Standard (£10,950 + £1,450/month)">Estate Standard (£10,950 + £1,450/month)</option>
-                <option value="Estate Portfolio (£14,500 + £1,895/month)">Estate Portfolio (£14,500 + £1,895/month)</option>
+                <option value="Field Core (£299/mo or £2,990/yr ex-VAT)">Field Core (£299/mo or £2,990/yr ex-VAT)</option>
+                <option value="Commercial Ops (£549/mo or £5,490/yr ex-VAT)">Commercial Ops (£549/mo or £5,490/yr ex-VAT)</option>
+                <option value="Enterprise Fleet (£1,199/mo or £11,990/yr ex-VAT)">Enterprise Fleet (£1,199/mo or £11,990/yr ex-VAT)</option>
+                <option value="Estate Standard (£10,950 + £1,450/mo ex-VAT)">Estate Standard (£10,950 + £1,450/mo ex-VAT)</option>
+                <option value="Estate Portfolio (£14,500 + £1,895/mo ex-VAT)">Estate Portfolio (£14,500 + £1,895/mo ex-VAT)</option>
                 <option value="Enterprise Custom (Client AWS/Azure / SSO)">Enterprise Custom (Client AWS/Azure / SSO)</option>
               </select>
             </div>
@@ -870,7 +807,7 @@ def build_security():
 """
     return render_page(
         title="Security & Trust Center | ScutariLabs Studio",
-        description="Ed25519 audit verification, isolated single-tenant PostgreSQL in London (eu-west-2), zero outbound telemetry, and UK GDPR DPA/DPIA procurement pack.",
+        description="Ed25519 audit verification, UK-hosted isolated PostgreSQL tenancy in London (eu-west-2) with dedicated single-tenant Enterprise options, zero outbound telemetry, and UK GDPR DPA/DPIA brief.",
         canonical_path="/security",
         body_html=body,
         active_path="/security",

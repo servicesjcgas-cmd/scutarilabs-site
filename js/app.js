@@ -195,4 +195,53 @@
       }
     });
   });
+
+  /* 4. Interactive Commercial Pricing Billing Toggle (Annual Prepay vs Monthly Rolling) */
+  const pricingWidgets = document.querySelectorAll("[data-pricing-widget]");
+  if (pricingWidgets.length > 0) {
+    const applyBillingMode = (widget, mode) => {
+      const normalized = mode === "monthly" ? "monthly" : "annual";
+      widget.setAttribute("data-billing-mode", normalized);
+
+      widget.querySelectorAll(".billing-toggle-btn[data-billing-option]").forEach((btn) => {
+        const active = btn.getAttribute("data-billing-option") === normalized;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      widget.querySelectorAll("[data-billing-view]").forEach((el) => {
+        el.hidden = el.getAttribute("data-billing-view") !== normalized;
+      });
+
+      widget.querySelectorAll("[data-select-tier]").forEach((cta) => {
+        const label =
+          normalized === "monthly"
+            ? cta.getAttribute("data-cta-monthly")
+            : cta.getAttribute("data-cta-annual");
+        if (label) cta.textContent = label;
+      });
+    };
+
+    pricingWidgets.forEach((widget) => {
+      const initial = widget.getAttribute("data-billing-mode") || "annual";
+      applyBillingMode(widget, initial);
+
+      widget.querySelectorAll("[data-billing-option]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyBillingMode(widget, btn.getAttribute("data-billing-option"));
+        });
+      });
+
+      widget.querySelectorAll("[data-select-tier]").forEach((cta) => {
+        cta.addEventListener("click", () => {
+          const tierId = cta.getAttribute("data-select-tier");
+          const select = document.querySelector("[data-tier-select]");
+          if (select && tierId) {
+            const opt = select.querySelector('option[data-tier-option="' + tierId + '"]');
+            if (opt) select.value = opt.value;
+          }
+        });
+      });
+    });
+  }
 })();

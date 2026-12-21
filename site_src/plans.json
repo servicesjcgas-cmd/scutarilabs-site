@@ -1,0 +1,339 @@
+{
+  "currency": "GBP",
+  "currency_symbol": "£",
+  "vat_rate_percent": 20,
+  "vat_footnote": "All prices exclude UK VAT (20%). Add extra seats anytime with zero forced tier jumps.",
+  "vat_short_note": "All prices in GBP and exclude UK VAT (20%).",
+  "default_billing": "annual",
+  "billing_modes": {
+    "annual": {
+      "id": "annual",
+      "label": "Annual Prepay",
+      "badge": "2 Months Free + £0 Setup",
+      "summary": "Pay 12 months upfront for the price of 10 — 2 months free AND 100% setup fee waived."
+    },
+    "monthly": {
+      "id": "monthly",
+      "label": "Monthly Rolling",
+      "badge": "90-Day Pilot",
+      "summary": "90-day initial pilot period, then 30-day rolling contract (no 12-month lock-in). Includes one-off white-glove onboarding & data migration.",
+      "nudge": "Switch to Annual Prepay to waive the setup fee and get 2 months free."
+    }
+  },
+  "tiers": [
+    {
+      "id": "field_core",
+      "name": "Field Core",
+      "badge": "3–8 Engineers",
+      "highlighted": false,
+      "subtitle": "For growing domestic gas teams (3–8 engineers)",
+      "monthly_price": 299,
+      "setup_fee": 500,
+      "annual_total": 2990,
+      "annual_monthly_equiv": 249,
+      "year1_savings": 1098,
+      "limits": {
+        "max_engineers": 6,
+        "max_office": 2,
+        "overage_engineer_monthly": 35,
+        "overage_office_monthly": 25
+      },
+      "flags": {
+        "white_label_portal": false,
+        "accounting_sync": false,
+        "api_webhooks": false,
+        "dedicated_single_tenant_option": false
+      },
+      "cta": {
+        "annual": "Claim Annual Savings",
+        "monthly": "Start 90-Day Pilot",
+        "href": "#scope"
+      },
+      "features": [
+        "Offline-first mobile field capture (works in zero-signal basements & plant rooms)",
+        "Domestic CP12 Landlord Safety Certificates & GIUSP Warning Notices",
+        "AM/PM engineer dispatch & job scheduling",
+        "On-device Ed25519 cryptographic audit trails on every record",
+        "Per-job cryptographically signed verification links for landlords/clients (with subtle platform verification footer)",
+        "Isolated UK data residency & CSV compliance exports",
+        "Standard UK email & chat support"
+      ],
+      "stripe_env": {
+        "monthly_price_id": "STRIPE_PRICE_FIELD_CORE_MONTHLY",
+        "annual_price_id": "STRIPE_PRICE_FIELD_CORE_ANNUAL",
+        "setup_fee_price_id": "STRIPE_PRICE_SETUP_FIELD_CORE",
+        "overage_engineer_price_id": "STRIPE_PRICE_OVERAGE_ENG_FIELD_CORE",
+        "overage_office_price_id": "STRIPE_PRICE_OVERAGE_OFFICE_FIELD_CORE"
+      }
+    },
+    {
+      "id": "commercial_ops",
+      "name": "Commercial Ops",
+      "badge": "Most Popular",
+      "highlighted": true,
+      "subtitle": "For established contractors winning letting-agent & commercial work (8–20 engineers)",
+      "monthly_price": 549,
+      "setup_fee": 1000,
+      "annual_total": 5490,
+      "annual_monthly_equiv": 458,
+      "year1_savings": 2098,
+      "limits": {
+        "max_engineers": 15,
+        "max_office": 4,
+        "overage_engineer_monthly": 29,
+        "overage_office_monthly": 25
+      },
+      "flags": {
+        "white_label_portal": true,
+        "accounting_sync": true,
+        "api_webhooks": false,
+        "dedicated_single_tenant_option": false
+      },
+      "cta": {
+        "annual": "Book Commercial Ops Demo",
+        "monthly": "Start 90-Day Pilot",
+        "href": "#scope"
+      },
+      "features": [
+        "Everything in Field Core, plus:",
+        "Branded white-label landlord & managing-agent portfolio portal (unlimited read-only client/auditor access under your brand)",
+        "Non-domestic / commercial plant-room audit workflows",
+        "Automated GIUSP safety escalation & remedial tracking",
+        "Direct accounting integrations (Xero, Sage, QuickBooks)",
+        "Priority UK business-hours support"
+      ],
+      "stripe_env": {
+        "monthly_price_id": "STRIPE_PRICE_COMMERCIAL_OPS_MONTHLY",
+        "annual_price_id": "STRIPE_PRICE_COMMERCIAL_OPS_ANNUAL",
+        "setup_fee_price_id": "STRIPE_PRICE_SETUP_COMMERCIAL_OPS",
+        "overage_engineer_price_id": "STRIPE_PRICE_OVERAGE_ENG_COMMERCIAL_OPS",
+        "overage_office_price_id": "STRIPE_PRICE_OVERAGE_OFFICE_COMMERCIAL_OPS"
+      }
+    },
+    {
+      "id": "enterprise_fleet",
+      "name": "Enterprise Fleet",
+      "badge": "20–50+ Engineers",
+      "highlighted": false,
+      "subtitle": "For multi-branch commercial fleets & social housing contractors (20–50+ engineers)",
+      "monthly_price": 1199,
+      "setup_fee": 2000,
+      "annual_total": 11990,
+      "annual_monthly_equiv": 999,
+      "year1_savings": 4398,
+      "limits": {
+        "max_engineers": 35,
+        "max_office": 8,
+        "overage_engineer_monthly": 25,
+        "overage_office_monthly": 20
+      },
+      "flags": {
+        "white_label_portal": true,
+        "accounting_sync": true,
+        "api_webhooks": true,
+        "dedicated_single_tenant_option": true
+      },
+      "cta": {
+        "annual": "Talk to Founder / Enterprise Setup",
+        "monthly": "Talk to Founder / Enterprise Setup",
+        "href": "#scope"
+      },
+      "features": [
+        "Everything in Commercial Ops, plus:",
+        "Council & Housing Association KPI audit packs (Awaab's Law & statutory compliance evidence exports)",
+        "CAFM / Housing Management API & webhooks",
+        "Custom compliance schemas, templates & multi-branch role permissions",
+        "Optional dedicated single-tenant UK hosting architecture",
+        "Named UK SLA + quarterly compliance audit review"
+      ],
+      "stripe_env": {
+        "monthly_price_id": "STRIPE_PRICE_ENTERPRISE_FLEET_MONTHLY",
+        "annual_price_id": "STRIPE_PRICE_ENTERPRISE_FLEET_ANNUAL",
+        "setup_fee_price_id": "STRIPE_PRICE_SETUP_ENTERPRISE_FLEET",
+        "overage_engineer_price_id": "STRIPE_PRICE_OVERAGE_ENG_ENTERPRISE_FLEET",
+        "overage_office_price_id": "STRIPE_PRICE_OVERAGE_OFFICE_ENTERPRISE_FLEET"
+      }
+    }
+  ],
+  "comparison_matrix": [
+    {
+      "category": "Team & Seats",
+      "rows": [
+        {
+          "feature": "Included field engineer seats",
+          "field_core": "Up to 6 engineers",
+          "commercial_ops": "Up to 15 engineers",
+          "enterprise_fleet": "Up to 35 engineers"
+        },
+        {
+          "feature": "Included office / dispatch seats",
+          "field_core": "2 office seats",
+          "commercial_ops": "4 office seats",
+          "enterprise_fleet": "8 office seats"
+        },
+        {
+          "feature": "Extra field engineer seat (flat overage)",
+          "field_core": "+£35 / mo",
+          "commercial_ops": "+£29 / mo",
+          "enterprise_fleet": "+£25 / mo"
+        },
+        {
+          "feature": "Extra office / dispatch seat (flat overage)",
+          "field_core": "+£25 / mo",
+          "commercial_ops": "+£25 / mo",
+          "enterprise_fleet": "+£20 / mo"
+        },
+        {
+          "feature": "Multi-branch role permissions",
+          "field_core": "Standard RBAC",
+          "commercial_ops": "Standard RBAC",
+          "enterprise_fleet": "Multi-branch custom RBAC"
+        }
+      ]
+    },
+    {
+      "category": "Field & Cryptographic Compliance",
+      "rows": [
+        {
+          "feature": "Offline-first mobile field capture (zero-signal)",
+          "field_core": "Included",
+          "commercial_ops": "Included",
+          "enterprise_fleet": "Included"
+        },
+        {
+          "feature": "Domestic CP12 & GIUSP Warning Notices",
+          "field_core": "Included",
+          "commercial_ops": "Included",
+          "enterprise_fleet": "Included"
+        },
+        {
+          "feature": "AM/PM engineer dispatch & job scheduling",
+          "field_core": "Included",
+          "commercial_ops": "Included",
+          "enterprise_fleet": "Included"
+        },
+        {
+          "feature": "On-device Ed25519 cryptographic audit trails",
+          "field_core": "Included",
+          "commercial_ops": "Included",
+          "enterprise_fleet": "Included"
+        },
+        {
+          "feature": "Non-domestic / commercial plant-room audits",
+          "field_core": "—",
+          "commercial_ops": "Included",
+          "enterprise_fleet": "Included"
+        },
+        {
+          "feature": "Automated GIUSP escalation & remedial tracking",
+          "field_core": "—",
+          "commercial_ops": "Included",
+          "enterprise_fleet": "Included"
+        },
+        {
+          "feature": "Council & Housing Association KPI audit packs (Awaab's Law)",
+          "field_core": "—",
+          "commercial_ops": "—",
+          "enterprise_fleet": "Included"
+        },
+        {
+          "feature": "Custom compliance schemas & bespoke templates",
+          "field_core": "—",
+          "commercial_ops": "—",
+          "enterprise_fleet": "Included"
+        }
+      ]
+    },
+    {
+      "category": "Client & Landlord Portals",
+      "rows": [
+        {
+          "feature": "Landlord & client certificate verification",
+          "field_core": "Per-job signed verification links",
+          "commercial_ops": "White-label landlord portfolio portal",
+          "enterprise_fleet": "White-label landlord portfolio portal"
+        },
+        {
+          "feature": "Unlimited read-only client & auditor portal seats",
+          "field_core": "—",
+          "commercial_ops": "Included (your brand)",
+          "enterprise_fleet": "Included (your brand)"
+        },
+        {
+          "feature": "CSV & signed PDF compliance exports",
+          "field_core": "Included",
+          "commercial_ops": "Included",
+          "enterprise_fleet": "Included + KPI ZIP packs"
+        }
+      ]
+    },
+    {
+      "category": "Integrations & Architecture",
+      "rows": [
+        {
+          "feature": "UK data residency & tenancy architecture",
+          "field_core": "Isolated UK Tenancy",
+          "commercial_ops": "Isolated UK Tenancy",
+          "enterprise_fleet": "Optional Dedicated Single-Tenant UK Hosting"
+        },
+        {
+          "feature": "Accounting sync (Xero, Sage, QuickBooks)",
+          "field_core": "—",
+          "commercial_ops": "Included",
+          "enterprise_fleet": "Included"
+        },
+        {
+          "feature": "CAFM / Housing Management API & webhooks",
+          "field_core": "—",
+          "commercial_ops": "—",
+          "enterprise_fleet": "Included"
+        }
+      ]
+    },
+    {
+      "category": "Onboarding & Support",
+      "rows": [
+        {
+          "feature": "White-glove onboarding & CSV asset migration",
+          "field_core": "£500 (£0 on Annual)",
+          "commercial_ops": "£1,000 (£0 on Annual)",
+          "enterprise_fleet": "£2,000 (£0 on Annual)"
+        },
+        {
+          "feature": "Contract structure",
+          "field_core": "90-day pilot → 30-day rolling (or Annual)",
+          "commercial_ops": "90-day pilot → 30-day rolling (or Annual)",
+          "enterprise_fleet": "90-day pilot → 30-day rolling (or Annual)"
+        },
+        {
+          "feature": "UK support & compliance review",
+          "field_core": "Standard UK email & chat",
+          "commercial_ops": "Priority UK business-hours",
+          "enterprise_fleet": "Named UK SLA + quarterly audit review"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is there a setup fee on Monthly plans, and what does it include?",
+      "answer": "The one-off setup fee (£500 on Field Core, £1,000 on Commercial Ops, £2,000 on Enterprise Fleet) covers white-glove CSV import of your existing landlord and property asset registers, CP12 renewal date migration, custom branding setup, and dispatcher/engineer onboarding so your team is live inside 7 days. It is 100% waived when you choose Annual Prepay."
+    },
+    {
+      "question": "Am I locked into a 12-month contract?",
+      "answer": "No. Monthly plans start with a 90-day pilot to prove field adoption across your engineers, then move automatically to 30-day rolling terms with no annual lock-in. Annual Prepay is optional for teams wanting 2 months free and £0 setup."
+    },
+    {
+      "question": "What happens if I hire an extra engineer mid-month?",
+      "answer": "There are no painful tier cliffs — simply add an extra seat at your plan's flat overage rate (£35/mo on Field Core, £29/mo on Commercial Ops, or £25/mo on Enterprise Fleet per engineer; £25/£25/£20 per office seat) and upgrade tiers only when it saves you money."
+    },
+    {
+      "question": "Where is our compliance data stored, and is it tamper-proof?",
+      "answer": "Compliance records are stored in UK-hosted isolated tenancy on Field Core and Commercial Ops, with optional dedicated single-tenant UK hosting architecture on Enterprise Fleet. Every record is hashed and signed on-device using Ed25519 cryptography at the point of capture."
+    },
+    {
+      "question": "Are prices inclusive of VAT?",
+      "answer": "All listed prices are in GBP (£) and exclude UK VAT at 20%."
+    }
+  ]
+}

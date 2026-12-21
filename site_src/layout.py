@@ -2,16 +2,19 @@ import hashlib
 import json
 import os
 
+from site_src.pricing_config import (
+    VAT_FOOTNOTE,
+    build_scoping_tier_options_html,
+    build_tier_offers_schema,
+)
+
 SITE_URL = "https://scutarilabs.com"
 DEMO_URL = "https://demo-gas.scutarilabs.workers.dev"
 OG_IMAGE = f"{SITE_URL}/assets/og-compliance-engine-v2.png"
 FORM_ACTION = "https://formsubmit.co/admin@scutarilabs.com"
 FORM_AJAX = "https://formsubmit.co/ajax/admin@scutarilabs.com"
 
-VAT_NOTE_HTML = (
-    '<p class="vat-note">All prices in GBP. No VAT currently charged '
-    '(below HMRC £90,000 threshold).</p>'
-)
+VAT_NOTE_HTML = f'<p class="vat-note">{VAT_FOOTNOTE}</p>'
 
 DEMO_SANDBOX_NOTE = '<p class="demo-note">Interactive sandbox — use sample data only.</p>'
 
@@ -78,46 +81,23 @@ SOFTWARE_OFFERS_SCHEMA = {
         "url": f"{SITE_URL}/",
         "identifier": "17615840",
     },
-    "offers": [
-        {
-            "@type": "Offer",
-            "name": "Core Team (Up to 10 field staff + 5 free office seats)",
-            "price": "459",
-            "priceCurrency": "GBP",
-            "description": "£0 setup, £459/month banded compliance SaaS for Gas Safety or Fire Risk Assessments.",
-            "url": f"{SITE_URL}/pricing",
-        },
-        {
-            "@type": "Offer",
-            "name": "Growth Team (11–15 field staff + 5 free office seats)",
-            "price": "619",
-            "priceCurrency": "GBP",
-            "description": "£0 setup, £619/month banded compliance SaaS with AM/PM dispatch and renewal alerts.",
-            "url": f"{SITE_URL}/pricing",
-        },
-        {
-            "@type": "Offer",
-            "name": "Scale Operations (16–20 field staff + 5 free office seats)",
-            "price": "769",
-            "priceCurrency": "GBP",
-            "description": "£0 setup, £769/month banded compliance SaaS with Xero/Sage webhooks and Priority UK SLA.",
-            "url": f"{SITE_URL}/pricing",
-        },
+    "offers": build_tier_offers_schema(SITE_URL)
+    + [
         {
             "@type": "Offer",
             "name": "Estate Standard Implementation (Up to 1,000 units or 10 blocks/sites)",
             "price": "10950",
             "priceCurrency": "GBP",
-            "description": "£10,950 milestone implementation plus £1,450/month for unified Gas Safety, FRA, Awaab's Law, and ACOP L8 workflows.",
-            "url": f"{SITE_URL}/pricing",
+            "description": "£10,950 milestone implementation plus £1,450/month ex-VAT for unified Gas Safety, FRA, Awaab's Law, and ACOP L8 workflows.",
+            "url": f"{SITE_URL}/pricing#estate-suites",
         },
         {
             "@type": "Offer",
             "name": "Estate Portfolio Implementation (1,001–5,000 units or 11–25 blocks/sites)",
             "price": "14500",
             "priceCurrency": "GBP",
-            "description": "£14,500 milestone implementation plus £1,895/month for full multi-module estate compliance and two-way sync.",
-            "url": f"{SITE_URL}/pricing",
+            "description": "£14,500 milestone implementation plus £1,895/month ex-VAT for full multi-module estate compliance and two-way sync.",
+            "url": f"{SITE_URL}/pricing#estate-suites",
         },
     ],
 }
@@ -295,13 +275,8 @@ def render_scoping_form(source_route, heading="Book a Scoping Call", subtitle=No
             </div>
             <div class="form-field">
               <label class="form-label" for="scope-scale">Target tier</label>
-              <select class="form-select" id="scope-scale" name="target_tier" required>
-                <option value="Core Team (Up to 10 field staff — £459/month, £0 setup)">Core Team — Up to 10 field staff (£459/month · £0 setup)</option>
-                <option value="Growth Team (11–15 field staff — £619/month, £0 setup)">Growth Team — 11–15 field staff (£619/month · £0 setup)</option>
-                <option value="Scale Operations (16–20 field staff — £769/month, £0 setup)">Scale Operations — 16–20 field staff (£769/month · £0 setup)</option>
-                <option value="Estate Standard (Up to 1,000 units or 10 blocks — £10,950 + £1,450/month)">Estate Standard — Up to 1,000 units / 10 blocks (£10,950 + £1,450/month)</option>
-                <option value="Estate Portfolio (1,001–5,000 units or 11–25 blocks — £14,500 + £1,895/month)">Estate Portfolio — 1,001–5,000 units / 11–25 blocks (£14,500 + £1,895/month)</option>
-                <option value="Enterprise Custom (5,000+ units or 25+ sites — Scoped)">Enterprise Custom — 5,000+ units or 25+ sites (Scoped)</option>
+              <select class="form-select" id="scope-scale" name="target_tier" data-tier-select required>
+                {build_scoping_tier_options_html()}
               </select>
             </div>
             <div class="form-field form-field-full">

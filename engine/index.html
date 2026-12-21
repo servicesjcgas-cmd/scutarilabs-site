@@ -3,25 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Compliance Engine Architecture | Offline & Ed25519 | ScutariLabs</title>
-  <meta name="description" content="Explore ScutariLabs Studio Compliance Engine: 4-layer architecture, offline-resilient capture, AM/PM dispatch, Ed25519 signing, and 5 UK statutory modules.">
+  <title>Compliance Engine Architecture | ScutariLabs Studio</title>
+  <meta name="description" content="Offline field capture, AM/PM dispatch, Ed25519 cryptographic signing, and isolated single-tenant PostgreSQL for UK Gas Safety, Fire Risk Assessments, and estates.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://scutarilabs.com/engine">
   <meta property="og:locale" content="en_GB">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ScutariLabs Studio">
-  <meta property="og:title" content="Compliance Engine Architecture | Offline & Ed25519 | ScutariLabs">
-  <meta property="og:description" content="Explore ScutariLabs Studio Compliance Engine: 4-layer architecture, offline-resilient capture, AM/PM dispatch, Ed25519 signing, and 5 UK statutory modules.">
+  <meta property="og:title" content="Compliance Engine Architecture | ScutariLabs Studio">
+  <meta property="og:description" content="Offline field capture, AM/PM dispatch, Ed25519 cryptographic signing, and isolated single-tenant PostgreSQL for UK Gas Safety, Fire Risk Assessments, and estates.">
   <meta property="og:url" content="https://scutarilabs.com/engine">
   <meta property="og:image" content="https://scutarilabs.com/assets/og-compliance-engine-v2.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Compliance Engine Architecture | Offline & Ed25519 | ScutariLabs">
-  <meta name="twitter:description" content="Explore ScutariLabs Studio Compliance Engine: 4-layer architecture, offline-resilient capture, AM/PM dispatch, Ed25519 signing, and 5 UK statutory modules.">
+  <meta name="twitter:title" content="Compliance Engine Architecture | ScutariLabs Studio">
+  <meta name="twitter:description" content="Offline field capture, AM/PM dispatch, Ed25519 cryptographic signing, and isolated single-tenant PostgreSQL for UK Gas Safety, Fire Risk Assessments, and estates.">
   <meta name="twitter:image" content="https://scutarilabs.com/assets/og-compliance-engine-v2.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/main.css?v=569ceead">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -98,32 +101,33 @@
     <div class="container">
       <div class="hero-narrow">
         <span class="eyebrow">Compliance Engine Architecture</span>
-        <h1>Engineered for offline plant rooms, statutory deadlines, and cryptographic audit defence.</h1>
+        <h1>Offline field capture and verifiable proof on one isolated platform.</h1>
         <p class="lead">
-          ScutariLabs Studio Compliance Engine separates statutory workflow logic from a hardened core built on offline-resilient capture, deterministic AM/PM dispatch, Ed25519 document sealing, and isolated single-tenant databases.
+          Purpose-built for UK Gas Safety, Fire Risk Assessments (FRA), and statutory residential estates — combining offline queues, AM/PM dispatch, Ed25519 signing, and single-tenant PostgreSQL isolation.
         </p>
         <div class="cta-row">
-          <a href="https://demo-gas.scutarilabs.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Test Live Gas Engine Demo &rarr;</a>
+          <a href="https://demo-gas.scutarilabs.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Live Gas Demo &rarr;</a>
           <a href="#scope" class="btn btn-secondary btn-lg">Scope Your Architecture</a>
         </div>
+        <p class="demo-note">Interactive sandbox — use sample data only.</p>
       </div>
 
       <div class="trust-strip">
         <div class="trust-item">
-          <strong>Offline-First Sync</strong>
-          <span>Indexed local queue with deterministic conflict resolution when signal returns.</span>
+          <strong>Offline-First Queue</strong>
+          <span>Local browser capture with automatic sync and draft flush on submission.</span>
         </div>
         <div class="trust-item">
           <strong>Ed25519 + SHA-256</strong>
-          <span>Asymmetric signing at point of record lock with verifiable JSON manifests.</span>
+          <span>Cryptographic signing at point of submission with offline-verifiable manifests.</span>
         </div>
         <div class="trust-item">
           <strong>Single-Tenant DB</strong>
-          <span>Dedicated Postgres isolation in UK/EEA regions with daily encrypted backups.</span>
+          <span>Dedicated London (<code>eu-west-2</code>) / EEA PostgreSQL with daily encrypted backups.</span>
         </div>
         <div class="trust-item">
           <strong>Zero Telemetry</strong>
-          <span>No third-party trackers, ad pixels, or opaque behavioural analytics scripts.</span>
+          <span>No third-party trackers, ad pixels, or external font CDN requests.</span>
         </div>
       </div>
     </div>
@@ -132,9 +136,8 @@
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">4-Layer Reference Architecture</span>
-        <h2>Clean separation between statutory rules and cryptographic infrastructure.</h2>
-        <p>Every deployment runs the same battle-tested core while configuring statutory forms, SLA clocks, and portal roles per organisation.</p>
+        <span class="eyebrow">4-Layer Architecture</span>
+        <h2>Clean separation between statutory workflows and core infrastructure.</h2>
       </div>
       <div class="table-wrap">
         <table>
@@ -142,34 +145,29 @@
             <tr>
               <th>Layer</th>
               <th>Responsibility</th>
-              <th>Key Components</th>
-              <th>Audit &amp; Operational Outcome</th>
+              <th>Core Components</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="td-strong">1. Statutory Blueprint Layer</td>
-              <td>UK legislation &amp; guidance workflows</td>
-              <td>CP12/GIUSP, PAS 79 / s.156 FRA, ACOP L8 / HTM 04-01, Awaab&#39;s Law Phase 2, Martyn&#39;s Law</td>
-              <td>Structured validation aligned to published UK statutory guidance</td>
+              <td>Structured UK regulatory capture</td>
+              <td>Gas CP12/GIUSP/Plant, s.156/PAS 79 FRAs, Awaab&#39;s Law Phase 2, BSR BAC, PEEPs, ACOP L8</td>
             </tr>
             <tr>
-              <td class="td-strong">2. Field Capture &amp; Dispatch Engine</td>
-              <td>Offline capture, scheduling &amp; SLA escalation</td>
-              <td>Local queue storage, photo/signature capture, AM/PM board, UK bank-holiday-aware working-day clocks</td>
-              <td>Zero lost basement records; automated deadline escalation</td>
+              <td class="td-strong">2. Field &amp; Dispatch Layer</td>
+              <td>Offline capture &amp; deadline tracking</td>
+              <td>Local draft storage, photo/signature capture, AM/PM board, UK bank-holiday SLA clocks</td>
             </tr>
             <tr>
-              <td class="td-strong">3. Cryptographic Trust &amp; Output Layer</td>
-              <td>Tamper evidence &amp; regulator packaging</td>
-              <td>SHA-256 payload hashing, Ed25519 signatures, branded PDF generator, one-click ZIP audit bundles</td>
-              <td>Independently verifiable records that prevent silent backfilling</td>
+              <td class="td-strong">3. Cryptographic Proof Layer</td>
+              <td>Tamper evidence &amp; audit exports</td>
+              <td>Canonical JSON freeze, SHA-256 digests, Ed25519 signatures, one-click ZIP bundles</td>
             </tr>
             <tr>
-              <td class="td-strong">4. Isolated Tenancy &amp; Integration Layer</td>
-              <td>Data sovereignty &amp; external sync</td>
-              <td>Dedicated single-tenant DB, white-label domain, zero-licence subcontractor portals, Xero/Sage/HMS webhooks</td>
-              <td>Clean IT/DPO sign-off and instant exit portability</td>
+              <td class="td-strong">4. Isolated Tenancy Layer</td>
+              <td>Data sovereignty &amp; integrations</td>
+              <td>Dedicated single-tenant PostgreSQL, white-label domain, magic-link portals, Xero/Sage/HMS sync</td>
             </tr>
           </tbody>
         </table>
@@ -177,155 +175,55 @@
     </div>
   </section>
 
-  <section class="section-subtle">
+  <section class="section-subtle" id="modules">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Four Architectural Pillars</span>
-        <h2>Operational resilience built for real UK field teams and estates.</h2>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <span class="badge badge-blue">Pillar 01</span>
-          <h3 class="mt-12">Offline-Resilient Field Capture</h3>
-          <p class="mt-12">Plant rooms, basement risers, concrete stairwells, and rural care homes routinely drop 4G/5G connectivity. Field forms, appliance tables, temperature logs, and timestamped photographs cache locally and synchronise deterministically once connectivity resumes — preserving original capture timestamps rather than upload times.</p>
-        </div>
-        <div class="card">
-          <span class="badge badge-blue">Pillar 02</span>
-          <h3 class="mt-12">AM/PM Dispatch &amp; Bank-Holiday-Aware Scheduling</h3>
-          <p class="mt-12">Assign AM and PM engineer runs, log timestamped no-access attempts ("all reasonable endeavours" evidence), and track England &amp; Wales bank-holiday-aware working-day clocks for Awaab&#39;s Law 10-working-day investigations and 3-working-day written tenant summaries.</p>
-        </div>
-        <div class="card">
-          <span class="badge badge-green">Pillar 03</span>
-          <h3 class="mt-12">Ed25519 Signing 3-Step Pipeline</h3>
-          <ul class="check-list">
-            <li><strong>Step 1 — Canonical Freeze:</strong> Record JSON, timestamps, engineer ID, and attachment digests are canonicalised on submission.</li>
-            <li><strong>Step 2 — SHA-256 &amp; Ed25519 Seal:</strong> The canonical payload and generated PDF are hashed and signed using the tenant&#39;s Ed25519 signing key.</li>
-            <li><strong>Step 3 — Manifest Verification:</strong> Every audit ZIP includes a machine-readable manifest so regulators or insurers can verify zero tampering offline.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge badge-green">Pillar 04</span>
-          <h3 class="mt-12">Zero-Licence Subcontractor &amp; Stakeholder Portals</h3>
-          <p class="mt-12">Stop paying £44–£59/user/month for external access. Invite specialist gas, fire, lift, and water subcontractors to upload certificates via scoped magic-link portals at £0 extra licence cost, while freeholders, RMCs, boards, and auditors view live read-only RAG dashboards.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="modules">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Interactive 5-Module Explorer</span>
-        <h2>Inspect each UK statutory module built on the engine.</h2>
-        <p>Select a regulatory regime to inspect its structured capture fields, statutory clocks, and audit outputs.</p>
+        <span class="eyebrow">Statutory Modules</span>
+        <h2>Inspect the four core compliance workflows.</h2>
       </div>
 
       <div data-tabs>
         <div class="tabs-nav" role="tablist" aria-label="Statutory compliance modules">
-          <button class="tab-btn" type="button" role="tab" id="tab-gas" aria-controls="panel-gas" aria-selected="true" tabindex="0">1. Gas &amp; Plant</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-fra" aria-controls="panel-fra" aria-selected="false" tabindex="-1">2. FRA (PAS 79 / s.156)</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-water" aria-controls="panel-water" aria-selected="false" tabindex="-1">3. Water Hygiene (L8 / HTM 04-01)</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-awaab" aria-controls="panel-awaab" aria-selected="false" tabindex="-1">4. Awaab&#39;s Law &amp; Big Six</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-martyn" aria-controls="panel-martyn" aria-selected="false" tabindex="-1">5. Martyn&#39;s Law Multi-Site</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-gas" aria-controls="panel-gas" aria-selected="true" tabindex="0">1. Gas Safety &amp; Plant</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-fra" aria-controls="panel-fra" aria-selected="false" tabindex="-1">2. Fire Risk Assessments (FRA)</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-awaab" aria-controls="panel-awaab" aria-selected="false" tabindex="-1">3. Awaab&#39;s Law &amp; Housing</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-block" aria-controls="panel-block" aria-selected="false" tabindex="-1">4. BSR Golden Thread &amp; L8 Water</button>
         </div>
 
         <div class="card tab-panel" role="tabpanel" id="panel-gas" aria-labelledby="tab-gas">
           <span class="badge badge-green">Live Production Reference Build</span>
           <h3 class="mt-12">Gas Safety &amp; Non-Domestic Plant Rooms</h3>
-          <p class="mt-12">Structured around the Gas Safety (Installation and Use) Regulations 1998 and IGEM/G/11 (GIUSP). Covers domestic CP12 landlord safety records, Immediately Dangerous (ID) and At Risk (AR) warning notices, 8-week non-domestic boiler plant audits, commercial CP17/CP42 certificates, and timestamped no-access evidence logs.</p>
+          <p class="mt-12">Domestic CP12 landlord records, IGEM/G/11 GIUSP ID/AR warning notices, 8-week non-domestic boiler room audits, commercial CP17/CP42 certificates, and timestamped no-access logs.</p>
           <div class="cta-row mt-16">
-            <a href="https://demo-gas.scutarilabs.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live Gas Demo &rarr;</a>
-            <a href="/industries/gas-heating" class="btn btn-secondary btn-sm">Gas &amp; Heating Blueprint</a>
+            <a href="/industries/gas-heating" class="btn btn-secondary btn-sm">Gas Safety Blueprint &rarr;</a>
           </div>
         </div>
 
         <div class="card tab-panel" role="tabpanel" id="panel-fra" aria-labelledby="tab-fra" hidden>
-          <span class="badge badge-blue">Building Safety Act s.156 &amp; PEEPs</span>
-          <h3 class="mt-12">Fire Risk Assessments (PAS 79 / s.156) &amp; Residential PEEPs</h3>
-          <p class="mt-12">Captures full written Fire Risk Assessments (mandatory under s.156 amendments to the Fire Safety Order 2005), tracks high/medium/low remedial actions with photographic closure proof, and manages Residential PEEPs / PCFRAs and annual BEEPs (in force 6 April 2026) with explicit resident consent audit trails.</p>
+          <span class="badge badge-blue">BSA s.156 · PAS 79-1/2</span>
+          <h3 class="mt-12">Fire Risk Assessments (FRA) &amp; Fire Safety</h3>
+          <p class="mt-12">Full written Type 1–4 FRAs structured around PAS 79-1/2 and BSA s.156, communal fire door and compartmentation checks, photographic remedial close-out chains, and Residential PEEPs/BEEPs tracking.</p>
           <div class="cta-row mt-16">
-            <a href="/industries/block-management" class="btn btn-secondary btn-sm">Block Management Blueprint &rarr;</a>
-          </div>
-        </div>
-
-        <div class="card tab-panel" role="tabpanel" id="panel-water" aria-labelledby="tab-water" hidden>
-          <span class="badge badge-blue">HSE ACOP L8 · HSG274 · HTM 04-01</span>
-          <h3 class="mt-12">Water Hygiene, Sentinel Temperatures &amp; TMV D08 Checks</h3>
-          <p class="mt-12">Eliminates backfilled paper logbooks across communal blocks and care estates. Enforces scheduled weekly little-used outlet flushing, monthly hot/cold sentinel temperature checks, TMV D08 scald-risk thresholds with automatic quarantine escalation, and calorifier/tank inspection proof aligned to ACOP L8 and HTM 04-01 / emerging UK-wide SHTM 04-01.</p>
-          <div class="cta-row mt-16">
-            <a href="/industries/care-healthcare" class="btn btn-secondary btn-sm">Care &amp; Healthcare Blueprint &rarr;</a>
+            <a href="/industries/fire-risk-assessments" class="btn btn-secondary btn-sm">FRA Blueprint &rarr;</a>
           </div>
         </div>
 
         <div class="card tab-panel" role="tabpanel" id="panel-awaab" aria-labelledby="tab-awaab" hidden>
           <span class="badge badge-amber">In Force 30 November 2026</span>
-          <h3 class="mt-12">Awaab&#39;s Law Phase 2 Clocks &amp; Big Six Estate Compliance</h3>
-          <p class="mt-12">Runs automated statutory countdown timers for 24-hour emergency hazards (calendar clock), 10-working-day investigations, 3-working-day written tenant summaries, 5-working-day safety works, and 12-week preventative/decant escalation — unified with Gas, Fire, Electrical (EICR), Water (L8), Lifts (LOLER), and Asbestos (CAR 2012).</p>
+          <h3 class="mt-12">Awaab&#39;s Law Phase 2 &amp; Social Housing Compliance</h3>
+          <p class="mt-12">Automated 24-hour emergency calendar clocks, 10-working-day investigations, 3-working-day written tenant summaries, 5-working-day safety works, and no-access evidence trails alongside Gas, FRA, EICR, Water, and Asbestos registers.</p>
           <div class="cta-row mt-16">
-            <a href="/industries/housing-associations" class="btn btn-secondary btn-sm">Housing Associations Blueprint &rarr;</a>
+            <a href="/industries/housing-associations" class="btn btn-secondary btn-sm">Housing Blueprint &rarr;</a>
           </div>
         </div>
 
-        <div class="card tab-panel" role="tabpanel" id="panel-martyn" aria-labelledby="tab-martyn" hidden>
-          <span class="badge badge-blue">Home Office s.27 &amp; SIA s.12 Guidance</span>
-          <h3 class="mt-12">Martyn&#39;s Law Multi-Site Enhanced (800+) &amp; Standard (200–799) Estates</h3>
-          <p class="mt-12">Built for multi-venue hospitality, stadium, retail, university, and cultural groups preparing for expected Spring 2027 commencement. Centralises Responsible Person and named Senior Individual registers, reasonably practicable public protection procedures and measures, Security of Information role isolation, and 72-hour SIA inspection packs.</p>
+        <div class="card tab-panel" role="tabpanel" id="panel-block" aria-labelledby="tab-block" hidden>
+          <span class="badge badge-blue">BSR 28-Day BAC · ACOP L8</span>
+          <h3 class="mt-12">BSR Golden Thread, PEEPs &amp; ACOP L8 Water Hygiene</h3>
+          <p class="mt-12">One-click 28-day Building Assessment Certificate (BAC) submission packs, Art. 9 consent-logged Residential PEEPs, Mandatory Occurrence Reporting, communal plant audits, and HSG274/ACOP L8 sentinel temperature logs.</p>
           <div class="cta-row mt-16">
-            <a href="/industries/martyns-law" class="btn btn-secondary btn-sm">Martyn&#39;s Law Blueprint &rarr;</a>
+            <a href="/industries/block-management" class="btn btn-secondary btn-sm">Block Management Blueprint &rarr;</a>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-subtle">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">IT &amp; Procurement Comparison</span>
-        <h2>Shared multi-tenant SaaS vs ScutariLabs isolated infrastructure.</h2>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>IT &amp; Security Control</th>
-              <th>Typical Shared Multi-Tenant SaaS</th>
-              <th>ScutariLabs Compliance Engine</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="td-strong">Tenant Database Isolation</td>
-              <td>Shared tables separated by row ID</td>
-              <td class="td-strong">Dedicated single-tenant database instance per client</td>
-            </tr>
-            <tr>
-              <td class="td-strong">Outbound Client Telemetry</td>
-              <td>Product analytics, session replay, marketing pixels</td>
-              <td class="td-strong">0 KB outbound third-party telemetry</td>
-            </tr>
-            <tr>
-              <td class="td-strong">Record Immutability</td>
-              <td>Editable admin logs</td>
-              <td class="td-strong">SHA-256 + Ed25519 cryptographic signing manifest</td>
-            </tr>
-            <tr>
-              <td class="td-strong">Exit &amp; Data Portability</td>
-              <td>Proprietary CSV exports; lock-in fees</td>
-              <td class="td-strong">Full SQL/JSON + signed PDF ZIP archive &amp; 30-day certified deletion</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="grid-2 mt-24">
-        <div class="card">
-          <h4>Deep-Dive IT Assurance</h4>
-          <p>Review our sub-processor register, Ed25519 JSON manifest, and request our UK GDPR DPA + DPIA pack on the <a href="/security">Security &amp; Trust Center &rarr;</a></p>
-        </div>
-        <div class="card">
-          <h4>Zero-Cloud Cryptographic R&amp;D</h4>
-          <p>See how our published offline cryptography SDKs and Google Play apps harden the Compliance Engine in <a href="/labs">ScutariLabs Labs &rarr;</a></p>
         </div>
       </div>
     </div>
@@ -334,22 +232,21 @@
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Option 1 Pricing Bridge</span>
-        <h2>Choose Banded SaaS (£0 setup) or a Multi-Module Estate Suite.</h2>
+        <span class="eyebrow">Architecture Boundaries</span>
+        <h2>Single-tenant ownership by default.</h2>
       </div>
       <div class="grid-2">
         <div class="card">
-          <h3>Banded Compliance SaaS</h3>
-          <p class="mt-12"><strong>£399 / £499 / £649 per month</strong> · £0 setup · 5 free internal office seats · unlimited free stakeholder portals.</p>
-          <div class="card-footer"><a href="/pricing#banded-saas" class="btn btn-primary btn-sm">View Banded Pricing &rarr;</a></div>
+          <h3>Enterprise Security &amp; Governance</h3>
+          <p>Inspect our Ed25519 manifest format, London (<code>eu-west-2</code>) single-tenant controls, and UK GDPR DPA/DPIA brief.</p>
+          <div class="card-footer"><a href="/security">Security &amp; Trust Center &rarr;</a></div>
         </div>
         <div class="card">
-          <h3>Multi-Module Estate Suites</h3>
-          <p class="mt-12"><strong>Estate Standard (£9,500 + £1,195/mo)</strong> or <strong>Estate Portfolio (£14,500 + £1,895/mo)</strong> · unlimited free subcontractor uploads.</p>
-          <div class="card-footer"><a href="/pricing#estate-suites" class="btn btn-primary btn-sm">View Estate Suites &rarr;</a></div>
+          <h3>Predictable Flat-Band Pricing</h3>
+          <p>Deploy Banded Compliance SaaS from £459/month (£0 setup) or Multi-Module Estate Suites from £10,950 setup + £1,450/month.</p>
+          <div class="card-footer"><a href="/pricing">View GBP Pricing &rarr;</a></div>
         </div>
       </div>
-      <p class="vat-note">All fees are stated in GBP. ScutariLabs Ltd is currently below the £90,000 HMRC VAT registration threshold, so no VAT is currently added to invoices.</p>
     </div>
   </section>
 
@@ -357,8 +254,8 @@
     <div class="container-narrow">
       <div class="section-head">
         <span class="eyebrow">Scoping &amp; Rollout</span>
-        <h2>Book a 20-Minute Statutory Scoping Call</h2>
-        <p>Share your statutory workflows, team or estate scale, and current bottleneck. We respond within 1 UK business day with an architecture outline and Option 1 GBP pricing confirmation.</p>
+        <h2>Book a Scoping Call</h2>
+        <p>Share your statutory workflows and team or estate scale. We reply within 1 UK business day with an architecture outline and rollout plan.</p>
       </div>
       <div class="form-card">
         <form data-scutari-form data-ajax-endpoint="https://formsubmit.co/ajax/admin@scutarilabs.com" action="https://formsubmit.co/admin@scutarilabs.com" method="POST">
@@ -382,34 +279,32 @@
             <div class="form-field">
               <label class="form-label" for="scope-org">Organisation type</label>
               <select class="form-select" id="scope-org" name="organisation_type" required>
-                <option value="Regulated Gas / Heating / Plant Contractor">Regulated Gas / Heating / Plant Contractor</option><option value="Housing Association / Social Landlord">Housing Association / Social Landlord</option><option value="Multi-Site Venue / Hospitality / Martyn's Law Estate">Multi-Site Venue / Hospitality / Martyn's Law Estate</option><option value="BTR / PBSA / Block Managing Agent">BTR / PBSA / Block Managing Agent</option><option value="Care Home Group / Private Healthcare Estate">Care Home Group / Private Healthcare Estate</option><option value="FRA / Water Hygiene Consultancy">FRA / Water Hygiene Consultancy</option><option value="Other UK Statutory Duty-Holder">Other UK Statutory Duty-Holder</option>
+                <option value="Gas & Commercial Heating Contractor">Gas & Commercial Heating Contractor</option><option value="Fire Risk Assessment (FRA) Consultancy">Fire Risk Assessment (FRA) Consultancy</option><option value="Housing Association / Social Landlord">Housing Association / Social Landlord</option><option value="BTR / PBSA / Block Managing Agent">BTR / PBSA / Block Managing Agent</option><option value="In-House DLO / Regulated Estate">In-House DLO / Regulated Estate</option>
               </select>
             </div>
             <div class="form-field">
-              <label class="form-label" for="scope-scale">Target Option 1 scale</label>
-              <select class="form-select" id="scope-scale" name="option1_scale" required>
-                <option value="Core Team (Up to 10 field staff — £399/mo, £0 setup)">Core Team — Up to 10 field staff (£399/mo · £0 setup)</option>
-                <option value="Growth Team (11–15 field staff — £499/mo, £0 setup)">Growth Team — 11–15 field staff (£499/mo · £0 setup)</option>
-                <option value="Scale Operations (16–20 field staff — £649/mo, £0 setup)">Scale Operations — 16–20 field staff (£649/mo · £0 setup)</option>
-                <option value="Estate Standard (Up to 1,000 units or 10 sites — £9,500 + £1,195/mo)">Estate Standard — Up to 1,000 units or 10 sites (£9,500 + £1,195/mo)</option>
-                <option value="Estate Portfolio (1,001–5,000 units or 11–25 sites — £14,500 + £1,895/mo)">Estate Portfolio — 1,001–5,000 units or 11–25 sites (£14,500 + £1,895/mo)</option>
+              <label class="form-label" for="scope-scale">Target tier</label>
+              <select class="form-select" id="scope-scale" name="target_tier" required>
+                <option value="Core Team (Up to 10 field staff — £459/month, £0 setup)">Core Team — Up to 10 field staff (£459/month · £0 setup)</option>
+                <option value="Growth Team (11–15 field staff — £619/month, £0 setup)">Growth Team — 11–15 field staff (£619/month · £0 setup)</option>
+                <option value="Scale Operations (16–20 field staff — £769/month, £0 setup)">Scale Operations — 16–20 field staff (£769/month · £0 setup)</option>
+                <option value="Estate Standard (Up to 1,000 units or 10 blocks — £10,950 + £1,450/month)">Estate Standard — Up to 1,000 units / 10 blocks (£10,950 + £1,450/month)</option>
+                <option value="Estate Portfolio (1,001–5,000 units or 11–25 blocks — £14,500 + £1,895/month)">Estate Portfolio — 1,001–5,000 units / 11–25 blocks (£14,500 + £1,895/month)</option>
                 <option value="Enterprise Custom (5,000+ units or 25+ sites — Scoped)">Enterprise Custom — 5,000+ units or 25+ sites (Scoped)</option>
               </select>
             </div>
             <div class="form-field form-field-full">
-              <span class="form-label">Priority statutory workflows</span>
+              <span class="form-label">Priority workflows</span>
               <div class="checkbox-grid">
                 <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Gas Safety (CP12 / GIUSP / Plant Rooms)"> <span>Gas Safety (CP12, GIUSP, 8-Week Plant)</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Fire Risk Assessments (PAS 79 / s.156 / PEEPs)"> <span>Fire Safety (PAS 79, s.156, PEEPs)</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Water Hygiene (ACOP L8 / HTM 04-01 / TMV)"> <span>Water Hygiene (ACOP L8 / HTM 04-01)</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Awaab's Law Phase 2 & Big Six"> <span>Awaab&#39;s Law Phase 2 &amp; Big Six</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Martyn's Law Multi-Site Estates"> <span>Martyn&#39;s Law Multi-Site Estates</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="BSR Golden Thread & 28-Day BAC Packs"> <span>BSR Golden Thread &amp; 28-Day BAC Packs</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Fire Risk Assessments (s.156 / PAS 79 / Fire Doors)"> <span>Fire Risk Assessments (s.156, PAS 79, Fire Doors)</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Awaab's Law Phase 2 & Housing Compliance"> <span>Awaab&#39;s Law Phase 2 &amp; Housing Compliance</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="BSR 28-Day BAC, PEEPs & ACOP L8 Water"> <span>BSR 28-Day BAC, PEEPs &amp; ACOP L8 Water</span></label>
               </div>
             </div>
             <div class="form-field form-field-full">
-              <label class="form-label" for="scope-notes">Current bottleneck &amp; rollout timeline</label>
-              <textarea class="form-textarea" id="scope-notes" name="bottleneck" required placeholder="Outline your current systems (e.g. spreadsheets, Tradify/Joblogic/Commusoft, legacy CAFM), site/unit count, and target go-live window."></textarea>
+              <label class="form-label" for="scope-notes">Scope &amp; rollout timeline</label>
+              <textarea class="form-textarea" id="scope-notes" name="bottleneck" required placeholder="Briefly describe your site or unit count, current workflow bottlenecks, and target go-live window."></textarea>
             </div>
           </div>
 
@@ -439,17 +334,16 @@
         <div class="footer-col">
           <h4>Industries</h4>
           <ul>
-            <li><a href="/industries/gas-heating">Gas &amp; Commercial Heating</a></li>
+            <li><a href="/industries/gas-heating">Gas Safety &amp; Heating</a></li>
+            <li><a href="/industries/fire-risk-assessments">Fire Risk Assessments (FRA)</a></li>
             <li><a href="/industries/housing-associations">Housing Associations</a></li>
-            <li><a href="/industries/martyns-law">Martyn&#39;s Law Estates</a></li>
             <li><a href="/industries/block-management">BTR &amp; Block Management</a></li>
-            <li><a href="/industries/care-healthcare">Care &amp; Healthcare Estates</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>R&amp;D &amp; Resources</h4>
           <ul>
-            <li><a href="/labs">ScutariLabs Labs</a></li>
+            <li><a href="/labs">Labs</a></li>
             <li><a href="/blog">Engineering Blog</a></li>
             <li><a href="/labs#apps">Travel Safe AI</a></li>
             <li><a href="/labs#apps">RoomClear</a></li>
@@ -466,10 +360,10 @@
         </div>
       </div>
       <div class="footer-legal">
-        © 2026 ScutariLabs Ltd. Registered in England &amp; Wales (Company No. 17615840), 128 City Road, London, EC1V 2NX. ScutariLabs aligns compliance workflows with published UK statutory guidance and does not claim official Home Office, SIA, BSR, RSH, CQC, or Gas Safe Register endorsement.
+        © 2026 ScutariLabs Ltd. Registered in England &amp; Wales (Company No. 17615840), 128 City Road, London, EC1V 2NX. ScutariLabs aligns compliance workflows with published UK statutory guidance and does not claim official BSR, RSH, HSE, or Gas Safe Register endorsement.
       </div>
     </div>
   </footer>
-  <script src="/js/app.js" defer></script>
+  <script src="/js/app.js?v=54158649" defer></script>
 </body>
 </html>

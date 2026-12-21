@@ -24,7 +24,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/main.css?v=569ceead">
+  <link rel="stylesheet" href="/css/main.css?v=ab6850c1">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -118,7 +118,7 @@
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Flagship Workstreams · Banded Compliance SaaS</span>
+        <span class="eyebrow">Flagship Workstreams · Commercial Compliance Tiers</span>
         <h2>Built for regulated UK field teams and consultancies.</h2>
       </div>
       <div class="grid-2">
@@ -126,7 +126,7 @@
           <span class="badge badge-green"><span class="badge-dot"></span>Live Reference Build</span>
           <h3 class="mt-12">Gas Safety &amp; Non-Domestic Plant Rooms</h3>
           <p class="mt-12">Domestic CP12s, IGEM/G/11 (GIUSP) ID/AR warning notices, 8-week non-domestic boiler room audits, commercial CP17/CP42 certificates, and AM/PM dispatch.</p>
-          <p class="text-muted mt-12">Banded SaaS from £459/month (£0 setup · 5 free office seats).</p>
+          <p class="text-muted mt-12">Field Core from £299/mo ex-VAT (90-day pilot, then 30-day rolling · 2 months free &amp; £0 setup on Annual Prepay).</p>
           <div class="cta-row mt-16">
             <a href="https://demo-gas.scutarilabs.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live Gas Demo &rarr;</a>
             <a href="/industries/gas-heating" class="btn btn-secondary btn-sm">Gas Safety Page</a>
@@ -138,7 +138,7 @@
           <span class="badge badge-blue">BSA s.156 · PAS 79-1/2</span>
           <h3 class="mt-12">Fire Risk Assessments (FRA) &amp; Fire Safety</h3>
           <p class="mt-12">Full written Type 1–4 FRAs, communal fire door &amp; compartmentation inspections, photographic remedial close-out chains, and Residential PEEPs/BEEPs tracking.</p>
-          <p class="text-muted mt-12">Banded SaaS from £459/month (£0 setup) or Estate Suites.</p>
+          <p class="text-muted mt-12">Commercial tiers from £299/mo ex-VAT or Multi-Module Estate Suites.</p>
           <div class="cta-row mt-16">
             <a href="/industries/fire-risk-assessments" class="btn btn-secondary btn-sm">Explore FRA Blueprint &rarr;</a>
           </div>
@@ -170,7 +170,7 @@
           <div class="card-footer"><a href="/industries/block-management">Explore Block Management &rarr;</a></div>
         </div>
       </div>
-      <p class="vat-note">All prices in GBP. No VAT currently charged (below HMRC £90,000 threshold).</p>
+      <p class="vat-note">All prices exclude UK VAT (20%). Add extra seats anytime with zero forced tier jumps.</p>
     </div>
   </section>
 
@@ -208,12 +208,12 @@
             </div>
             <div class="form-field">
               <label class="form-label" for="scope-scale">Target tier</label>
-              <select class="form-select" id="scope-scale" name="target_tier" required>
-                <option value="Core Team (Up to 10 field staff — £459/month, £0 setup)">Core Team — Up to 10 field staff (£459/month · £0 setup)</option>
-                <option value="Growth Team (11–15 field staff — £619/month, £0 setup)">Growth Team — 11–15 field staff (£619/month · £0 setup)</option>
-                <option value="Scale Operations (16–20 field staff — £769/month, £0 setup)">Scale Operations — 16–20 field staff (£769/month · £0 setup)</option>
-                <option value="Estate Standard (Up to 1,000 units or 10 blocks — £10,950 + £1,450/month)">Estate Standard — Up to 1,000 units / 10 blocks (£10,950 + £1,450/month)</option>
-                <option value="Estate Portfolio (1,001–5,000 units or 11–25 blocks — £14,500 + £1,895/month)">Estate Portfolio — 1,001–5,000 units / 11–25 blocks (£14,500 + £1,895/month)</option>
+              <select class="form-select" id="scope-scale" name="target_tier" data-tier-select required>
+                <option value="Field Core (£299/mo or £2,990/yr Annual, ex-VAT)" data-tier-option="field_core">Field Core — Up to 6 engineers + 2 office (£299/mo or £2,990/yr Annual · ex-VAT)</option>
+                <option value="Commercial Ops (£549/mo or £5,490/yr Annual, ex-VAT)" data-tier-option="commercial_ops">Commercial Ops — Up to 15 engineers + 4 office (£549/mo or £5,490/yr Annual · ex-VAT)</option>
+                <option value="Enterprise Fleet (£1,199/mo or £11,990/yr Annual, ex-VAT)" data-tier-option="enterprise_fleet">Enterprise Fleet — Up to 35 engineers + 8 office (£1,199/mo or £11,990/yr Annual · ex-VAT)</option>
+                <option value="Estate Standard (Up to 1,000 units or 10 blocks — £10,950 + £1,450/mo ex-VAT)">Estate Standard — Up to 1,000 units / 10 blocks (£10,950 + £1,450/mo ex-VAT)</option>
+                <option value="Estate Portfolio (1,001–5,000 units or 11–25 blocks — £14,500 + £1,895/mo ex-VAT)">Estate Portfolio — 1,001–5,000 units / 11–25 blocks (£14,500 + £1,895/mo ex-VAT)</option>
                 <option value="Enterprise Custom (5,000+ units or 25+ sites — Scoped)">Enterprise Custom — 5,000+ units or 25+ sites (Scoped)</option>
               </select>
             </div>
@@ -288,6 +288,6 @@
       </div>
     </div>
   </footer>
-  <script src="/js/app.js?v=54158649" defer></script>
+  <script src="/js/app.js?v=00ab7b4e" defer></script>
 </body>
 </html>

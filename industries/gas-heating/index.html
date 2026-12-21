@@ -24,7 +24,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/main.css?v=569ceead">
+  <link rel="stylesheet" href="/css/main.css?v=ab6850c1">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -104,7 +104,7 @@
           <span class="eyebrow">Flagship Workstream · Gas Safety &amp; Plant Rooms</span>
           <h1>Offline CP12, GIUSP &amp; plant room records sealed with Ed25519 proof.</h1>
           <p class="lead">
-            Built for UK domestic and commercial gas teams. Run CP12s, IGEM/G/11 unsafe-situation notices, 8-week boiler room audits, and AM/PM dispatch on an isolated single-tenant portal.
+            Built for UK domestic and commercial gas teams. Run CP12s, IGEM/G/11 unsafe-situation notices, 8-week boiler room audits, and AM/PM dispatch on an isolated UK compliance portal.
           </p>
           <div class="cta-row">
             <a href="https://demo-gas.scutarilabs.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Live Gas Demo &rarr;</a>
@@ -192,43 +192,168 @@
 
       <div class="grid-4 mt-32">
         <div class="card"><h3>Offline Basements</h3><p>Capture combustion readings and photos in zero-signal plant rooms with automatic sync.</p></div>
-        <div class="card"><h3>5 Free Office Seats</h3><p>Include dispatchers and compliance leads cleanly (£30/month per extra internal seat).</p></div>
-        <div class="card"><h3>Free Client Portals</h3><p>Unlimited read-only portals for letting agents, housing providers, and commercial clients.</p></div>
-        <div class="card"><h3>Ed25519 Sealing</h3><p>Every CP12 and GIUSP notice locks with SHA-256 and Ed25519 tamper evidence.</p></div>
+        <div class="card"><h3>Zero Tier Cliffs</h3><p>Add extra engineer (+£35/£29/£25) or office (+£25/£25/£20) seats anytime at flat monthly rates.</p></div>
+        <div class="card"><h3>Branded Portals</h3><p>Per-job verification links on Field Core; unlimited white-label landlord portals on Commercial Ops+.</p></div>
+        <div class="card"><h3>Ed25519 Sealing</h3><p>Every CP12 and GIUSP notice locks on-device with SHA-256 and Ed25519 tamper evidence.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section-subtle">
+  <section class="section-subtle" id="gas-pricing">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Banded Compliance SaaS · £0 Setup</span>
-        <h2>Predictable monthly bands with 4-week guided rollout.</h2>
+        <span class="eyebrow">Commercial Pricing · GBP ex-VAT</span>
+        <h2>Three clear tiers built for domestic, commercial &amp; multi-branch gas fleets.</h2>
+        <p>Start with a 90-day pilot moving to 30-day rolling terms, or choose Annual Prepay for 2 months free and £0 setup.</p>
       </div>
-      <div class="grid-3">
-        <div class="card">
-          <span class="badge">Up to 10 Engineers</span>
-          <h3 class="mt-12">Core Team</h3>
-          <div class="mt-12"><span class="price-amount">£459</span><span class="price-unit">/month</span></div>
-          <div class="price-meta">£0 setup · Yr 1: £5,508 · 3-Yr: £16,524</div>
-          <p class="mt-12">CP12, GIUSP, and plant room workflows with Ed25519 PDFs and 5 free office seats.</p>
+      <div class="pricing-widget" data-pricing-widget="gas-pricing" data-billing-mode="annual">
+        <div class="billing-toggle-bar">
+          <div class="billing-toggle" role="group" aria-label="Select billing cadence">
+            <button type="button" class="billing-toggle-btn is-active" data-billing-option="annual" aria-pressed="true">
+              <span>Annual Prepay</span>
+              <span class="billing-pill-tag">2 Months Free + £0 Setup</span>
+            </button>
+            <button type="button" class="billing-toggle-btn" data-billing-option="monthly" aria-pressed="false">
+              <span>Monthly Rolling</span>
+              <span class="billing-pill-tag billing-pill-tag-muted">90-Day Pilot</span>
+            </button>
+          </div>
+          <p class="billing-context-note" data-billing-view="annual">Pay 12 months upfront for the price of 10 — 2 months free AND 100% setup fee waived.</p>
+          <p class="billing-context-note billing-nudge" data-billing-view="monthly" hidden>
+            <strong>Tip:</strong> Switch to Annual Prepay to waive the setup fee and get 2 months free.
+            <button type="button" class="link-btn" data-billing-option="annual">Switch to Annual Prepay &rarr;</button>
+          </p>
         </div>
-        <div class="card card-featured">
-          <span class="badge badge-blue">Most Popular · 11–15 Engineers</span>
-          <h3 class="mt-12">Growth Team</h3>
-          <div class="mt-12"><span class="price-amount">£619</span><span class="price-unit">/month</span></div>
-          <div class="price-meta">£0 setup · Yr 1: £7,428 · 3-Yr: £22,284</div>
-          <p class="mt-12">Core Team + AM/PM Dispatch Board, no-access packs, and automated renewal alerts.</p>
+
+        <div class="grid-3 pricing-grid">
+        <article class="card pricing-card" data-tier-card="field_core">
+          <div class="pricing-card-head">
+            <span class="badge">3–8 Engineers</span>
+            <span class="badge badge-green pricing-savings-pill" data-billing-view="annual">Save £1,098</span>
+          </div>
+          <h3 class="mt-12">Field Core</h3>
+          <p class="pricing-subtitle">For growing domestic gas teams (3–8 engineers)</p>
+
+          <div class="pricing-figure" data-billing-view="annual">
+            <div class="price-row">
+              <span class="price-amount">£249</span><span class="price-unit">/mo equiv.</span>
+            </div>
+            <div class="price-meta">
+              <strong>£2,990 / year</strong> billed annually ·
+              <span class="setup-waived"><s>£500</s> <strong>£0 Setup</strong></span>
+            </div>
+          </div>
+
+          <div class="pricing-figure" data-billing-view="monthly" hidden>
+            <div class="price-row">
+              <span class="price-amount">£299</span><span class="price-unit">/mo</span>
+            </div>
+            <div class="price-meta">
+              + <strong>£500</strong> one-off onboarding &amp; data migration · 90-day pilot, then 30-day rolling
+            </div>
+          </div>
+
+          <div class="seat-box" aria-label="Included seats and flat overage rates">
+            <div class="seat-box-primary">
+              Includes <strong>6 Engineers</strong> + <strong>2 Office Seats</strong>
+            </div>
+            <div class="seat-box-overage">
+              Extra: <strong>+£35/eng</strong> · <strong>+£25/office</strong>
+            </div>
+          </div>
+
+          <ul class="check-list"><li>Offline-first mobile field capture (works in zero-signal basements &amp; plant rooms)</li><li>Domestic CP12 Landlord Safety Certificates &amp; GIUSP Warning Notices</li><li>AM/PM engineer dispatch &amp; job scheduling</li><li>On-device Ed25519 cryptographic audit trails on every record</li><li>Per-job cryptographically signed verification links for landlords/clients (with subtle platform verification footer)</li><li>Isolated UK data residency &amp; CSV compliance exports</li><li>Standard UK email &amp; chat support</li></ul>
+
+          <div class="card-footer">
+            <a href="#scope" class="btn btn-secondary btn-block" data-select-tier="field_core" data-cta-annual="Claim Annual Savings" data-cta-monthly="Start 90-Day Pilot">Claim Annual Savings</a>
+          </div>
+        </article>        <article class="card pricing-card card-featured" data-tier-card="commercial_ops">
+          <div class="pricing-card-head">
+            <span class="badge badge-blue">Most Popular</span>
+            <span class="badge badge-green pricing-savings-pill" data-billing-view="annual">Save £2,098</span>
+          </div>
+          <h3 class="mt-12">Commercial Ops</h3>
+          <p class="pricing-subtitle">For established contractors winning letting-agent &amp; commercial work (8–20 engineers)</p>
+
+          <div class="pricing-figure" data-billing-view="annual">
+            <div class="price-row">
+              <span class="price-amount">£458</span><span class="price-unit">/mo equiv.</span>
+            </div>
+            <div class="price-meta">
+              <strong>£5,490 / year</strong> billed annually ·
+              <span class="setup-waived"><s>£1,000</s> <strong>£0 Setup</strong></span>
+            </div>
+          </div>
+
+          <div class="pricing-figure" data-billing-view="monthly" hidden>
+            <div class="price-row">
+              <span class="price-amount">£549</span><span class="price-unit">/mo</span>
+            </div>
+            <div class="price-meta">
+              + <strong>£1,000</strong> one-off onboarding &amp; data migration · 90-day pilot, then 30-day rolling
+            </div>
+          </div>
+
+          <div class="seat-box" aria-label="Included seats and flat overage rates">
+            <div class="seat-box-primary">
+              Includes <strong>15 Engineers</strong> + <strong>4 Office Seats</strong>
+            </div>
+            <div class="seat-box-overage">
+              Extra: <strong>+£29/eng</strong> · <strong>+£25/office</strong>
+            </div>
+          </div>
+
+          <ul class="check-list"><li class="check-list-lead">Everything in Field Core, plus:</li><li>Branded white-label landlord &amp; managing-agent portfolio portal (unlimited read-only client/auditor access under your brand)</li><li>Non-domestic / commercial plant-room audit workflows</li><li>Automated GIUSP safety escalation &amp; remedial tracking</li><li>Direct accounting integrations (Xero, Sage, QuickBooks)</li><li>Priority UK business-hours support</li></ul>
+
+          <div class="card-footer">
+            <a href="#scope" class="btn btn-primary btn-block" data-select-tier="commercial_ops" data-cta-annual="Book Commercial Ops Demo" data-cta-monthly="Start 90-Day Pilot">Book Commercial Ops Demo</a>
+          </div>
+        </article>        <article class="card pricing-card" data-tier-card="enterprise_fleet">
+          <div class="pricing-card-head">
+            <span class="badge">20–50+ Engineers</span>
+            <span class="badge badge-green pricing-savings-pill" data-billing-view="annual">Save £4,398</span>
+          </div>
+          <h3 class="mt-12">Enterprise Fleet</h3>
+          <p class="pricing-subtitle">For multi-branch commercial fleets &amp; social housing contractors (20–50+ engineers)</p>
+
+          <div class="pricing-figure" data-billing-view="annual">
+            <div class="price-row">
+              <span class="price-amount">£999</span><span class="price-unit">/mo equiv.</span>
+            </div>
+            <div class="price-meta">
+              <strong>£11,990 / year</strong> billed annually ·
+              <span class="setup-waived"><s>£2,000</s> <strong>£0 Setup</strong></span>
+            </div>
+          </div>
+
+          <div class="pricing-figure" data-billing-view="monthly" hidden>
+            <div class="price-row">
+              <span class="price-amount">£1,199</span><span class="price-unit">/mo</span>
+            </div>
+            <div class="price-meta">
+              + <strong>£2,000</strong> one-off onboarding &amp; data migration · 90-day pilot, then 30-day rolling
+            </div>
+          </div>
+
+          <div class="seat-box" aria-label="Included seats and flat overage rates">
+            <div class="seat-box-primary">
+              Includes <strong>35 Engineers</strong> + <strong>8 Office Seats</strong>
+            </div>
+            <div class="seat-box-overage">
+              Extra: <strong>+£25/eng</strong> · <strong>+£20/office</strong>
+            </div>
+          </div>
+
+          <ul class="check-list"><li class="check-list-lead">Everything in Commercial Ops, plus:</li><li>Council &amp; Housing Association KPI audit packs (Awaab&#x27;s Law &amp; statutory compliance evidence exports)</li><li>CAFM / Housing Management API &amp; webhooks</li><li>Custom compliance schemas, templates &amp; multi-branch role permissions</li><li>Optional dedicated single-tenant UK hosting architecture</li><li>Named UK SLA + quarterly compliance audit review</li></ul>
+
+          <div class="card-footer">
+            <a href="#scope" class="btn btn-secondary btn-block" data-select-tier="enterprise_fleet" data-cta-annual="Talk to Founder / Enterprise Setup" data-cta-monthly="Talk to Founder / Enterprise Setup">Talk to Founder / Enterprise Setup</a>
+          </div>
+        </article>
         </div>
-        <div class="card">
-          <span class="badge">16–20 Engineers</span>
-          <h3 class="mt-12">Scale Operations</h3>
-          <div class="mt-12"><span class="price-amount">£769</span><span class="price-unit">/month</span></div>
-          <div class="price-meta">£0 setup · Yr 1: £9,228 · 3-Yr: £27,684</div>
-          <p class="mt-12">Growth Team + Xero/Sage webhooks, Priority UK SLA, and quarterly template tuning.</p>
-        </div>
+
+        <p class="vat-note">All prices exclude UK VAT (20%). Add extra seats anytime with zero forced tier jumps.</p>
       </div>
-      <p class="vat-note">All prices in GBP. No VAT currently charged (below HMRC £90,000 threshold).</p>
     </div>
   </section>
 
@@ -236,9 +361,9 @@
     <div class="container-narrow">
       <div class="section-head"><span class="eyebrow">Gas Safety FAQs</span><h2>Four common operational questions.</h2></div>
       <div class="faq-list">
-        <details class="faq-item"><summary>How long does CSV import and rollout take?</summary><div class="faq-body">Full rollout completes within 4 weeks (up to 28 working days), covering CSV property/boiler import, custom domain provisioning, offline field QA, and team onboarding.</div></details>
+        <details class="faq-item"><summary>What does white-glove onboarding &amp; CSV migration include?</summary><div class="faq-body">We import your existing landlord and property asset registers, migrate CP12 renewal dates, configure your branding, and onboard your dispatchers and engineers so you are live inside 7 days. The one-off setup fee (£500 / £1,000 / £2,000) is 100% waived on Annual Prepay.</div></details>
         <details class="faq-item"><summary>Does capture work in basement boiler houses without mobile signal?</summary><div class="faq-body">Yes. Drafts, readings, and photos cache locally on the engineer&#39;s device and synchronise deterministically once connectivity returns.</div></details>
-        <details class="faq-item"><summary>Can landlords and letting agents download certificates directly?</summary><div class="faq-body">Yes. Unlimited free read-only client portals let landlords and managing agents view live compliance status and download Ed25519-signed PDFs.</div></details>
+        <details class="faq-item"><summary>Can landlords and letting agents download certificates directly?</summary><div class="faq-body">Yes. Field Core includes per-job cryptographically signed verification links for landlords and clients, while Commercial Ops and Enterprise Fleet include a branded white-label landlord &amp; managing-agent portfolio portal with unlimited read-only access.</div></details>
         <details class="faq-item"><summary>Does ScutariLabs claim Gas Safe Register endorsement?</summary><div class="faq-body">No. Workflows align with GSIUR 1998 and IGEM/G/11 guidance; legal certification responsibility remains solely with the Gas Safe registered business and engineer.</div></details>
       </div>
     </div>
@@ -278,12 +403,12 @@
             </div>
             <div class="form-field">
               <label class="form-label" for="scope-scale">Target tier</label>
-              <select class="form-select" id="scope-scale" name="target_tier" required>
-                <option value="Core Team (Up to 10 field staff — £459/month, £0 setup)">Core Team — Up to 10 field staff (£459/month · £0 setup)</option>
-                <option value="Growth Team (11–15 field staff — £619/month, £0 setup)">Growth Team — 11–15 field staff (£619/month · £0 setup)</option>
-                <option value="Scale Operations (16–20 field staff — £769/month, £0 setup)">Scale Operations — 16–20 field staff (£769/month · £0 setup)</option>
-                <option value="Estate Standard (Up to 1,000 units or 10 blocks — £10,950 + £1,450/month)">Estate Standard — Up to 1,000 units / 10 blocks (£10,950 + £1,450/month)</option>
-                <option value="Estate Portfolio (1,001–5,000 units or 11–25 blocks — £14,500 + £1,895/month)">Estate Portfolio — 1,001–5,000 units / 11–25 blocks (£14,500 + £1,895/month)</option>
+              <select class="form-select" id="scope-scale" name="target_tier" data-tier-select required>
+                <option value="Field Core (£299/mo or £2,990/yr Annual, ex-VAT)" data-tier-option="field_core">Field Core — Up to 6 engineers + 2 office (£299/mo or £2,990/yr Annual · ex-VAT)</option>
+                <option value="Commercial Ops (£549/mo or £5,490/yr Annual, ex-VAT)" data-tier-option="commercial_ops">Commercial Ops — Up to 15 engineers + 4 office (£549/mo or £5,490/yr Annual · ex-VAT)</option>
+                <option value="Enterprise Fleet (£1,199/mo or £11,990/yr Annual, ex-VAT)" data-tier-option="enterprise_fleet">Enterprise Fleet — Up to 35 engineers + 8 office (£1,199/mo or £11,990/yr Annual · ex-VAT)</option>
+                <option value="Estate Standard (Up to 1,000 units or 10 blocks — £10,950 + £1,450/mo ex-VAT)">Estate Standard — Up to 1,000 units / 10 blocks (£10,950 + £1,450/mo ex-VAT)</option>
+                <option value="Estate Portfolio (1,001–5,000 units or 11–25 blocks — £14,500 + £1,895/mo ex-VAT)">Estate Portfolio — 1,001–5,000 units / 11–25 blocks (£14,500 + £1,895/mo ex-VAT)</option>
                 <option value="Enterprise Custom (5,000+ units or 25+ sites — Scoped)">Enterprise Custom — 5,000+ units or 25+ sites (Scoped)</option>
               </select>
             </div>
@@ -358,6 +483,6 @@
       </div>
     </div>
   </footer>
-  <script src="/js/app.js?v=54158649" defer></script>
+  <script src="/js/app.js?v=00ab7b4e" defer></script>
 </body>
 </html>

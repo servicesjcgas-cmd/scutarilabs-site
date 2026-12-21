@@ -5,7 +5,7 @@
 ## Flagship Platform & Live Sandbox
 - [Homepage](https://scutarilabs.com/): ScutariLabs Studio | Compliance. Verified.
 - [Live Gas & Plant Room Sandbox](https://demo-gas.scutarilabs.workers.dev): Interactive sandbox — use sample data only.
-- [Compliance Engine Architecture](https://scutarilabs.com/engine): Offline capture, AM/PM dispatch, Ed25519 cryptographic signing, and isolated single-tenant PostgreSQL.
+- [Compliance Engine Architecture](https://scutarilabs.com/engine): Offline capture, AM/PM dispatch, Ed25519 cryptographic signing, and UK-hosted isolated PostgreSQL tenancy (with optional dedicated single-tenant Enterprise hosting).
 - [Guided Live Demo](https://scutarilabs.com/demo): 60-second sandbox walkthrough.
 
 ## Focused UK Statutory Verticals
@@ -15,14 +15,17 @@
 - [Housing Associations](https://scutarilabs.com/industries/housing-associations): Gas Safety, written FRAs, Awaab's Law Phase 2 SLA clocks, BSA s.88 Golden Thread, optional ACOP L8 / EICR / Asbestos registers.
 - [BTR & Block Management](https://scutarilabs.com/industries/block-management): s.156 written FRAs, 28-day BSR BAC packs, Residential PEEPs, communal gas/plant, ACOP L8 water hygiene, unlimited freeholder/RMC portals.
 
-## Commercial Pricing (UK GBP)
+## Commercial Pricing (UK GBP · ex-VAT)
 - [Pricing](https://scutarilabs.com/pricing):
-  - **Banded Compliance SaaS (£0 setup, 5 free office seats, £30/month extra seat):** Core Team £459/month (up to 10 field staff), Growth Team £619/month (11–15), Scale Operations £769/month (16–20).
-  - **Multi-Module Estate Suites (40/40/20 milestone setup):** Estate Standard £10,950 + £1,450/month (up to 1,000 units or 10 blocks/sites), Estate Portfolio £14,500 + £1,895/month (1,001–5,000 units or 11–25 blocks/sites), Enterprise Custom (5,000+ units or 25+ sites).
-  - Rollout: 4 weeks (up to 28 working days). All prices in GBP. No VAT currently charged (below HMRC £90,000 threshold).
+  - **Commercial Compliance Tiers (90-day pilot then 30-day rolling, or Annual Prepay with 2 months free + £0 setup):**
+    - **Field Core:** £299/mo (+ £500 setup) or £2,990/yr Annual (£249/mo equiv., £0 setup, Save £1,098) — up to 6 field engineers + 2 office seats (+£35/eng, +£25/office); per-job signed verification links; Isolated UK Tenancy.
+    - **Commercial Ops (Most Popular):** £549/mo (+ £1,000 setup) or £5,490/yr Annual (£458/mo equiv., £0 setup, Save £2,098) — up to 15 field engineers + 4 office seats (+£29/eng, +£25/office); branded white-label landlord & managing-agent portfolio portal, commercial plant-room audits, Xero/Sage/QuickBooks sync; Isolated UK Tenancy.
+    - **Enterprise Fleet:** £1,199/mo (+ £2,000 setup) or £11,990/yr Annual (£999/mo equiv., £0 setup, Save £4,398) — up to 35 field engineers + 8 office seats (+£25/eng, +£20/office); Council/HA KPI audit packs, CAFM/HMS API & webhooks, optional dedicated single-tenant UK hosting.
+  - **Multi-Module Estate Suites (40/40/20 milestone setup):** Estate Standard £10,950 + £1,450/mo (up to 1,000 units or 10 blocks/sites), Estate Portfolio £14,500 + £1,895/mo (1,001–5,000 units or 11–25 blocks/sites), Enterprise Custom (5,000+ units or 25+ sites).
+  - All prices are in GBP (£) and exclude UK VAT (20%). Add extra seats anytime with zero forced tier jumps.
 
 ## Security, Labs & Legal
-- [Security & Trust Center](https://scutarilabs.com/security): Ed25519 manifest specification, London (`eu-west-2`) single-tenant PostgreSQL, UK GDPR DPA & DPIA brief.
+- [Security & Trust Center](https://scutarilabs.com/security): Ed25519 manifest specification, London (`eu-west-2`) isolated & dedicated UK PostgreSQL hosting, UK GDPR DPA & DPIA brief.
 - [Labs](https://scutarilabs.com/labs): `ScutariCore`, `Scutari Audio Core` (GBP commercial licensing), `Travel Safe AI`, and `RoomClear`.
 - [Engineering Blog](https://scutarilabs.com/blog) | [Privacy Policy](https://scutarilabs.com/privacy) | [Terms of Service](https://scutarilabs.com/terms) | [Support](https://scutarilabs.com/support)
 - Standalone Mobile Privacy Policies: [Travel Safe AI](https://scutarilabs.com/travel-safe-ai/privacy) | [RoomClear](https://scutarilabs.com/roomclear/privacy)

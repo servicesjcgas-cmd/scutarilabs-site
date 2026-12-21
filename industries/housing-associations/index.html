@@ -24,7 +24,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/main.css?v=569ceead">
+  <link rel="stylesheet" href="/css/main.css?v=ab6850c1">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -177,16 +177,16 @@
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Tier</th><th>Scope</th><th>Setup (40/40/20)</th><th>Monthly</th><th>3-Year Total</th></tr></thead>
+          <thead><tr><th>Tier</th><th>Scope</th><th>Setup</th><th>Monthly (ex-VAT)</th><th>Annual / 3-Year</th></tr></thead>
           <tbody>
-            <tr><td class="td-strong">Banded SaaS (DLO Pilot)</td><td>Up to 20 field staff (Gas or FRA) + 5 free office seats</td><td class="td-strong">£0</td><td>£459–£769/month</td><td>£16,524–£27,684</td></tr>
-            <tr><td class="td-strong">Estate Standard</td><td>Up to 1,000 units · 2–3 unified modules</td><td class="td-strong">£10,950</td><td>£1,450/month</td><td class="td-strong">£63,150</td></tr>
-            <tr class="tr-highlight"><td class="td-strong">Estate Portfolio</td><td>1,001–5,000 units · Full stack + two-way HMS sync</td><td class="td-strong">£14,500</td><td>£1,895/month</td><td class="td-strong">£82,720</td></tr>
+            <tr><td class="td-strong">Field Core / Commercial Ops / Enterprise Fleet</td><td>Up to 6 / 15 / 35 engineers + 2 / 4 / 8 office seats</td><td class="td-strong">£500–£2,000 (£0 on Annual)</td><td>£299–£1,199/month</td><td>£2,990–£11,990/yr (Annual Prepay)</td></tr>
+            <tr><td class="td-strong">Estate Standard</td><td>Up to 1,000 units · 2–3 unified modules</td><td class="td-strong">£10,950 (40/40/20)</td><td>£1,450/month</td><td class="td-strong">£63,150 (3-Yr)</td></tr>
+            <tr class="tr-highlight"><td class="td-strong">Estate Portfolio</td><td>1,001–5,000 units · Full stack + two-way HMS sync</td><td class="td-strong">£14,500 (40/40/20)</td><td>£1,895/month</td><td class="td-strong">£82,720 (3-Yr)</td></tr>
             <tr><td class="td-strong">Enterprise Custom</td><td>5,000+ units · Entra ID SSO &amp; UK AWS/Azure option</td><td>Scoped</td><td>Scoped</td><td>Scoped</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="vat-note">All prices in GBP. No VAT currently charged (below HMRC £90,000 threshold).</p>
+      <p class="vat-note">All prices exclude UK VAT (20%). Add extra seats anytime with zero forced tier jumps.</p>
     </div>
   </section>
 
@@ -236,12 +236,12 @@
             </div>
             <div class="form-field">
               <label class="form-label" for="scope-scale">Target tier</label>
-              <select class="form-select" id="scope-scale" name="target_tier" required>
-                <option value="Core Team (Up to 10 field staff — £459/month, £0 setup)">Core Team — Up to 10 field staff (£459/month · £0 setup)</option>
-                <option value="Growth Team (11–15 field staff — £619/month, £0 setup)">Growth Team — 11–15 field staff (£619/month · £0 setup)</option>
-                <option value="Scale Operations (16–20 field staff — £769/month, £0 setup)">Scale Operations — 16–20 field staff (£769/month · £0 setup)</option>
-                <option value="Estate Standard (Up to 1,000 units or 10 blocks — £10,950 + £1,450/month)">Estate Standard — Up to 1,000 units / 10 blocks (£10,950 + £1,450/month)</option>
-                <option value="Estate Portfolio (1,001–5,000 units or 11–25 blocks — £14,500 + £1,895/month)">Estate Portfolio — 1,001–5,000 units / 11–25 blocks (£14,500 + £1,895/month)</option>
+              <select class="form-select" id="scope-scale" name="target_tier" data-tier-select required>
+                <option value="Field Core (£299/mo or £2,990/yr Annual, ex-VAT)" data-tier-option="field_core">Field Core — Up to 6 engineers + 2 office (£299/mo or £2,990/yr Annual · ex-VAT)</option>
+                <option value="Commercial Ops (£549/mo or £5,490/yr Annual, ex-VAT)" data-tier-option="commercial_ops">Commercial Ops — Up to 15 engineers + 4 office (£549/mo or £5,490/yr Annual · ex-VAT)</option>
+                <option value="Enterprise Fleet (£1,199/mo or £11,990/yr Annual, ex-VAT)" data-tier-option="enterprise_fleet">Enterprise Fleet — Up to 35 engineers + 8 office (£1,199/mo or £11,990/yr Annual · ex-VAT)</option>
+                <option value="Estate Standard (Up to 1,000 units or 10 blocks — £10,950 + £1,450/mo ex-VAT)">Estate Standard — Up to 1,000 units / 10 blocks (£10,950 + £1,450/mo ex-VAT)</option>
+                <option value="Estate Portfolio (1,001–5,000 units or 11–25 blocks — £14,500 + £1,895/mo ex-VAT)">Estate Portfolio — 1,001–5,000 units / 11–25 blocks (£14,500 + £1,895/mo ex-VAT)</option>
                 <option value="Enterprise Custom (5,000+ units or 25+ sites — Scoped)">Enterprise Custom — 5,000+ units or 25+ sites (Scoped)</option>
               </select>
             </div>
@@ -316,6 +316,6 @@
       </div>
     </div>
   </footer>
-  <script src="/js/app.js?v=54158649" defer></script>
+  <script src="/js/app.js?v=00ab7b4e" defer></script>
 </body>
 </html>

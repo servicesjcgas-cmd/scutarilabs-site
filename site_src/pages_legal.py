@@ -1,4 +1,13 @@
-from site_src.layout import ORG_SCHEMA, SITE_URL, render_json_ld, render_page
+from site_src.layout import (
+    DEMO_SANDBOX_NOTE,
+    DEMO_URL,
+    ORG_SCHEMA,
+    SITE_URL,
+    asset_version,
+    render_favicon_links,
+    render_json_ld,
+    render_page,
+)
 
 
 def build_privacy():
@@ -10,40 +19,29 @@ def build_privacy():
 
       <div class="callout callout-blue mt-24 mb-24">
         <h4>Standalone Mobile App Privacy Policies (Strictly Isolated)</h4>
-        <p>This notice covers <code>scutarilabs.com</code>, B2B scoping enquiries, commercial licensing, and managed ScutariLabs Studio Compliance Engine portals. Our consumer Google Play applications operate 100% on-device with zero cloud servers and maintain separate standalone policies: <a href="/travel-safe-ai/privacy">Travel Safe AI Privacy Policy</a> and <a href="/roomclear/privacy">RoomClear Privacy Policy</a>.</p>
+        <p>This notice covers <code>scutarilabs.com</code>, B2B enquiries, commercial licensing, and managed Compliance Engine portals. Our consumer Google Play apps operate 100% on-device with zero cloud servers and maintain separate standalone policies: <a href="/travel-safe-ai/privacy">Travel Safe AI Privacy Policy</a> and <a href="/roomclear/privacy">RoomClear Privacy Policy</a>.</p>
       </div>
 
       <h2>1. Data Controller Identity</h2>
-      <p>This Privacy Policy governs the processing of personal data by <strong>ScutariLabs Ltd</strong> ("we", "us", or "our"), registered in England and Wales under Company No. 17615840, registered office 128 City Road, London, EC1V 2NX, United Kingdom. We comply with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.</p>
+      <p>This Privacy Policy governs personal data processed by <strong>ScutariLabs Ltd</strong> (Company No. 17615840, 128 City Road, London, EC1V 2NX, United Kingdom) under the UK General Data Protection Regulation (UK GDPR) and Data Protection Act 2018.</p>
 
-      <h2>2. Website Zero-Telemetry Commitment</h2>
-      <p><code>scutarilabs.com</code> enforces zero outbound third-party telemetry. We do not deploy Google Analytics, Google Tag Manager, Meta/LinkedIn pixels, session replay tools, third-party ad scripts, or tracking cookies.</p>
+      <h2>2. Zero-Telemetry Website</h2>
+      <p><code>scutarilabs.com</code> enforces zero outbound third-party telemetry. We do not deploy Google Analytics, Tag Manager, ad pixels, session replay scripts, or tracking cookies.</p>
 
-      <h2>3. Information Processed Through B2B Operations</h2>
+      <h2>3. B2B Processing &amp; Sub-Processors</h2>
       <ul>
-        <li><strong>Scoping, Procurement &amp; SDK Lead Forms:</strong> Name, work email address, organisation name/type, selected statutory workflows, scale tier, and project notes submitted voluntarily via our web forms or email.</li>
-        <li><strong>Compliance Engine Client Portals:</strong> Where an organisation deploys a dedicated ScutariLabs Studio Compliance Engine portal, the client organisation acts as <strong>Data Controller</strong> and ScutariLabs Ltd acts as <strong>Data Processor</strong> under a signed UK GDPR Data Processing Agreement (DPA).</li>
-        <li><strong>Billing &amp; Commercial Records:</strong> Corporate billing contact details, invoice records, and payment confirmation metadata handled via Stripe or UK bank settlement (Monzo Business). ScutariLabs Ltd never stores payment card numbers.</li>
-        <li><strong>Infrastructure Security Logs:</strong> Standard HTTP edge routing metadata processed by Cloudflare strictly for TLS delivery, uptime, and DDoS mitigation.</li>
+        <li><strong>Web Enquiries:</strong> Contact details and project scope submitted voluntarily via our web forms or email.</li>
+        <li><strong>Client Portals:</strong> For managed Compliance Engine portals, the Client acts as Data Controller and ScutariLabs Ltd acts as Data Processor under a signed UK GDPR Article 28 DPA.</li>
+        <li><strong>Sub-Processors:</strong> Supabase (AWS London <code>eu-west-2</code> / EEA) for isolated single-tenant PostgreSQL and storage; Cloudflare, Inc. for TLS 1.3 edge delivery and Workers runtime; Stripe / Monzo Business for B2B billing metadata only.</li>
       </ul>
 
-      <h2>4. Key B2B Sub-Processors</h2>
-      <ul>
-        <li><strong>Supabase (AWS London <code>eu-west-2</code> / EEA):</strong> Isolated single-tenant Postgres databases and encrypted storage for managed Compliance Engine portals.</li>
-        <li><strong>Cloudflare, Inc.:</strong> DNS, TLS 1.3 edge delivery, Workers runtime, and static Pages hosting.</li>
-        <li><strong>Stripe / Monzo Business:</strong> Commercial invoicing and B2B payment settlement only.</li>
-      </ul>
-
-      <h2>5. Lawful Bases &amp; Retention</h2>
-      <p>We process B2B contact and contractual records under Performance of a Contract (Art. 6(1)(b)), Legitimate Interests in responding to commercial enquiries and securing our infrastructure (Art. 6(1)(f)), and Legal Obligation for HMRC statutory accounting records retained for 6 years (Art. 6(1)(c)). Client portal records are exported and certified deleted within 30 calendar days of contract exit.</p>
-
-      <h2>6. Your UK GDPR Rights &amp; Contact</h2>
-      <p>You may request access, rectification, erasure, restriction, or portability of your personal data by emailing <a href="mailto:security@scutarilabs.com">security@scutarilabs.com</a> or <a href="mailto:support@scutarilabs.com">support@scutarilabs.com</a>. You also have the right to complain to the UK Information Commissioner&#39;s Office (ICO) at <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer">ico.org.uk</a>.</p>
+      <h2>4. Retention, Rights &amp; Contact</h2>
+      <p>Statutory accounting records are retained for 6 years. Client portal data is exported and certified destroyed within 30 calendar days of termination. To exercise your UK GDPR rights, email <a href="mailto:security@scutarilabs.com">security@scutarilabs.com</a>. You may also lodge a complaint with the ICO at <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer">ico.org.uk</a>.</p>
     </div>
   </section>"""
     return render_page(
         title="Privacy Policy | ScutariLabs Ltd",
-        description="UK GDPR Privacy Policy for ScutariLabs Ltd (Company No. 17615840), covering scutarilabs.com, B2B lead forms, and Compliance Engine portals.",
+        description="UK GDPR Privacy Policy for ScutariLabs Ltd (Company No. 17615840), covering scutarilabs.com, B2B enquiries, and Compliance Engine portals.",
         canonical_path="/privacy",
         body_html=body,
         active_path="/privacy",
@@ -55,36 +53,58 @@ def build_terms():
     body = """  <section class="section">
     <div class="container-narrow prose">
       <span class="eyebrow">Legal Agreement · England &amp; Wales</span>
-      <h1>ScutariLabs Ltd Terms of Service</h1>
-      <p class="text-muted mt-12">Effective Date: 21 December 2026 · Governing Law: England &amp; Wales · Company No. 17615840</p>
+      <h1>Terms of Service</h1>
+      <p class="text-muted mt-12">Effective Date: 21 December 2026 · ScutariLabs Ltd (Company No. 17615840), 128 City Road, London, EC1V 2NX, United Kingdom</p>
 
-      <h2>1. Contracting Entity</h2>
-      <p>These Terms of Service govern access to <code>scutarilabs.com</code>, evaluation demos, ScutariLabs Studio Compliance Engine subscriptions, and commercial SDK licences provided by <strong>ScutariLabs Ltd</strong> (Company No. 17615840, 128 City Road, London, EC1V 2NX, United Kingdom).</p>
+      <h2>1. B2B Scope &amp; Consumer Mobile App Carve-Out</h2>
+      <p><strong>1.1 Business-to-Business Software:</strong> The ScutariLabs Studio Compliance Engine, white-label portals, estate suites, evaluation sandboxes, and commercial SDK licences (collectively, the <strong>&ldquo;B2B Services&rdquo;</strong>) are supplied strictly on a business-to-business basis to commercial organisations, contractors, housing providers, managing agents, and statutory duty-holders (<strong>&ldquo;Client&rdquo;</strong>). By commissioning or accessing the B2B Services, you warrant that you are acting wholly or mainly in the course of a trade, business, craft, or profession.</p>
+      <p><strong>1.2 Consumer Google Play Mobile Apps Carve-Out:</strong> Separate from the B2B Services, ScutariLabs Ltd publishes consumer mobile applications on Google Play (<strong>Travel Safe AI</strong> / <strong>Travel Safe AI Pro</strong> and <strong>RoomClear</strong> / <strong>RoomClear Pro</strong>, including the £1.99 7-day travel pass and yearly Pro unlock). Nothing in these Terms excludes, restricts, or modifies any mandatory statutory rights available to individual consumers under the <strong>Consumer Rights Act 2015</strong> or applicable Google Play Billing refund policies. Consumer app privacy disclosures are governed solely by their standalone on-device policies (<a href="/travel-safe-ai/privacy">Travel Safe AI</a> and <a href="/roomclear/privacy">RoomClear</a>).</p>
 
-      <h2>2. Statutory Guidance &amp; Regulatory Responsibility</h2>
-      <p>ScutariLabs Studio Compliance Engine workflows are structured around published UK statutory guidance (including GSIUR 1998, IGEM/G/11, Building Safety Act 2022, Awaab&#39;s Law Phase 2, Residential PEEPs Regulations 2025, Terrorism (Protection of Premises) Act 2025, HSE ACOP L8, and HTM 04-01). ScutariLabs Ltd does not provide legal advice and does not claim official endorsement or accreditation from the Home Office, SIA, BSR, RSH, CQC, HSE, or Gas Safe Register. Legal statutory compliance remains the responsibility of the client organisation and its competent persons.</p>
+      <h2>2. No Legal, Regulatory, or Safety Advice</h2>
+      <p><strong>2.1 Workflow Software Only:</strong> ScutariLabs Ltd provides digital workflow, dispatch, and recordkeeping software only. We do not provide legal, gas-safety, fire-safety, structural, building-safety, or water-hygiene advice, nor do we inspect physical premises or certify installations.</p>
+      <p><strong>2.2 No Statutory Compliance Guarantee:</strong> Although templates are structured around published UK statutory guidance — including the Gas Safety (Installation and Use) Regulations 1998, IGEM/G/11 (GIUSP), the Building Safety Act 2022, Article 9 / Section 156 of the Regulatory Reform (Fire Safety) Order 2005, PAS 79-1/2, Awaab&#39;s Law Phase 2, Residential PEEPs Regulations 2025, and HSE ACOP L8 — ScutariLabs Ltd does not warrant or guarantee statutory compliance, regulatory pass outcomes, or endorsement by the Building Safety Regulator (BSR), Regulator of Social Housing (RSH), Health and Safety Executive (HSE), or Gas Safe Register. All legal and statutory duty-holder obligations remain <strong>solely and exclusively</strong> with the Client and its competent persons.</p>
 
-      <h2>3. Compliance Engine Commercial Terms (GBP)</h2>
-      <ul>
-        <li><strong>Banded Compliance SaaS:</strong> £0 upfront setup, billed monthly in GBP on a 12-month initial operating term, continuing on a 30-day rolling basis thereafter. Includes 5 free internal office seats (£25/mo per additional internal seat) and unlimited free read-only external stakeholder portals.</li>
-        <li><strong>Multi-Module Estate Suites:</strong> Implementation fees billed in three delivery milestones (40% kickoff, 40% staging build, 20% production handover), alongside the agreed monthly operating fee on a 12-month initial term and 30-day rolling thereafter.</li>
-        <li><strong>VAT Status:</strong> All fees are stated in GBP. ScutariLabs Ltd is currently below the £90,000 HMRC VAT registration threshold, so no VAT is currently added to invoices.</li>
-        <li><strong>Exit &amp; Data Portability:</strong> Upon termination, ScutariLabs Ltd supplies a complete SQL/JSON export and all Ed25519-signed PDF archives, followed by certified deletion within 30 calendar days.</li>
-      </ul>
+      <h2>3. Ed25519 Cryptographic Signing &amp; Audit Trail Boundaries</h2>
+      <p><strong>3.1 Integrity From Submission Onward:</strong> Ed25519 digital signatures and SHA-256 verification manifests cryptographically attest only that a digital record, attachment digest, or generated PDF has not been altered <em>after</em> the timestamp of record submission and sealing within the platform.</p>
+      <p><strong>3.2 No Verification of Physical Accuracy:</strong> ScutariLabs Ltd does not inspect, validate, or warrant the physical accuracy, truthfulness, legality, competence, or completeness of gas readings, Fire Risk Assessments, photographs, remedial claims, or subcontractor certificates entered or uploaded by the Client, its staff, or its contractors.</p>
 
-      <h2>4. Labs SDK Dual-Licensing (GPLv3 vs Commercial GBP)</h2>
-      <p><code>ScutariCore</code> and <code>Scutari Audio Core</code> are dual-licensed under GNU GPLv3 for open-source evaluation and under flat annual GBP commercial agreements for proprietary closed-source applications. Reverse engineering or tampering with offline Ed25519 verification keys is prohibited.</p>
+      <h2>4. Limitation of Liability &amp; Exclusions (UCTA 1977)</h2>
+      <p><strong>4.1 Mandatory Uncapped Carve-Outs:</strong> Nothing in these Terms excludes or limits either party&#39;s liability for: (a) death or personal injury caused by negligence; (b) fraud or fraudulent misrepresentation; or (c) any other liability that cannot lawfully be excluded or limited under the laws of England and Wales (including under the Unfair Contract Terms Act 1977).</p>
+      <p><strong>4.2 Excluded Losses:</strong> Subject to Clause 4.1, ScutariLabs Ltd shall not be liable in contract, tort (including negligence), breach of statutory duty, misrepresentation, or otherwise for any indirect, special, or consequential loss or damage, nor for any of the following (whether direct or indirect): loss of profit, revenue, business, contracts, anticipated savings, or goodwill; business interruption; or <strong>any regulatory fines, civil penalties, improvement or prohibition notices, enforcement costs, Housing Ombudsman determinations or awards, tenant disrepair claims, insurer declinatures, or third-party damages</strong> arising from Client statutory non-compliance, missed deadlines, or user/contractor input errors.</p>
+      <p><strong>4.3 Aggregate B2B Liability Cap:</strong> Subject to Clauses 4.1 and 4.2, ScutariLabs Ltd&#39;s total aggregate liability to the Client for all claims arising under or in connection with the B2B Services in contract, tort (including negligence), breach of statutory duty, or otherwise shall not exceed <strong>100% of the total fees actually paid by the Client to ScutariLabs Ltd in the twelve (12) months immediately preceding the event giving rise to the claim</strong>.</p>
+      <p><strong>4.4 Free &amp; Public Sandbox Environments:</strong> Public demonstration sandboxes (including <code>demo-gas.scutarilabs.workers.dev</code>) are provided strictly <em>&ldquo;as is&rdquo;</em> with no warranty of availability or fitness. To the fullest extent permitted by law, ScutariLabs Ltd&#39;s total liability for any free or sandbox environment is capped at <strong>£0</strong> (or, where a nominal cap is required for enforceability under English law, <strong>£100</strong>). Users are strictly prohibited from entering real personal, tenant, or confidential live operational data into public sandboxes.</p>
 
-      <h2>5. Limitation of Liability &amp; Governing Law</h2>
-      <p>Unless varied in a signed Master Services Agreement, ScutariLabs Ltd&#39;s aggregate liability for claims arising in any 12-month period is capped at the total fees paid by the customer in that preceding 12-month period, except where liability cannot be excluded under English law. These Terms are governed exclusively by the laws and courts of England and Wales.</p>
+      <h2>5. Client Warranties &amp; Indemnity</h2>
+      <p><strong>5.1 Client Warranties:</strong> The Client warrants that it holds all necessary lawful authority, UK GDPR lawful bases, and explicit consents (including UK GDPR Article 9 consent for Residential PEEPs and household vulnerability flags) for all data uploaded to the platform, that its engineers and assessors hold valid statutory registrations, and that it properly administers role-based access control (RBAC) for staff and subcontractors.</p>
+      <p><strong>5.2 Client Indemnity:</strong> The Client shall indemnify and hold harmless ScutariLabs Ltd against all third-party claims, regulatory investigations, fines, damages, and reasonable legal costs arising out of or in connection with: (a) unlawful or unauthorised data uploads by the Client or its users; (b) breach of licence scope or Acceptable Use restrictions; (c) misuse of the platform or public sandboxes; or (d) any failure by the Client or its contractors to discharge statutory gas, fire, housing, or building-safety duties.</p>
 
-      <h2>6. Legal &amp; Commercial Contact</h2>
-      <p>Commercial &amp; legal notices: <a href="mailto:admin@scutarilabs.com">admin@scutarilabs.com</a> · Security disclosures: <a href="mailto:security@scutarilabs.com">security@scutarilabs.com</a>.</p>
+      <h2>6. Acceptable Use &amp; Demo Restrictions</h2>
+      <p>The Client and its users must not: (a) reverse engineer, decompile, disassemble, or tamper with platform source code or Ed25519 verification routines beyond rights non-excludable by law; (b) perform unauthorised penetration testing, vulnerability scanning, or denial-of-service probes; (c) share active field logins to evade paid tier bands or resell/sublicence access without written consent; or (d) input real personal or tenant data into public demonstration sandboxes.</p>
+
+      <h2>7. Fees, Band Overages, Late Interest &amp; Suspension</h2>
+      <p><strong>7.1 Billing Structure:</strong> All fees are stated in GBP. No VAT is currently charged while ScutariLabs Ltd remains below the £90,000 HMRC VAT registration threshold. Banded Compliance SaaS fees (£459 / £619 / £769 per month; £0 setup) are billed monthly in advance. Multi-Module Estate Suite implementation fees (£10,950 Estate Standard; £14,500 Estate Portfolio) are billed on delivery milestones of <strong>40% kickoff / 40% staging build / 20% production handover</strong>, alongside monthly operating fees (£1,450 / £1,895 per month).</p>
+      <p><strong>7.2 Automatic Band Step-Up &amp; Extra Office Seats:</strong> Where active field staff on Banded Compliance SaaS exceed the contracted band limit (11+ moving to Growth Team; 16+ moving to Scale Operations), the subscription automatically steps up to the applicable band on the next billing cycle. Internal office seats beyond the 5 included free seats are billed at <strong>£30/month</strong> each.</p>
+      <p><strong>7.3 Late Payment &amp; Suspension:</strong> Undisputed invoices overdue beyond their payment date accrue statutory interest (8% above the Bank of England base rate) and fixed debt-recovery costs under the <strong>Late Payment of Commercial Debts (Interest) Act 1998</strong>. ScutariLabs Ltd reserves the right to suspend portal access on <strong>14 days&#39; written notice</strong> for overdue undisputed sums without liability.</p>
+
+      <h2>8. Term, Termination &amp; 30-Day Exit Export</h2>
+      <p><strong>8.1 Term:</strong> B2B subscriptions run for an initial twelve (12) month minimum operating term, automatically rolling onto thirty (30) days&#39; written notice thereafter.</p>
+      <p><strong>8.2 Termination for Cause:</strong> Either party may terminate immediately on written notice if the other commits a material breach remaining uncured thirty (30) days after written notice, or enters insolvency, administration, liquidation, or receivership.</p>
+      <p><strong>8.3 30-Day Post-Termination Export &amp; Destruction:</strong> Following termination, ScutariLabs Ltd provides a <strong>30-day export window</strong> to deliver the Client&#39;s complete SQL/JSON database dump, generated PDFs, and Ed25519 verification manifests. After the 30-day window (or earlier written confirmation of receipt), ScutariLabs Ltd permanently destroys all tenant copies and issues written deletion confirmation.</p>
+
+      <h2>9. IP, Confidentiality, Data Protection &amp; General</h2>
+      <p><strong>9.1 Intellectual Property:</strong> ScutariLabs Ltd retains 100% ownership of the Compliance Engine, templates, source code, SDKs, and documentation. The Client retains 100% ownership of all Client Data, inspection inputs, photographs, and exported statutory records.</p>
+      <p><strong>9.2 Confidentiality:</strong> Each party shall keep the other&#39;s confidential information strictly confidential for five (5) years following disclosure or termination, except as required by law or regulator order.</p>
+      <p><strong>9.3 Availability &amp; Force Majeure:</strong> Neither party is liable for delay or failure caused by events beyond reasonable control (Force Majeure), including upstream cloud infrastructure outages, telecoms failures, cyber-attacks not caused by gross negligence, or legislative change.</p>
+      <p><strong>9.4 Data Protection (UK GDPR Art. 28):</strong> Processing of personal data within managed Client portals is governed by ScutariLabs Ltd&#39;s UK GDPR Article 28 Data Processing Agreement (DPA), incorporated by reference upon contract execution.</p>
+      <p><strong>9.5 Entire Agreement, Severability &amp; Third-Party Rights:</strong> These Terms (together with any signed Order Form and DPA) constitute the entire agreement between the parties. If any clause is held unenforceable, the remaining provisions remain in full force. No person other than a party to the agreement has rights under the <strong>Contracts (Rights of Third Parties) Act 1999</strong> to enforce any term.</p>
+      <p><strong>9.6 Governing Law &amp; Jurisdiction:</strong> These Terms and any dispute or claim (contractual or non-contractual) are governed by the laws of <strong>England and Wales</strong>, and the parties submit to the exclusive jurisdiction of the courts of England and Wales.</p>
+
+      <p class="text-muted mt-24">Legal &amp; commercial desk: <a href="mailto:admin@scutarilabs.com">admin@scutarilabs.com</a> · Security disclosures: <a href="mailto:security@scutarilabs.com">security@scutarilabs.com</a></p>
     </div>
   </section>"""
     return render_page(
         title="Terms of Service | ScutariLabs Ltd",
-        description="Terms of Service for ScutariLabs Ltd covering the Compliance Engine, GBP commercial terms, regulatory responsibility, and SDK dual-licensing under English law.",
+        description="UK B2B Terms of Service for ScutariLabs Ltd under England and Wales law, including UCTA 1977 liability protections and Consumer Rights Act 2015 mobile app carve-out.",
         canonical_path="/terms",
         body_html=body,
         active_path="/terms",
@@ -95,14 +115,13 @@ def build_terms():
 def build_support():
     body = """  <section class="section">
     <div class="container-narrow">
-      <span class="eyebrow">Support &amp; Official Policy Directory</span>
-      <h1>App Support, B2B Desk &amp; Policy Links</h1>
-      <p class="lead mt-12">Direct engineering support for ScutariLabs Studio Compliance Engine deployments, B2B SDK licensees, and published Google Play mobile applications.</p>
+      <span class="eyebrow">Support &amp; Policy Directory</span>
+      <h1>App Support, B2B Desk &amp; Legal Policies</h1>
+      <p class="lead mt-12">Direct engineering support for ScutariLabs Studio deployments, SDK licensees, and published Google Play apps.</p>
 
       <div class="grid-2 mt-32">
         <div class="card">
           <h3>B2B Compliance &amp; Commercial Desk</h3>
-          <p class="mt-12">For Compliance Engine scoping, portal support, UK GDPR DPIA packs, and GBP SDK licensing:</p>
           <ul class="check-list">
             <li><strong>Commercial &amp; Scoping:</strong> <a href="mailto:admin@scutarilabs.com">admin@scutarilabs.com</a></li>
             <li><strong>Security &amp; Disclosures:</strong> <a href="mailto:security@scutarilabs.com">security@scutarilabs.com</a></li>
@@ -111,11 +130,10 @@ def build_support():
         </div>
         <div class="card">
           <h3>Google Play Mobile App Support</h3>
-          <p class="mt-12">For <strong>Travel Safe AI</strong> (and Travel Safe AI Pro) or <strong>RoomClear</strong> (and RoomClear Pro — £1.99 7-day travel pass &amp; yearly Pro unlock):</p>
+          <p class="mt-12">For <strong>Travel Safe AI</strong> (Travel Safe AI Pro) and <strong>RoomClear</strong> (RoomClear Pro — £1.99 7-day travel pass &amp; yearly Pro unlock):</p>
           <ul class="check-list">
-            <li><strong>App Support Email:</strong> <a href="mailto:support@scutarilabs.com">support@scutarilabs.com</a></li>
-            <li><strong>Billing &amp; Refunds:</strong> Managed via Google Play Subscriptions</li>
-            <li><strong>Response SLA:</strong> Within 1–2 UK business days</li>
+            <li><strong>App Support:</strong> <a href="mailto:support@scutarilabs.com">support@scutarilabs.com</a></li>
+            <li><strong>Subscriptions:</strong> Managed via Google Play Billing</li>
           </ul>
         </div>
       </div>
@@ -125,20 +143,15 @@ def build_support():
         <div class="cta-row mt-16">
           <a href="/travel-safe-ai/privacy" class="btn btn-secondary btn-sm">Travel Safe AI Privacy Policy</a>
           <a href="/roomclear/privacy" class="btn btn-secondary btn-sm">RoomClear Privacy Policy</a>
-          <a href="/privacy" class="btn btn-secondary btn-sm">Corporate &amp; Portal Privacy Policy</a>
+          <a href="/privacy" class="btn btn-secondary btn-sm">Corporate Privacy Policy</a>
           <a href="/terms" class="btn btn-secondary btn-sm">Terms of Service</a>
         </div>
-      </div>
-
-      <div class="card mt-24">
-        <h3>Registered Corporate Details</h3>
-        <p class="mt-12"><strong>ScutariLabs Ltd</strong> · Private Limited Company registered in England &amp; Wales (Company No. 17615840) · Registered Office: 128 City Road, London, EC1V 2NX, United Kingdom.</p>
       </div>
     </div>
   </section>"""
     return render_page(
         title="App Support & Policies | ScutariLabs Ltd",
-        description="Official support contacts and privacy policy directory for ScutariLabs Ltd, Compliance Engine, Travel Safe AI, and RoomClear.",
+        description="Support contacts and privacy policy directory for ScutariLabs Ltd, Compliance Engine, Travel Safe AI, and RoomClear.",
         canonical_path="/support",
         body_html=body,
         active_path="/support",
@@ -146,11 +159,36 @@ def build_support():
     )
 
 
+def build_404():
+    body = f"""  <section class="hero">
+    <div class="container-narrow">
+      <span class="eyebrow">404 · Page Not Found</span>
+      <h1>This page has moved or does not exist.</h1>
+      <p class="lead">
+        Explore the ScutariLabs Studio Compliance Engine for UK Gas Safety, Fire Risk Assessments, and statutory estates, or launch our live Gas Portal sandbox.
+      </p>
+      <div class="cta-row">
+        <a href="/" class="btn btn-primary">Return to Homepage</a>
+        <a href="/industries" class="btn btn-secondary">Explore Industries</a>
+        <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Launch Live Gas Demo &rarr;</a>
+      </div>
+      {DEMO_SANDBOX_NOTE}
+    </div>
+  </section>"""
+    return render_page(
+        title="Page Not Found | ScutariLabs Studio",
+        description="Page not found on scutarilabs.com. Return to the ScutariLabs Studio homepage, industries hub, or live Gas Portal demo.",
+        canonical_path="/404.html",
+        body_html=body,
+        active_path="/",
+        has_local_scope=False,
+    )
+
+
 def build_standalone_mobile_policy(*, app_name, pro_tier, canonical_path, permissions_html, billing_note):
-    """Strictly isolated standalone HTML page for Google Play Data Safety compliance.
-    Zero B2B portal claims, zero Cloudflare/Supabase/Stripe mentions, zero trackers.
-    """
+    """Strictly isolated standalone HTML page for Google Play Data Safety compliance."""
     canonical_url = f"{SITE_URL}{canonical_path}"
+    css_v = asset_version("css/main.css")
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -160,8 +198,8 @@ def build_standalone_mobile_policy(*, app_name, pro_tier, canonical_path, permis
   <meta name="description" content="Standalone Privacy Policy for {app_name} by ScutariLabs Ltd. 100% on-device processing, zero cloud servers, and zero personal data collected.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{canonical_url}">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/css/main.css">
+{render_favicon_links()}
+  <link rel="stylesheet" href="/css/main.css?v={css_v}">
   {render_json_ld([ORG_SCHEMA])}
 </head>
 <body>
@@ -199,7 +237,7 @@ def build_standalone_mobile_policy(*, app_name, pro_tier, canonical_path, permis
         <p>{billing_note}</p>
 
         <h2>4. Data Retention, Deletion &amp; Children&#39;s Privacy</h2>
-        <p>Because {app_name} does not transmit or store personal data on any remote server, ScutariLabs Ltd holds no user accounts, sensor logs, or personal records to retain or sell. Clearing the app&#39;s local storage or uninstalling the application removes all local preferences immediately. {app_name} is not directed to children under 13 and does not knowingly collect personal data from minors.</p>
+        <p>Because {app_name} does not transmit or store personal data on any remote server, ScutariLabs Ltd holds no user accounts, sensor logs, or personal records to retain or sell. Clearing local storage or uninstalling the app deletes all local preferences immediately. {app_name} is not directed to children under 13 and does not knowingly collect personal data from minors.</p>
 
         <h2>5. Contact &amp; App Support</h2>
         <p>For privacy or technical support regarding {app_name}, email <a href="mailto:support@scutarilabs.com">support@scutarilabs.com</a> or visit <a href="/support">scutarilabs.com/support</a>.</p>

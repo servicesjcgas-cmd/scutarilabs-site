@@ -1,489 +1,465 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Security &amp; Trust Center | ScutariLabs</title>
-  <meta name="description" content="Verifiable air-gap architecture, zero outbound telemetry, zero disk persistence, instant offline Ed25519 licensing, and compliance documentation for ScutariLabs apps and SDKs.">
+  <title>Security & Trust Center | Ed25519 & UK GDPR | ScutariLabs</title>
+  <meta name="description" content="ScutariLabs Enterprise Security & Trust Center: Ed25519 cryptographic verification manifests, isolated single-tenant databases, UK GDPR sub-processors, and DPIA procurement pack.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://scutarilabs.com/security">
-  <meta property="og:title" content="Security &amp; Trust Center | ScutariLabs">
-  <meta property="og:description" content="Verifiable on-device execution, zero cloud telemetry, hardware-level air-gap architecture, and corporate UK GDPR compliance facts.">
+  <meta property="og:locale" content="en_GB">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ScutariLabs Studio">
+  <meta property="og:title" content="Security & Trust Center | Ed25519 & UK GDPR | ScutariLabs">
+  <meta property="og:description" content="ScutariLabs Enterprise Security & Trust Center: Ed25519 cryptographic verification manifests, isolated single-tenant databases, UK GDPR sub-processors, and DPIA procurement pack.">
   <meta property="og:url" content="https://scutarilabs.com/security">
+  <meta property="og:image" content="https://scutarilabs.com/assets/og-compliance-engine-v2.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Security & Trust Center | Ed25519 & UK GDPR | ScutariLabs">
+  <meta name="twitter:description" content="ScutariLabs Enterprise Security & Trust Center: Ed25519 cryptographic verification manifests, isolated single-tenant databases, UK GDPR sub-processors, and DPIA procurement pack.">
+  <meta name="twitter:image" content="https://scutarilabs.com/assets/og-compliance-engine-v2.png">
   <link rel="stylesheet" href="/css/main.css">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "name": "ScutariLabs Security & Trust Center",
-    "url": "https://scutarilabs.com/security",
-    "description": "Enterprise security architecture, air-gap guarantees, permission minimization, corporate UK GDPR posture, and independent verification checklist for ScutariLabs apps and SDKs.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "ScutariLabs Ltd",
-      "url": "https://scutarilabs.com/",
-      "legalName": "ScutariLabs Ltd",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "128 City Road",
-        "addressLocality": "London",
-        "postalCode": "EC1V 2NX",
-        "addressCountry": "GB"
-      }
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ScutariLabs Ltd",
+  "legalName": "ScutariLabs Ltd",
+  "url": "https://scutarilabs.com/",
+  "identifier": "17615840",
+  "email": "security@scutarilabs.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "128 City Road",
+    "addressLocality": "London",
+    "postalCode": "EC1V 2NX",
+    "addressCountry": "GB"
+  },
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "admin@scutarilabs.com",
+      "areaServed": "GB"
+    },
+    {
+      "@type": "ContactPoint",
+      "contactType": "security",
+      "email": "security@scutarilabs.com",
+      "areaServed": "GB"
     }
-  }
-  </script>
+  ],
+  "sameAs": [
+    "https://github.com/ScutariLabs"
+  ]
+}
+</script>
 </head>
 <body>
-  <nav class="site-nav">
-  <div class="container nav-wrapper">
-    <a href="/" class="brand-link">
-      <svg class="brand-logo-icon w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      </svg>
-      <span>ScutariLabs</span>
-    </a>
-    <div class="nav-desktop">
-      <ul class="nav-links-list">
-        <li class="nav-item"><a href="/#apps">Apps</a></li>
-        <li class="nav-item"><a href="/sdk.html">SDKs</a></li>
-        <li class="nav-item"><a href="/studio/">Studio</a></li>
-        <li class="nav-item"><a href="/security">Security</a></li>
-        <li class="nav-item"><a href="/blog.html">Blog</a></li>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-group" aria-label="ScutariLabs Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </span>
+        <span>ScutariLabs</span>
+        <span class="brand-pill">STUDIO</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="/engine">Compliance Engine</a></li><li><a href="/industries">Industries</a></li><li><a href="/demo">Live Demo</a></li><li><a href="/security" aria-current="page">Security</a></li><li><a href="/pricing">Pricing</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/pricing#scope" class="btn btn-primary btn-sm btn-header-cta">Book Scoping Call</a>
+        <button class="mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" data-mobile-toggle>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a class="mobile-nav-link" href="/engine">Compliance Engine</a></li><li><a class="mobile-nav-link" href="/industries">Industries</a></li><li><a class="mobile-nav-link" href="/demo">Live Demo</a></li><li><a class="mobile-nav-link" href="/security" aria-current="page">Security</a></li><li><a class="mobile-nav-link" href="/pricing">Pricing</a></li>
       </ul>
-      <div class="nav-actions">
-        <a href="/commercial-licensing.html" class="btn btn-secondary btn-sm">Commercial Licensing</a>
-      </div>
+      <a href="/pricing#scope" class="btn btn-primary btn-block">Book Scoping Call</a>
     </div>
-    <button class="mobile-toggle" aria-label="Toggle navigation" type="button">
-      <svg class="w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
-      </svg>
-    </button>
-  </div>
-  <div class="mobile-menu-drawer">
-    <ul class="mobile-menu-list">
-      <li><a href="/#apps">Apps</a></li>
-      <li><a href="/sdk.html">SDKs</a></li>
-      <li><a href="/studio/">Studio</a></li>
-      <li><a href="/security">Security</a></li>
-      <li><a href="/blog.html">Blog</a></li>
-    </ul>
-    <a href="/commercial-licensing.html" class="btn btn-secondary" style="width: 100%; text-align: center;">Commercial Licensing</a>
-  </div>
-</nav>
-
+  </header>
   <main>
-    <!-- 1. Hero & Trust Posture Overview -->
-    <header class="hero">
-      <div class="container">
-        <div class="hero-pill" style="margin-bottom: 20px;">
-          <span class="hero-pill-dot"></span>
-          <span>SECURITY &amp; TRUST CENTER // ENTERPRISE COMPLIANCE</span>
-        </div>
-        <h1 style="font-size: clamp(2.4rem, 5vw, 4.2rem); margin-bottom: 20px;">
-          Zero Outbound Telemetry.<br>Verifiable Silicon Boundaries.
-        </h1>
-        <p class="lead" style="max-width: 800px; margin: 0 auto 36px;">
-          ScutariLabs engineers air-gapped mobile applications and on-device machine intelligence SDKs (<strong>ScutariCore</strong> &amp; <strong>Scutari Audio Core</strong>). Our security posture is built on physical data elimination rather than administrative promises: zero cloud egress, zero disk persistence with short rolling in-memory buffers, and instant offline Ed25519 signature verification.
-        </p>
-        <div class="hero-ctas">
-          <a href="#verification" class="btn btn-outline btn-lg">Independent Verification Checklist &darr;</a>
-          <a href="mailto:support@scutarilabs.com?subject=Enterprise%20Security%20Questionnaire" class="btn btn-primary btn-lg">Security &amp; Procurement Desk &rarr;</a>
-        </div>
-
-        <!-- Quick-Glance Trust Summary Bar -->
-        <div class="benchmarks-strip" style="grid-template-columns: repeat(4, 1fr); margin-top: 48px;">
-          <div class="bench-col">
-            <div class="bench-num" style="color: #10B981;">0 KB</div>
-            <div class="bench-label">Outbound Telemetry</div>
-            <div class="bench-desc">Zero egress packets transmitted; Airplane Mode verified</div>
-          </div>
-          <div class="bench-col">
-            <div class="bench-num">Instant</div>
-            <div class="bench-label">Ed25519 Local Check</div>
-            <div class="bench-desc">Instant offline Ed25519 signature verification; zero remote activation calls</div>
-          </div>
-          <div class="bench-col">
-            <div class="bench-num">Zero Disk</div>
-            <div class="bench-label">Persistence</div>
-            <div class="bench-desc">Audio and sensor data processed in rolling in-memory buffers; zero disk writes</div>
-          </div>
-          <div class="bench-col">
-            <div class="bench-num">UK Ltd</div>
-            <div class="bench-label">Company No. 17615840</div>
-            <div class="bench-desc">Registered in England &amp; Wales; London registered office</div>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- 2. Air-Gap Architecture & Data Boundaries -->
-    <section class="section-alt" id="architecture">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">// DATA BOUNDARIES &amp; AIR GAP</span>
-          <h2>Zero Egress by Design. Not Policy.</h2>
-          <p>We eliminate enterprise privacy risk at the compiler and manifest level. If data never leaves the handset, it cannot be leaked, subpoenaed from a third-party bucket, or intercepted in transit.</p>
-        </div>
-
-        <div class="bento-grid" style="margin-bottom: 32px;">
-          <div class="bento-card">
-            <div class="bento-card-top">
-              <div class="app-icon-badge">
-                <svg class="w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066CC" stroke-width="2">
-                  <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.2c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z"/>
-                </svg>
-              </div>
-              <span class="badge badge-live"><span class="badge-dot"></span> Air-Gapped</span>
-            </div>
-            <h3>Local Hardware Execution (Zero Cloud APIs)</h3>
-            <div class="tagline">LiteRT &bull; On-Device Machine Learning &bull; Hardware Acceleration</div>
-            <p class="desc">
-              All machine learning inference (including YAMNet acoustic classifiers and optical edge models) runs locally on-device using Google LiteRT (TensorFlow Lite runtime). The runtime makes zero outbound HTTP/REST calls, loads zero remote model weights at runtime, and contains zero remote analytics, tracking SDKs, or crash telemetry endpoints.
-            </p>
-          </div>
-
-          <div class="bento-card">
-            <div class="bento-card-top">
-              <div class="app-icon-badge">
-                <svg class="w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066CC" stroke-width="2">
-                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
-                </svg>
-              </div>
-              <span class="badge badge-live"><span class="badge-dot"></span> Memory Sandboxed</span>
-            </div>
-            <h3>In-Memory Processing vs. Local Persistence</h3>
-            <div class="tagline">Short Rolling Buffers vs. User-Controlled Artifacts</div>
-            <p class="desc">
-              <strong>Raw Sensor Streams:</strong> Audio PCM samples, optical camera frames, and magnetometer readings reside strictly in short rolling in-memory buffers. Audio and sensor data is processed locally and never written to storage or sent off-device. Once feature extraction and classification complete, rolling buffers are overwritten as new samples arrive; raw streams are never committed to non-volatile flash storage.<br><br>
-              <strong>Persistent Artifacts:</strong> Any persistence is strictly user-initiated, local, and encrypted (e.g. encrypted SQLite database for audit event logs, offline Ed25519 <code>.lic</code> key files, or user-exported PDF compliance reports).
-            </p>
-          </div>
-        </div>
-        <!-- Permission Minimization Table -->
-        <div style="margin-top: 48px;">
-          <h3 style="font-size: 1.35rem; margin-bottom: 12px; color: var(--text-primary);">Permission Minimization &amp; Manifest Footprint</h3>
-          <p style="margin-bottom: 20px; color: var(--text-secondary);">
-            ScutariLabs follows the principle of absolute least privilege. Core SDKs completely omit network permissions, while client applications request only isolated hardware capabilities strictly required for their local physical functions.
+  <section class="hero">
+    <div class="container">
+      <div class="hero-split">
+        <div>
+          <span class="eyebrow">Enterprise Security &amp; Trust Center</span>
+          <h1>Verifiable cryptographic integrity, isolated tenancy, and zero outbound telemetry.</h1>
+          <p class="lead">
+            Built to pass UK IT security questionnaires, DPO Data Protection Impact Assessments (DPIAs), and regulator evidence audits without marketing theatre or fabricated compliance badges.
           </p>
-
-          <div class="data-table-container">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Scope / Component</th>
-                  <th>Permission Requested</th>
-                  <th>Network Access</th>
-                  <th>Architectural Justification &amp; Data Boundary</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>ScutariLabs SDKs (Core)</strong><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">ScutariCore &bull; Scutari Audio Core</span></td>
-                  <td><strong style="color: #10B981;">None Required</strong><br><code>android.permission.INTERNET</code> omitted</td>
-                  <td><strong style="color: #10B981;">0 Bytes (Air-gapped)</strong></td>
-                  <td>Core SDK manifests omit internet permissions entirely. Binaries cannot open raw sockets or transmit telemetry across the network interface.</td>
-                </tr>
-                <tr>
-                  <td><strong>Travel Safe AI</strong><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">Acoustic Threat Detection</span></td>
-                  <td><code>RECORD_AUDIO</code><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">(Microphone)</span></td>
-                  <td><strong style="color: #10B981;">0 Bytes (Air-gapped)</strong></td>
-                  <td>Real-time acoustic inference in short rolling in-memory buffers. Audio is classified into safety categories (alarms, hazards); audio is processed locally and never written to storage or sent off-device.</td>
-                </tr>
-                <tr>
-                  <td><strong>RoomClear</strong><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">Bug &amp; Lens Sweeper</span></td>
-                  <td><code>RECORD_AUDIO</code><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">(Acoustic Frequency Analyzer)</span></td>
-                  <td><strong style="color: #10B981;">0 Bytes (Air-gapped)</strong></td>
-                  <td>Executes local frequency analysis to detect anomalous high-frequency acoustic signals. Buffers are processed strictly in memory and discarded.</td>
-                </tr>
-                <tr>
-                  <td><strong>RoomClear</strong><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">Hardware Magnetometer</span></td>
-                  <td>Native Sensor Access<br><span style="font-size: 0.8rem; color: var(--text-tertiary);">(No privileged permission)</span></td>
-                  <td><strong style="color: #10B981;">0 Bytes (Air-gapped)</strong></td>
-                  <td>Reads local triaxial microtesla (&micro;T) gradients to isolate PCB electromagnetic coils and transformer fields. Retained in memory during sweep; never logged off-device.</td>
-                </tr>
-                <tr>
-                  <td><strong>RoomClear</strong><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">Rogue Tracker Detection</span></td>
-                  <td><code>BLUETOOTH_SCAN</code><br><code>ACCESS_FINE_LOCATION</code><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">(Android OS requirement for BLE)</span></td>
-                  <td><strong style="color: #10B981;">0 Bytes (Air-gapped)</strong></td>
-                  <td>Lightweight local Bluetooth scanning without logging raw device identifiers to detect anomalous tracker beacons. GPS coordinates are strictly used locally to stamp PDF audit kits if user requests export.</td>
-                </tr>
-                <tr>
-                  <td><strong>RoomClear</strong><br><span style="font-size: 0.8rem; color: var(--text-tertiary);">Optical Lens Sweep</span></td>
-                  <td><code>CAMERA</code> &amp; Flashlight</td>
-                  <td><strong style="color: #10B981;">0 Bytes (Air-gapped)</strong></td>
-                  <td>Drives high-contrast strobe reflection assistance and local ML lens bounding. Video frames are processed in short rolling in-memory buffers and are never written to storage or sent off-device.</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="cta-row">
+            <a href="#procurement-pack" class="btn btn-primary btn-lg">Request IT &amp; DPIA Procurement Pack &darr;</a>
+            <a href="#ed25519" class="btn btn-secondary btn-lg">Inspect Ed25519 Manifest</a>
           </div>
         </div>
 
-      </div>
-    </section>
-    <!-- 3. Runtime Hardening & Offline Licensing Security -->
-    <section id="hardening">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">// RUNTIME INTEGRITY &amp; CRYPTOGRAPHY</span>
-          <h2>Hardened Runtime. Offline Verification.</h2>
-          <p>Protecting enterprise intellectual property and host application integrity without relying on continuous cloud telemetry or fragile license servers.</p>
-        </div>
-
-        <div class="pillars-grid">
-          <div class="pillar-card">
-            <div class="pillar-icon-box">
-              <svg class="w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066CC" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-            </div>
-            <h3>ScutariVault &amp; Runtime Integrity</h3>
-            <p>
-              On-device runtime application integrity controls providing window shielding (<code>FLAG_SECURE</code> to prevent unauthorized screenshots and task switcher previews), basic execution environment checks, and tamper-resilient local operational safeguards.
-            </p>
-          </div>
-
-          <div class="pillar-card">
-            <div class="pillar-icon-box">
-              <svg class="w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066CC" stroke-width="2">
-                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-              </svg>
-            </div>
-            <h3>ADPF Thermal Governing</h3>
-            <p>
-              Direct integration with Android Dynamic Performance Framework (ADPF) via <code>ScutariThermalGovernor</code>. Dynamically adjusts inference duty cycles and thread allocations to eliminate thermal runaway, battery drain, and OS watchdog terminations.
-            </p>
-          </div>
-
-          <div class="pillar-card">
-            <div class="pillar-icon-box">
-              <svg class="w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066CC" stroke-width="2">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
-            </div>
-            <h3>Offline Ed25519 Cryptography</h3>
-            <p>
-              Commercial licenses validate on application boot via instant offline Ed25519 signature verification. Zero calls to activation servers, zero runtime license pings, and 100% operational uptime in complete network dead zones.
-            </p>
-          </div>
-        </div>
-
-        <div class="bento-card" style="margin-top: 36px; padding: 32px 36px; background: var(--bg-secondary);">
-          <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Intellectual Property &amp; Dual-Licensing Boundaries</h3>
-          <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 16px;">
-            ScutariLabs maintains clear separation between open-core evaluation builds and commercial B2B releases. Open-source evaluation code is distributed under the GNU General Public License v3.0 (GPLv3) for academic research and internal feasibility testing. Production commercial builds for proprietary, closed-source host applications require a commercial license agreement, granting royalty-free distribution rights, copyleft exemptions, and signed offline Ed25519 license keys.
-          </p>
-          <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-            <a href="/commercial-licensing.html" class="btn btn-primary btn-sm">Commercial Licensing Terms &amp; Pricing &rarr;</a>
-            <a href="/terms.html" class="btn btn-outline btn-sm">Terms of Service &amp; Legal Boundaries &rarr;</a>
-          </div>
+        <div class="card">
+          <span class="badge badge-green"><span class="badge-dot"></span>Procurement Quick-Reference</span>
+          <h3 class="mt-12">ScutariLabs Ltd Governance Profile</h3>
+          <ul class="check-list">
+            <li><strong>Legal Entity:</strong> ScutariLabs Ltd (England &amp; Wales, No. 17615840)</li>
+            <li><strong>Registered Office:</strong> 128 City Road, London, EC1V 2NX</li>
+            <li><strong>UK GDPR Roles:</strong> Client = Data Controller · ScutariLabs = Data Processor (under signed DPA)</li>
+            <li><strong>Cryptography:</strong> Ed25519 asymmetric signing + SHA-256 record &amp; PDF digests</li>
+            <li><strong>Security &amp; Disclosure Desk:</strong> <a href="mailto:security@scutarilabs.com">security@scutarilabs.com</a></li>
+          </ul>
         </div>
       </div>
-    </section>
 
-    <!-- 4. Corporate Governance, UK GDPR & Subprocessors -->
-    <section class="section-alt" id="governance">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">// CORPORATE GOVERNANCE &amp; LEGAL STATURE</span>
-          <h2>Corporate Identity &amp; UK GDPR Alignment</h2>
-          <p>ScutariLabs operates as a registered UK corporation subject to English corporate law, statutory UK GDPR, and the Data Protection Act 2018.</p>
+      <div class="trust-strip">
+        <div class="trust-item">
+          <strong>0 KB Outbound Telemetry</strong>
+          <span>No GA4, GTM, ad pixels, session replay, or third-party tracking scripts.</span>
         </div>
-
-        <div class="bento-grid" style="margin-bottom: 36px;">
-          <div class="bento-card">
-            <h3>Corporate Entity Details</h3>
-            <ul style="list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem; color: var(--text-secondary);">
-              <li><strong>Legal Name:</strong> ScutariLabs Ltd</li>
-              <li><strong>Company Registration No.:</strong> 17615840 (England and Wales)</li>
-              <li><strong>Corporate Structure:</strong> Private Limited Company</li>
-              <li><strong>Registered Office:</strong> 128 City Road, London, EC1V 2NX, United Kingdom</li>
-              <li><strong>Primary Corporate Contact:</strong> <a href="mailto:admin@scutarilabs.com" style="color: var(--accent-cobalt);">admin@scutarilabs.com</a></li>
-              <li><strong>Governing Jurisdiction:</strong> Courts of England and Wales</li>
-            </ul>
-          </div>
-
-          <div class="bento-card">
-            <h3>UK GDPR &amp; Data Minimization</h3>
-            <p class="desc" style="margin-bottom: 0;">
-              Under the UK General Data Protection Regulation (UK GDPR) and Data Protection Act 2018 (DPA 2018), personal data requires lawful grounds, minimization, and safeguarding. By architecting our mobile software and SDKs to process sensor streams locally in short rolling in-memory buffers with zero disk persistence and zero egress, <strong>ScutariLabs collects, stores, and processes 0 bytes of customer or end-user sensor telemetry</strong>. Because no runtime telemetry crosses device boundaries, enterprise licensees retain complete data sovereignty with zero third-party data processing risk.
-            </p>
-          </div>
+        <div class="trust-item">
+          <strong>Single-Tenant DB</strong>
+          <span>Dedicated Postgres isolation in UK/EEA regions per client portal.</span>
         </div>
-
-        <!-- Subprocessors Table -->
-        <h3 style="font-size: 1.35rem; margin-bottom: 12px; color: var(--text-primary);">Commercial &amp; Web Infrastructure Subprocessors</h3>
-        <p style="margin-bottom: 20px; color: var(--text-secondary);">
-          ScutariLabs maintains an intentionally minimal subprocessor footprint. Our software products have <strong>zero runtime subprocessors</strong>. The third parties below support commercial licensing transactions and marketing documentation delivery only:
-        </p>
-
-        <div class="data-table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Subprocessor</th>
-                <th>Corporate Location</th>
-                <th>Purpose &amp; Scope</th>
-                <th>Data Processed / Handled</th>
-                <th>Compliance Safeguards</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Stripe Payments Europe, Ltd.</strong></td>
-                <td>Dublin, Ireland / United States</td>
-                <td>B2B commercial SDK payment processing, recurring invoicing, and tax calculation</td>
-                <td>B2B billing name, corporate address, VAT/tax ID, payment card credentials. <em>No customer payment credentials touch ScutariLabs servers.</em></td>
-                <td>PCI-DSS Level 1 Service Provider, UK IDTA / EU Standard Contractual Clauses (SCCs)</td>
-              </tr>
-              <tr>
-                <td><strong>GitHub, Inc. (GitHub Pages)</strong></td>
-                <td>San Francisco, CA, United States</td>
-                <td>Static web hosting and documentation delivery for <code>scutarilabs.com</code></td>
-                <td>Standard HTTP access logs (visitor IP address, user-agent, timestamp) for network routing and DDoS defense. <em>No backend database, user tracking, or telemetry collection.</em></td>
-                <td>Data Privacy Framework (DPF) certified, UK / EU Standard Contractual Clauses (SCCs)</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="trust-item">
+          <strong>24-Hour Breach Notice</strong>
+          <span>Contractual 24-hour notification window for confirmed security incidents.</span>
         </div>
-
-        <!-- Scope & Responsible Use Notice -->
-        <div class="bento-card" style="margin-top: 32px; border-left: 4px solid var(--accent-cobalt); background: #FFFFFF;">
-          <h4 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--text-primary);">Scope &amp; Responsible Use Notice</h4>
-          <p style="font-size: 0.92rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">
-            ScutariLabs applications and SDKs provide situational awareness, offline acoustic safety alerts, and local room privacy inspection assistance. They are software engineering utilities and <strong>do not replace statutory emergency dispatch services (such as 999, 112, or 911)</strong>, professional physical security personnel, or certified law-enforcement technical countermeasures. ScutariLabs software must not be deployed in life-critical dispatch systems where software failure could directly cause physical injury or death.
-          </p>
+        <div class="trust-item">
+          <strong>30-Day Certified Exit</strong>
+          <span>Full SQL/JSON + PDF export followed by certified deletion within 30 days.</span>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 5. Independent Engineering Verification Checklist -->
-    <section id="verification">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">// PROCUREMENT AUDIT PROTOCOL</span>
-          <h2>Independent Verification Checklist</h2>
-          <p>We do not ask enterprise procurement reviewers or CTOs to take our word for it. Follow these three concrete engineering steps to verify our architectural claims independently.</p>
+  <section class="section" id="ed25519">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Ed25519 Cryptographic Verification</span>
+        <h2>Tamper-evident records verified mathematically, not by trust alone.</h2>
+        <p>Every completed inspection, statutory warning notice, and evidence bundle passes through a four-step cryptographic sealing pipeline.</p>
+      </div>
+      <div class="grid-4 mb-24">
+        <div class="card">
+          <span class="step-num">01 · CAPTURE</span>
+          <h4>Canonical JSON Lock</h4>
+          <p>Field inputs, capture timestamps, and photo hashes are locked in deterministic key order.</p>
         </div>
-
-        <div class="pipeline-flow" style="display: flex; flex-direction: column; gap: 24px;">
-          <div style="display: flex; gap: 20px; align-items: flex-start; width: 100%;">
-            <div class="pipeline-badge" style="width: 40px; height: 40px; font-size: 1rem; flex-shrink: 0;">01</div>
-            <div style="flex-grow: 1;">
-              <h3 style="font-size: 1.2rem; margin-bottom: 6px;">Network Egress Audit (Packet Capture)</h3>
-              <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6;">
-                Run your application integrating <code>ScutariCore</code> or <code>Scutari Audio Core</code> inside an emulator or physical handset connected through a network proxy (e.g. <strong>mitmproxy</strong>, <strong>Wireshark</strong>, or <strong>Charles Proxy</strong>), or activate <strong>Airplane Mode</strong>. Trigger continuous audio inference or sensor sweeps. Inspect packet capture logs to verify that outbound SDK egress remains precisely <strong>0 bytes</strong> across all ports.
-              </p>
-            </div>
-          </div>
-
-          <div style="display: flex; gap: 20px; align-items: flex-start; width: 100%; border-top: 1px solid var(--border-hairline); padding-top: 24px;">
-            <div class="pipeline-badge" style="width: 40px; height: 40px; font-size: 1rem; flex-shrink: 0;">02</div>
-            <div style="flex-grow: 1;">
-              <h3 style="font-size: 1.2rem; margin-bottom: 6px;">Manifest &amp; Dependency Inspection</h3>
-              <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6;">
-                Decompile your release APK using <code>apktool</code> or inspect the merged <code>AndroidManifest.xml</code> generated by Gradle. Verify that neither <code>scutari_core</code> nor <code>scutari_audio_core</code> requests <code>android.permission.INTERNET</code> or bundles third-party advertising, analytics, or behavioral tracking SDKs.
-              </p>
-            </div>
-          </div>
-
-          <div style="display: flex; gap: 20px; align-items: flex-start; width: 100%; border-top: 1px solid var(--border-hairline); padding-top: 24px;">
-            <div class="pipeline-badge" style="width: 40px; height: 40px; font-size: 1rem; flex-shrink: 0;">03</div>
-            <div style="flex-grow: 1;">
-              <h3 style="font-size: 1.2rem; margin-bottom: 6px;">Offline Ed25519 License Validation</h3>
-              <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6;">
-                Sever all Wi-Fi, cellular, and Bluetooth interfaces on the target test device. Provide your signed commercial <code>.lic</code> key file to the SDK initialization routine. Confirm that initialization succeeds instantly without initiating DNS lookups, TCP handshakes, or throwing network unreachable exceptions.
-              </p>
-            </div>
-          </div>
+        <div class="card">
+          <span class="step-num">02 · HASH</span>
+          <h4>SHA-256 Digests</h4>
+          <p>Both the raw payload and rendered statutory PDF receive independent SHA-256 hashes.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">03 · SIGN</span>
+          <h4>Ed25519 Signature</h4>
+          <p>The tenant&#39;s Ed25519 private signing key seals the digest pair inside a verification manifest.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">04 · AUDIT</span>
+          <h4>Offline Verification</h4>
+          <p>Regulators, insurers, or legal counsel can verify unaltered integrity offline against your public key.</p>
         </div>
       </div>
-    </section>
 
-    <!-- 6. Vulnerability Disclosure & Direct Contact -->
-    <section class="section-alt" id="contact">
-      <div class="container-narrow">
-        <div class="inquiry-card" style="text-align: center;">
-          <span class="section-eyebrow">// RESPONSIBLE DISCLOSURE &amp; CONTACT</span>
-          <h2 style="font-size: 2rem; margin-bottom: 16px;">Enterprise Security Desk</h2>
-          <p style="font-size: 1rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 28px;">
-            For security inquiries, enterprise vendor risk assessments, compliance questionnaires, or to report a vulnerability, contact our engineering team directly:
-          </p>
+      <h3 class="mb-16">Sample <span class="mono">ed25519_verification_manifest.json</span></h3>
+      <pre class="code-block">{
+  "schema": "scutari.verification.v1",
+  "tenant_domain": "portal.yourorganisation.co.uk",
+  "record_id": "cp12_2026_12_18_00492",
+  "statutory_module": "uk_gas_cp12_giusp",
+  "captured_at_utc": "2026-12-18T09:14:22Z",
+  "synced_at_utc": "2026-12-18T09:19:07Z",
+  "payload_sha256": "9f4b2c1a8d7e6053c2f8a1e4b30d9c8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3c82",
+  "pdf_sha256": "4d1e8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e91",
+  "signature_algorithm": "Ed25519",
+  "public_key_id": "ed25519:tenant-key-2026-01",
+  "signature_b64": "m3p8Q9kR5vW2xZ7nL4jH6fD1sA0cV8bN9mK2pQ5rT7wY1zX4cV6bN8mL0jH2fD=="
+}</pre>
+    </div>
+  </section>
 
-          <div style="background: var(--bg-secondary); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 24px; margin-bottom: 28px; text-align: left;">
-            <div style="margin-bottom: 12px;">
-              <strong>Security &amp; Vulnerability Contact:</strong><br>
-              <a href="mailto:support@scutarilabs.com?subject=Security%20Inquiry%20%2F%20Vulnerability%20Disclosure" style="color: var(--accent-cobalt); font-size: 1.05rem; font-weight: 600;">support@scutarilabs.com</a>
-            </div>
-            <div style="margin-bottom: 12px;">
-              <strong>Commercial &amp; Governance Desk:</strong><br>
-              <a href="mailto:admin@scutarilabs.com?subject=Enterprise%20Procurement%20Governance" style="color: var(--accent-cobalt); font-size: 1.05rem; font-weight: 600;">admin@scutarilabs.com</a>
-            </div>
-            <div style="font-size: 0.88rem; color: var(--text-secondary);">
-              <strong>Response SLA:</strong> Security inquiries and vulnerability disclosures receive an initial human engineering response within <strong>1&ndash;2 business days</strong>. We practice coordinated vulnerability disclosure and request reasonable time to investigate and mitigate reports before public dissemination.
-            </div>
-          </div>
+  <section class="section-subtle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Infrastructure &amp; IT Questionnaire Controls</span>
+        <h2>8-point control matrix and tier deployment boundaries.</h2>
+      </div>
+      <div class="table-wrap mb-24">
+        <table>
+          <thead>
+            <tr>
+              <th>Control Domain</th>
+              <th>Technical Implementation</th>
+              <th>Verification Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="td-strong">1. Tenant Isolation</td><td>Dedicated single-tenant Postgres database &amp; storage bucket per client</td><td>Tenant architecture diagram &amp; connection isolation spec</td></tr>
+            <tr><td class="td-strong">2. Encryption in Transit</td><td>TLS 1.3 enforced via Cloudflare edge with HSTS</td><td>SSL Labs / TLS endpoint audit on tenant domain</td></tr>
+            <tr><td class="td-strong">3. Encryption at Rest</td><td>AES-256 disk &amp; automated daily backup encryption</td><td>Cloud infrastructure encryption attestation</td></tr>
+            <tr><td class="td-strong">4. Authentication &amp; RBAC</td><td>Role-scoped access (Admin, Dispatcher, Field Engineer, Read-Only Stakeholder, Subcontractor Magic Link)</td><td>Role permission matrix + optional Entra ID SSO (Enterprise)</td></tr>
+            <tr><td class="td-strong">5. Zero Outbound Telemetry</td><td>Zero third-party analytics, ad pixels, cookie banners, or remote font CDNs</td><td>Browser DevTools Network tab audit (0 third-party calls)</td></tr>
+            <tr><td class="td-strong">6. Evidence Integrity</td><td>Append-only audit log + SHA-256 &amp; Ed25519 manifest sealing</td><td>Independent offline verification script + manifest JSON</td></tr>
+            <tr><td class="td-strong">7. Backups &amp; Recovery</td><td>Automated daily encrypted backups with point-in-time recovery</td><td>Backup retention policy &amp; restore drill log</td></tr>
+            <tr><td class="td-strong">8. Exit Portability</td><td>Full SQL/JSON + signed PDF ZIP export &amp; certified 30-day deletion</td><td>Written deletion certificate on contract termination</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-          <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-            <a href="mailto:support@scutarilabs.com?subject=Security%20Questionnaire%20Request" class="btn btn-primary btn-lg">Submit Security Questionnaire</a>
-            <a href="/privacy.html" class="btn btn-outline btn-lg">Review Privacy Policy</a>
-          </div>
+      <h3 class="mb-16">Deployment Isolation by Commercial Tier</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>Database &amp; Storage</th>
+              <th>Identity &amp; SSO</th>
+              <th>Hosting Boundary</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="td-strong">Banded SaaS (Core / Growth / Scale)</td><td>Isolated single-tenant DB</td><td>Email/password + MFA + scoped portals</td><td>ScutariLabs managed UK/EEA cloud</td></tr>
+            <tr><td class="td-strong">Estate Standard &amp; Estate Portfolio</td><td>Isolated single-tenant DB + dedicated audit bucket</td><td>RBAC + unlimited stakeholder &amp; subcontractor portals</td><td>ScutariLabs managed UK/EEA cloud + signed DPA/DPIA pack</td></tr>
+            <tr><td class="td-strong">Enterprise Custom</td><td>Dedicated DB + multi-entity partitioning</td><td>Microsoft Entra ID / SAML SSO</td><td>Optional client-hosted UK AWS or Azure tenancy</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">High-Sensitivity UK Statutory Data Controls</span>
+        <h2>Designed for special-category and security-sensitive estate records.</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Martyn&#39;s Law — Security of Information</h3>
+          <p>Public protection procedures, vulnerability assessments, and counter-terrorism site plans are segregated by named Senior Individual RBAC so sensitive venue layouts are never exposed to general maintenance users or external contractors.</p>
+        </div>
+        <div class="card">
+          <h3>Residential &amp; Care PEEPs (UK GDPR Art. 9)</h3>
+          <p>Personal Emergency Evacuation Plans contain special-category health and mobility data. Our workflows enforce explicit resident consent logging, purpose-limited views, and controlled Fire &amp; Rescue Authority sharing logs.</p>
+        </div>
+        <div class="card">
+          <h3>Awaab&#39;s Law Vulnerability Flags</h3>
+          <p>Household health and vulnerability flags driving 24-hour emergency triage are scoped strictly to authorised housing compliance officers, keeping repair subcontractors limited to job-site technical instructions.</p>
+        </div>
+        <div class="card">
+          <h3>BTR &amp; Institutional Fund Isolation</h3>
+          <p>Managing agents operating portfolios for multiple institutional freeholders can partition read-only Golden Thread and BAC dashboards strictly by fund or SPV without cross-client leakage.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
+
+  <section class="section-subtle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">UK GDPR Sub-Processor Register &amp; Procurement Pack</span>
+        <h2>Minimal, transparent sub-processor footprint.</h2>
+      </div>
+      <div class="table-wrap mb-24">
+        <table>
+          <thead>
+            <tr>
+              <th>Sub-Processor</th>
+              <th>Primary Function</th>
+              <th>Data Residency / Region</th>
+              <th>Scope Boundary</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-strong">Supabase (AWS Infrastructure)</td>
+              <td>Isolated single-tenant Postgres database, authentication &amp; encrypted object storage</td>
+              <td>London (<code>eu-west-2</code>) / EEA</td>
+              <td>Stores client compliance records under dedicated tenant isolation</td>
+            </tr>
+            <tr>
+              <td class="td-strong">Cloudflare, Inc.</td>
+              <td>Workers runtime, Pages hosting, DNS routing, TLS 1.3 &amp; DDoS protection</td>
+              <td>UK / Global Edge</td>
+              <td>Routes encrypted HTTPS traffic; zero persistent compliance record storage</td>
+            </tr>
+            <tr>
+              <td class="td-strong">Stripe / Monzo Business</td>
+              <td>Commercial invoicing &amp; B2B subscription settlement</td>
+              <td>UK / EEA</td>
+              <td>Billing metadata only; zero access to compliance portals or tenant databases</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Track B IT Procurement &amp; DPIA Pack Checklist</h3>
+          <ul class="check-list">
+            <li>Pre-completed UK GDPR Data Processing Agreement (DPA)</li>
+            <li>Template Data Protection Impact Assessment (DPIA) covering PEEPs &amp; Awaab&#39;s Law data</li>
+            <li>Sub-processor schedule &amp; London (<code>eu-west-2</code>) residency confirmation</li>
+            <li>Ed25519 verification manifest specification &amp; offline verifier guide</li>
+            <li>Incident response, 24-hour breach notification &amp; 30-day exit deletion clauses</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Candid Assurance Boundaries &amp; Responsible Disclosure</h3>
+          <p class="mt-12">We publish real architectural controls candidly and <strong>never fabricate ISO 27001, SOC 2, or Cyber Essentials certification badges</strong>. We invite every prospective IT team to verify our zero-outbound-telemetry posture directly via browser DevTools and our Ed25519 manifests offline.</p>
+          <ul class="check-list">
+            <li><strong>Security Contact:</strong> <a href="mailto:security@scutarilabs.com">security@scutarilabs.com</a></li>
+            <li><strong>Disclosure Acknowledgement:</strong> Within 24 UK business hours</li>
+            <li><strong>Confirmed Breach Notification:</strong> Within 24 hours of confirmation</li>
+            <li><strong>Exit Certified Deletion:</strong> Complete within 30 calendar days</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="section-head">
+        <span class="eyebrow">IT &amp; DPO FAQs</span>
+        <h2>Five technical assurance questions answered directly.</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Are mobile app privacy policies separate from B2B Compliance Engine portals?</summary>
+          <div class="faq-body">Yes. Our consumer Google Play apps (Travel Safe AI and RoomClear) run 100% on-device with zero cloud servers and maintain strictly isolated privacy policies. B2B Compliance Engine portals use isolated UK/EEA databases governed by your signed UK GDPR DPA.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How can our auditors verify an Ed25519-signed certificate without trusting ScutariLabs?</summary>
+          <div class="faq-body">Every exported audit ZIP includes the original PDF, the JSON verification manifest, and your tenant&#39;s Ed25519 public key. Any auditor can compute the SHA-256 digest and validate the Ed25519 signature offline using standard OpenSSL or Python tooling.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can ScutariLabs sign our organisation&#39;s standard UK GDPR DPA and security questionnaire?</summary>
+          <div class="faq-body">Yes. We provide our pre-populated Track B DPIA &amp; DPA pack immediately and complete buyer IT security questionnaires during scoping.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Does the marketing website or portal run Google Analytics or third-party tracking scripts?</summary>
+          <div class="faq-body">No. Zero outbound third-party telemetry is enforced across both scutarilabs.com and client portals — no Google Analytics, GTM, ad pixels, cookie-consent trackers, or external font CDN calls.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can Enterprise Custom deployments run inside our own UK AWS or Azure subscription?</summary>
+          <div class="faq-body">Yes. For portfolios above 5,000 units or 25 sites, Enterprise Custom supports dedicated client-hosted UK AWS or Azure tenancy alongside Microsoft Entra ID SSO.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-subtle" id="procurement-pack">
+    <div class="container-narrow">
+      <div class="section-head">
+        <span class="eyebrow">IT &amp; DPO Desk</span>
+        <h2>Request the Track B IT Procurement &amp; DPIA Pack</h2>
+        <p>Receive our DPA, DPIA template, sub-processor schedule, and Ed25519 verification specification within 1 UK business day.</p>
+      </div>
+      <div class="form-card">
+        <form data-scutari-form data-ajax-endpoint="https://formsubmit.co/ajax/admin@scutarilabs.com" action="https://formsubmit.co/admin@scutarilabs.com" method="POST">
+          <input type="hidden" name="source_page" value="[Procurement Pack: /security]">
+          <input type="hidden" name="_subject" value="ScutariLabs Procurement Pack Request [Procurement Pack: /security]">
+          <input type="hidden" name="_captcha" value="false">
+          <div class="hp-field" aria-hidden="true">
+            <label for="hp-security">Leave blank</label>
+            <input type="text" id="hp-security" name="_honey" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="sec-name">Full name &amp; role</label>
+              <input class="form-input" id="sec-name" name="name" type="text" required placeholder="e.g. David Patel — Head of IT / DPO">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="sec-email">Work email</label>
+              <input class="form-input" id="sec-email" name="email" type="email" required placeholder="dpo@organisation.co.uk">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="sec-org">Organisation name</label>
+              <input class="form-input" id="sec-org" name="organisation" type="text" required placeholder="e.g. Pennine Housing Group">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="sec-tier">Target deployment tier</label>
+              <select class="form-select" id="sec-tier" name="tier">
+                <option value="Banded Compliance SaaS (£399–£649/mo)">Banded Compliance SaaS (£399–£649/mo)</option>
+                <option value="Estate Standard (£9,500 + £1,195/mo)">Estate Standard (£9,500 + £1,195/mo)</option>
+                <option value="Estate Portfolio (£14,500 + £1,895/mo)">Estate Portfolio (£14,500 + £1,895/mo)</option>
+                <option value="Enterprise Custom (Client AWS/Azure / SSO)">Enterprise Custom (Client AWS/Azure / SSO)</option>
+              </select>
+            </div>
+            <div class="form-field form-field-full">
+              <label class="form-label" for="sec-notes">Specific DPIA, SSO, or questionnaire requirements</label>
+              <textarea class="form-textarea" id="sec-notes" name="requirements" required placeholder="Let us know if you need Art. 9 PEEPs DPIA templates, Martyn's Law Security of Information controls, or a custom buyer security questionnaire completed."></textarea>
+            </div>
+          </div>
+          <div class="cta-row">
+            <button type="submit" class="btn btn-primary btn-lg">Request Procurement Pack &rarr;</button>
+            <span class="text-muted">Security disclosures: <a href="mailto:security@scutarilabs.com">security@scutarilabs.com</a></span>
+          </div>
+          <div class="form-status" data-form-status role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
   </main>
-
-  <!-- Minimalist 5-Column Apple-Style Footer -->
   <footer class="site-footer">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <h4>ScutariLabs Ltd</h4>
-        <p>Air-gapped mobile applications and on-device machine intelligence. Zero cloud servers, zero analytics, strictly local execution.</p>
-        <p style="font-size: 0.8rem; color: #86868B;">
-          ScutariLabs Ltd | Company No. 17615840 (Registered in England and Wales) | Registered Office: 128 City Road, London, EC1V 2NX, United Kingdom
-        </p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="/engine">Compliance Engine</a></li>
+            <li><a href="/demo">Live Gas Demo</a></li>
+            <li><a href="/pricing">Pricing (GBP)</a></li>
+            <li><a href="/security">Security &amp; Trust Center</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Industries</h4>
+          <ul>
+            <li><a href="/industries/gas-heating">Gas &amp; Commercial Heating</a></li>
+            <li><a href="/industries/housing-associations">Housing Associations</a></li>
+            <li><a href="/industries/martyns-law">Martyn&#39;s Law Estates</a></li>
+            <li><a href="/industries/block-management">BTR &amp; Block Management</a></li>
+            <li><a href="/industries/care-healthcare">Care &amp; Healthcare Estates</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>R&amp;D &amp; Resources</h4>
+          <ul>
+            <li><a href="/labs">ScutariLabs Labs</a></li>
+            <li><a href="/blog">Engineering Blog</a></li>
+            <li><a href="/labs#apps">Travel Safe AI</a></li>
+            <li><a href="/labs#apps">RoomClear</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/support">App Support &amp; Policies</a></li>
+            <li><a href="mailto:security@scutarilabs.com">Security Disclosure (security@scutarilabs.com)</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-col">
-        <h5>Applications</h5>
-        <ul class="footer-links-list">
-          <li><a href="/travelsafe.html">Travel Safe AI</a></li>
-          <li><a href="/roomclear.html">RoomClear</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Developer SDKs</h5>
-        <ul class="footer-links-list">
-          <li><a href="/sdk.html">ScutariLabs SDK (B2B)</a></li>
-          <li><a href="/sdk/scutaricore/">ScutariCore SDK</a></li>
-          <li><a href="/commercial-licensing.html">Commercial Licensing</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Services &amp; Trust</h5>
-        <ul class="footer-links-list">
-          <li><a href="/studio/">ScutariLabs Studio</a></li>
-          <li><a href="/security">Security &amp; Trust Center</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Company &amp; Legal</h5>
-        <ul class="footer-links-list">
-          <li><a href="/blog.html">Research Blog</a></li>
-          <li><a href="/contact.html">Contact &amp; Support</a></li>
-          <li><a href="/privacy.html">Privacy Policy</a></li>
-          <li><a href="/terms.html">Terms of Service</a></li>
-        </ul>
+      <div class="footer-legal">
+        © 2026 ScutariLabs Ltd. Registered in England &amp; Wales (Company No. 17615840), 128 City Road, London, EC1V 2NX. ScutariLabs aligns compliance workflows with published UK statutory guidance and does not claim official Home Office, SIA, BSR, RSH, CQC, or Gas Safe Register endorsement.
       </div>
     </div>
-    <div class="footer-bottom">
-      <div>&copy; 2026 ScutariLabs Ltd. All rights reserved. Registered in England &amp; Wales (Company No. 17615840)</div>
-      <div>Commercial &amp; Legal: <a href="mailto:admin@scutarilabs.com" style="color: #0066CC;">admin@scutarilabs.com</a> &bull; Technical Support &amp; Security: <a href="mailto:support@scutarilabs.com" style="color: #0066CC;">support@scutarilabs.com</a></div>
-    </div>
-  </div>
-</footer>
-<script src="/js/nav.js"></script>
+  </footer>
+  <script src="/js/app.js" defer></script>
 </body>
 </html>
-

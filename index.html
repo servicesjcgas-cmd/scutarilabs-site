@@ -1,389 +1,625 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ScutariLabs | Intelligence that never leaves your device.</title>
-  <meta name="description" content="Air-gapped mobile applications and B2B Flutter SDKs engineered for uncompromising privacy. Zero cloud. Zero disk persistence.">
-  <meta property="og:title" content="ScutariLabs | Intelligence that never leaves your device.">
-  <meta property="og:description" content="Air-gapped mobile applications and B2B Flutter SDKs engineered for uncompromising privacy. Zero cloud. Zero disk persistence.">
+  <title>ScutariLabs Studio | UK Tamper-Evident Compliance Engine</title>
+  <meta name="description" content="Tamper-evident UK statutory compliance infrastructure: offline field capture, AM/PM dispatch, Ed25519 cryptographic signing, and isolated single-tenant databases. Live Gas Portal demo.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://scutarilabs.com/">
+  <meta property="og:locale" content="en_GB">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ScutariLabs Studio">
+  <meta property="og:title" content="ScutariLabs Studio | UK Tamper-Evident Compliance Engine">
+  <meta property="og:description" content="Tamper-evident UK statutory compliance infrastructure: offline field capture, AM/PM dispatch, Ed25519 cryptographic signing, and isolated single-tenant databases. Live Gas Portal demo.">
+  <meta property="og:url" content="https://scutarilabs.com/">
+  <meta property="og:image" content="https://scutarilabs.com/assets/og-compliance-engine-v2.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ScutariLabs Studio | UK Tamper-Evident Compliance Engine">
+  <meta name="twitter:description" content="Tamper-evident UK statutory compliance infrastructure: offline field capture, AM/PM dispatch, Ed25519 cryptographic signing, and isolated single-tenant databases. Live Gas Portal demo.">
+  <meta name="twitter:image" content="https://scutarilabs.com/assets/og-compliance-engine-v2.png">
   <link rel="stylesheet" href="/css/main.css">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ScutariLabs Ltd",
+  "legalName": "ScutariLabs Ltd",
+  "url": "https://scutarilabs.com/",
+  "identifier": "17615840",
+  "email": "security@scutarilabs.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "128 City Road",
+    "addressLocality": "London",
+    "postalCode": "EC1V 2NX",
+    "addressCountry": "GB"
+  },
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "admin@scutarilabs.com",
+      "areaServed": "GB"
+    },
+    {
+      "@type": "ContactPoint",
+      "contactType": "security",
+      "email": "security@scutarilabs.com",
+      "areaServed": "GB"
+    }
+  ],
+  "sameAs": [
+    "https://github.com/ScutariLabs"
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ScutariLabs Studio Compliance Engine",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web, iOS, Android",
+  "url": "https://scutarilabs.com/engine",
+  "description": "Modular, tamper-evident UK statutory compliance infrastructure featuring offline-resilient field capture, AM/PM dispatch, Ed25519 cryptographic signing, and isolated single-tenant databases.",
+  "provider": {
     "@type": "Organization",
     "name": "ScutariLabs Ltd",
-    "legalName": "ScutariLabs Ltd",
     "url": "https://scutarilabs.com/",
-    "logo": "https://scutarilabs.com/favicon.ico",
-    "description": "Air-gapped mobile applications and B2B Flutter SDKs engineered for on-device machine intelligence, zero telemetry egress, and absolute privacy.",
-    "foundingDate": "2026",
-    "identifier": "17615840",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "128 City Road",
-      "addressLocality": "London",
-      "postalCode": "EC1V 2NX",
-      "addressCountry": "GB"
+    "identifier": "17615840"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Core Team (Up to 10 field staff)",
+      "price": "399",
+      "priceCurrency": "GBP",
+      "description": "£0 setup, £399/mo banded compliance SaaS, 1 statutory workflow, 5 free internal office seats.",
+      "url": "https://scutarilabs.com/pricing"
     },
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "customer support",
-      "email": "support@scutarilabs.com"
+    {
+      "@type": "Offer",
+      "name": "Growth Team (11–15 field staff)",
+      "price": "499",
+      "priceCurrency": "GBP",
+      "description": "£0 setup, £499/mo banded compliance SaaS with AM/PM dispatch board and renewal alerts, 5 free office seats.",
+      "url": "https://scutarilabs.com/pricing"
     },
-    "sameAs": [
-      "https://github.com/ScutariLabs"
-    ]
-  }
-  </script>
+    {
+      "@type": "Offer",
+      "name": "Scale Operations (16–20 field staff)",
+      "price": "649",
+      "priceCurrency": "GBP",
+      "description": "£0 setup, £649/mo banded compliance SaaS with Xero/Sage webhooks, Priority UK SLA, and quarterly tuning.",
+      "url": "https://scutarilabs.com/pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "Estate Standard Implementation (Up to 1,000 units or 10 sites)",
+      "price": "9500",
+      "priceCurrency": "GBP",
+      "description": "£9,500 milestone implementation plus £1,195/mo operating fee for 2–3 unified statutory modules.",
+      "url": "https://scutarilabs.com/pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "Estate Portfolio Implementation (1,001–5,000 units or 11–25 sites)",
+      "price": "14500",
+      "priceCurrency": "GBP",
+      "description": "£14,500 milestone implementation plus £1,895/mo operating fee for the full 5-module statutory stack.",
+      "url": "https://scutarilabs.com/pricing"
+    }
+  ]
+}
+</script>
 </head>
 <body>
-  <nav class="site-nav">
-  <div class="container nav-wrapper">
-    <a href="/" class="brand-link">
-      <svg class="brand-logo-icon w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      </svg>
-      <span>ScutariLabs</span>
-    </a>
-    <div class="nav-desktop">
-      <ul class="nav-links-list">
-        <li class="nav-item"><a href="/#apps">Apps</a></li>
-        <li class="nav-item"><a href="/sdk.html">SDKs</a></li>
-        <li class="nav-item"><a href="/studio/">Studio</a></li>
-        <li class="nav-item"><a href="/security">Security</a></li>
-        <li class="nav-item"><a href="/blog.html">Blog</a></li>
-      </ul>
-      <div class="nav-actions">
-        <a href="/commercial-licensing.html" class="btn btn-secondary btn-sm">Commercial Licensing</a>
-      </div>
-    </div>
-    <button class="mobile-toggle" aria-label="Toggle navigation" type="button">
-      <svg class="w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
-      </svg>
-    </button>
-  </div>
-  <div class="mobile-menu-drawer">
-    <ul class="mobile-menu-list">
-      <li><a href="/#apps">Apps</a></li>
-      <li><a href="/sdk.html">SDKs</a></li>
-      <li><a href="/studio/">Studio</a></li>
-      <li><a href="/security">Security</a></li>
-      <li><a href="/blog.html">Blog</a></li>
-    </ul>
-    <a href="/commercial-licensing.html" class="btn btn-secondary" style="width: 100%; text-align: center;">Commercial Licensing</a>
-  </div>
-</nav>
-  <header class="hero">
-  <div class="container">
-    <div class="hero-pill">
-      <span class="hero-pill-dot"></span>
-      <span>Zero Outbound Telemetry &bull; 100% On-Device AI</span>
-    </div>
-    <h1>Intelligence that never leaves your device.</h1>
-    <p class="lead">
-      Air-gapped mobile applications and B2B Flutter SDKs engineered for uncompromising privacy. Zero cloud. Zero disk persistence.
-    </p>
-    <div class="hero-ctas">
-      <a href="/sdk.html" class="btn btn-primary btn-lg">Explore B2B SDKs</a>
-      <a href="#apps" class="btn btn-outline btn-lg">View Applications &rarr;</a>
-    </div>
-
-    <div class="pillars-grid">
-      <div class="pillar-card">
-        <div class="pillar-icon-box">
-          <svg class="w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.2c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z"/>
-          </svg>
-        </div>
-        <h3>Air-Gapped Local Inference</h3>
-        <p>Acoustic classification and threat engines execute strictly on native device hardware delegates with zero network connection required.</p>
-      </div>
-
-      <div class="pillar-card">
-        <div class="pillar-icon-box">
-          <svg class="w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
-          </svg>
-        </div>
-        <h3>Zero Disk Persistence</h3>
-        <p>Audio and sensor data is processed locally in short rolling in-memory buffers and never written to storage or sent off-device.</p>
-      </div>
-
-      <div class="pillar-card">
-        <div class="pillar-icon-box">
-          <svg class="w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-group" aria-label="ScutariLabs Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           </svg>
-        </div>
-        <h3>UK Private Limited Company</h3>
-        <p>Registered in England & Wales under strict statutory UK GDPR obligations. Dual-licensed commercial contracts with legal guarantees.</p>
+        </span>
+        <span>ScutariLabs</span>
+        <span class="brand-pill">STUDIO</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="/engine">Compliance Engine</a></li><li><a href="/industries">Industries</a></li><li><a href="/demo">Live Demo</a></li><li><a href="/security">Security</a></li><li><a href="/pricing">Pricing</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#scope" class="btn btn-primary btn-sm btn-header-cta">Book Scoping Call</a>
+        <button class="mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" data-mobile-toggle>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
       </div>
     </div>
-  </div>
-</header>
-  <!-- Audience Split (Two-Track Entry) -->
-  <section class="section-audience" style="padding: 48px 0; background: var(--bg-primary); border-bottom: 1px solid var(--border-hairline);">
+    <div class="mobile-drawer" data-mobile-drawer>
+      <ul>
+        <li><a class="mobile-nav-link" href="/engine">Compliance Engine</a></li><li><a class="mobile-nav-link" href="/industries">Industries</a></li><li><a class="mobile-nav-link" href="/demo">Live Demo</a></li><li><a class="mobile-nav-link" href="/security">Security</a></li><li><a class="mobile-nav-link" href="/pricing">Pricing</a></li>
+      </ul>
+      <a href="#scope" class="btn btn-primary btn-block">Book Scoping Call</a>
+    </div>
+  </header>
+  <main>
+  <section class="hero">
     <div class="container">
-      <div class="bento-grid">
-        <!-- Track A: For Engineering Teams -->
-        <div class="bento-card" style="padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between; background: var(--bg-secondary);">
-          <div>
-            <span class="badge badge-dev" style="margin-bottom: 14px; align-self: flex-start;"><span class="badge-dot"></span> For Engineering Teams</span>
-            <h2 style="font-size: 1.35rem; margin-bottom: 10px; color: var(--text-primary);">B2B Flutter SDKs</h2>
-            <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px;">
-              Zero-cloud inference, ADPF thermal governing, and offline Ed25519 licensing with ScutariCore &amp; Scutari Audio Core.
-            </p>
+      <div class="hero-split">
+        <div>
+          <span class="eyebrow">ScutariLabs Studio Compliance Engine</span>
+          <h1>Tamper-evident compliance infrastructure for UK estates and regulated operations.</h1>
+          <p class="lead">
+            Offline-resilient field capture, AM/PM dispatch, Ed25519 cryptographic signing, and isolated single-tenant databases — proven live in our Gas &amp; Plant Room reference portal and modularised for Housing Associations, Martyn&#39;s Law estates, BTR/PBSA blocks, and Care Groups.
+          </p>
+          <div class="cta-row">
+            <a href="https://demo-gas.scutarilabs.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Live Gas Portal Demo &rarr;</a>
+            <a href="#scope" class="btn btn-secondary btn-lg">Scope Your Estate Blueprint</a>
           </div>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <a href="/sdk.html" class="btn btn-primary btn-sm">Explore SDKs &rarr;</a>
-            <a href="/commercial-licensing.html" class="btn btn-outline btn-sm">Commercial Licensing &rarr;</a>
+          <p class="text-muted mt-12">Ungated live demo — test CP12 capture, GIUSP notices, AM/PM dispatch, and signed PDFs in 60 seconds.</p>
+        </div>
+        
+      <div class="browser-frame" aria-label="Live Gas &amp; Plant Room Portal preview">
+        <div class="browser-chrome">
+          <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="chrome-url">portal.yourorganisation.co.uk/dispatch/gas-plant</div>
+          <span class="badge badge-green"><span class="badge-dot"></span>Ed25519 Live</span>
+        </div>
+        <div class="browser-body">
+          <div class="mock-kpi-grid">
+            <div class="mock-kpi">
+              <div class="mock-kpi-val">99.4%</div>
+              <div class="mock-kpi-lbl">CP12 Portfolio In-Date</div>
+            </div>
+            <div class="mock-kpi">
+              <div class="mock-kpi-val">14 / 16</div>
+              <div class="mock-kpi-lbl">AM/PM Slots Dispatched</div>
+            </div>
+            <div class="mock-kpi">
+              <div class="mock-kpi-val" style="color: var(--status-alert);">1 GIUSP</div>
+              <div class="mock-kpi-lbl">ID Notice Isolated</div>
+            </div>
+          </div>
+
+          <div class="mock-row">
+            <div>
+              <div class="mock-title">CP12 Landlord Safety Record · Flat 14B Oakridge</div>
+              <div class="mock-sub">Eng #04 (Offline sync 09:14) · Flue &amp; burner pressure passed</div>
+            </div>
+            <span class="badge badge-green">Signed PDF</span>
+          </div>
+
+          <div class="mock-row mock-row-subtle">
+            <div>
+              <div class="mock-title">GIUSP Warning Notice (IGEM/G/11) · Boiler House North</div>
+              <div class="mock-sub">Immediately Dangerous (ID) · Valve capped · Tenant counter-signed</div>
+            </div>
+            <span class="badge badge-amber">ID Logged</span>
+          </div>
+
+          <div class="mock-row">
+            <div>
+              <div class="mock-title">8-Week Non-Domestic Plant Audit · Cascade Boilers 1–3</div>
+              <div class="mock-sub">Ventilation, interlock &amp; CP17 check · Next due 22 Jan 2027</div>
+            </div>
+            <span class="badge badge-blue">AM Dispatch</span>
+          </div>
+
+          <div class="seal-bar">
+            <span><strong>Cryptographic Seal:</strong> Ed25519 + SHA-256 Verified</span>
+            <span class="mono">sha256:9f4b…c82e</span>
           </div>
         </div>
+      </div>
+      </div>
 
-        <!-- Track B: For Individuals -->
-        <div class="bento-card" style="padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between; background: var(--bg-secondary);">
-          <div>
-            <span class="badge badge-live" style="margin-bottom: 14px; align-self: flex-start;"><span class="badge-dot"></span> For Individuals</span>
-            <h2 style="font-size: 1.35rem; margin-bottom: 10px; color: var(--text-primary);">Offline Privacy Apps</h2>
-            <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px;">
-              100% offline personal safety and room privacy apps for Android with zero accounts, zero analytics, and zero data leakage.
-            </p>
+      <div class="trust-strip">
+        <div class="trust-item">
+          <strong>UK Registered Ltd (No. 17615840)</strong>
+          <span>ScutariLabs Ltd, 128 City Road, London, EC1V 2NX. Governed under English law.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Ed25519 Cryptographic Proof</strong>
+          <span>Every statutory certificate and evidence bundle is SHA-256 hashed and signed at capture.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Offline-Resilient Capture</strong>
+          <span>Built for basement plant rooms, risers, and low-signal estates with deterministic queue sync.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Dedicated Data Sovereignty</strong>
+          <span>Isolated single-tenant database, white-label domain, and zero outbound third-party telemetry.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-subtle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Live Reference Build Spotlight</span>
+        <h2>Inspect the live Gas &amp; Non-Domestic Plant Room Portal in 60 seconds.</h2>
+        <p>No sales gate or credit card required. Walk through a working production build before scoping your own statutory workflows.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="step-num">STEP 01</span>
+          <h3>Capture CP12 &amp; GIUSP Records</h3>
+          <p>Log domestic CP12 landlord gas safety checks, IGEM/G/11 Immediately Dangerous (ID) or At Risk (AR) warning notices, and 8-week non-domestic plant room audits with mandatory photo and pressure validation.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">STEP 02</span>
+          <h3>Run the AM/PM Dispatch Board</h3>
+          <p>Assign jobs across engineers, track no-access attempts with timestamped evidence, and trigger automated 60/30/14-day certificate renewal alerts before compliance lapses.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">STEP 03</span>
+          <h3>Verify the Ed25519 Signed PDF</h3>
+          <p>Export a branded statutory PDF sealed with a cryptographic Ed25519 signature and verification manifest — giving insurers, freeholders, and regulators independent tamper evidence.</p>
+        </div>
+      </div>
+      <div class="callout callout-blue mt-24">
+        <h4>One Modular Engine Across Five UK Statutory Regimes</h4>
+        <p>The exact same offline capture queue, AM/PM dispatch engine, cryptographic signing pipeline, and isolated single-tenant database powering our live Gas Portal also powers <strong>Fire Risk Assessments (PAS 79 / s.156)</strong>, <strong>Water Hygiene (ACOP L8 / HTM 04-01)</strong>, <strong>Awaab&#39;s Law Phase 2 SLAs</strong>, and <strong>Martyn&#39;s Law Multi-Site Estates</strong>.</p>
+        <div class="cta-row mt-16">
+          <a href="/demo" class="btn btn-primary btn-sm">Read the 60-Second Demo Guide</a>
+          <a href="/engine" class="btn btn-secondary btn-sm">Explore Engine Architecture &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Track B UK Statutory Duty-Holders</span>
+        <h2>Purpose-built blueprints for high-accountability UK estates.</h2>
+        <p>Replace fragmented spreadsheets and £35k–£54k/yr legacy compliance silos with a unified, isolated estate suite configured around published UK statutory guidance.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="mb-16"><span class="badge badge-amber">In Force 30 Nov 2026</span></div>
+          <h3>Housing Associations &amp; Social Landlords</h3>
+          <p>Enforce Awaab&#39;s Law Phase 2 statutory clocks (24-hour emergency, 10-working-day investigation, 3-day written tenant summary) alongside Big Six compliance and Building Safety Act s.88 Golden Thread exports.</p>
+          <div class="card-footer">
+            <a href="/industries/housing-associations" class="btn btn-secondary btn-sm">View Housing Blueprint &rarr;</a>
           </div>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <a href="#apps" class="btn btn-outline btn-sm">Explore Android Apps &darr;</a>
+        </div>
+        <div class="card">
+          <div class="mb-16"><span class="badge badge-blue">SIA s.12 Guidance Live · Spring 2027</span></div>
+          <h3>Martyn&#39;s Law Multi-Site Estates</h3>
+          <p>Manage Enhanced Tier (800+) and Standard Tier (200–799) venues under one named Senior Individual governance register — with Security of Information controls and 72-hour SIA inspection packs.</p>
+          <div class="card-footer">
+            <a href="/industries/martyns-law" class="btn btn-secondary btn-sm">View Martyn&#39;s Law Blueprint &rarr;</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="mb-16"><span class="badge badge-blue">BSR 28-Day BAC &amp; PEEPs Live</span></div>
+          <h3>BTR, PBSA &amp; Block Managing Agents</h3>
+          <p>Maintain one-click 28-day Building Assessment Certificate (BAC) packs, Residential PEEPs &amp; BEEPs consent registers (in force 6 April 2026), s.156 written FRAs, and unlimited freeholder/RMC portals.</p>
+          <div class="card-footer">
+            <a href="/industries/block-management" class="btn btn-secondary btn-sm">View Block Management Blueprint &rarr;</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="mb-16"><span class="badge badge-green">CQC Safe Environments &amp; HTM 04-01</span></div>
+          <h3>Care Home Groups &amp; Private Healthcare</h3>
+          <p>Eliminate backfilled water logs with tamper-evident HTM 04-01 / SHTM 04-01 flushing and TMV D08 scald checks, sleeping-risk FRAs, resident PEEPs, CP42 kitchens, and LOLER hoist registers.</p>
+          <div class="card-footer">
+            <a href="/industries/care-healthcare" class="btn btn-secondary btn-sm">View Care &amp; Healthcare Blueprint &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div class="callout mt-24">
+        <p><strong>Running a 10–20 engineer Gas, Commercial Heating, FRA, or Water Hygiene contractor?</strong> Start immediately with £0 setup on our flagship <a href="/industries/gas-heating">Gas &amp; Commercial Heating Banded SaaS &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-subtle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Modular Architecture Stack</span>
+        <h2>Four statutory modules over one cryptographically verified foundation.</h2>
+        <p>Deploy a single regulated workflow in 2 weeks, then activate additional statutory modules on the same database without migrating data.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <h3>Gas &amp; Plant Rooms</h3>
+          <p>CP12, IGEM/G/11 GIUSP ID/AR notices, 8-week non-domestic plant room audits, CP17 &amp; CP42 commercial certificates.</p>
+        </div>
+        <div class="card">
+          <h3>Fire Risk Assessments</h3>
+          <p>PAS 79 &amp; s.156 full written FRAs, remedial action SLAs, compartmentation photos, and Residential PEEPs / BEEPs.</p>
+        </div>
+        <div class="card">
+          <h3>Water Hygiene</h3>
+          <p>HSE ACOP L8 / HSG274 sentinel temperatures, HTM 04-01 / SHTM 04-01 flushing schedules, and TMV D08 scald checks.</p>
+        </div>
+        <div class="card">
+          <h3>Martyn&#39;s &amp; Awaab&#39;s SLAs</h3>
+          <p>Awaab&#39;s Law Phase 2 statutory clocks, no-access evidence trails, and Enhanced/Standard Martyn&#39;s Law venue registers.</p>
+        </div>
+      </div>
+      <div class="foundation-bar">
+        <strong>Shared Compliance Engine Foundation</strong>
+        <div class="foundation-pills">
+          <span>Offline Capture Queue</span>
+          <span>AM/PM Dispatch</span>
+          <span>Ed25519 Signing</span>
+          <span>Isolated Single-Tenant DB</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Commercial Advantage</span>
+        <h2>Why UK contractors and duty-holders leave per-seat SaaS behind.</h2>
+        <p>Per-user field software penalises you every time you add an office coordinator, compliance administrator, or read-only client portal.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Operational Dimension</th>
+              <th>Spreadsheets &amp; Shared Drives</th>
+              <th>Commercial Per-Seat SaaS (Tradify / Joblogic / Commusoft)</th>
+              <th>ScutariLabs Studio Compliance Engine</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-strong">Pricing Model</td>
+              <td>Hidden admin cost; manual chasing</td>
+              <td>£44–£59/user/month charged on every field &amp; office seat</td>
+              <td class="td-strong">Banded team fee (£399–£649/mo) + 5 free office seats</td>
+            </tr>
+            <tr>
+              <td class="td-strong">External Stakeholder Access</td>
+              <td>Manual PDF emailing &amp; ZIP assembly</td>
+              <td>Restricted or extra paid licences per partner</td>
+              <td class="td-strong">Unlimited free read-only landlord, freeholder, RMC &amp; auditor portals</td>
+            </tr>
+            <tr>
+              <td class="td-strong">Evidential Integrity</td>
+              <td>Editable cells; backfilling risk</td>
+              <td>Mutable cloud logs without cryptographic sealing</td>
+              <td class="td-strong">Ed25519 cryptographic signing + SHA-256 verification manifests</td>
+            </tr>
+            <tr>
+              <td class="td-strong">Database Isolation</td>
+              <td>Uncontrolled file copies</td>
+              <td>Shared multi-tenant SaaS database</td>
+              <td class="td-strong">Isolated single-tenant database &amp; white-label domain</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout-green mt-24">
+        <h4>Option 1 Verified 3-Year Savings Benchmark (16 Engineers + 4 Office Staff = 20 Seats)</h4>
+        <p>On ScutariLabs <strong>Scale Operations (£649/mo · £23,364 over 3 years, £0 setup)</strong>, a 20-seat commercial team saves <strong>£8,316 (26.2%)</strong> vs Tradify Plus (£31,680), <strong>£11,916 (33.8%)</strong> vs Joblogic Standard (£35,280), and <strong>£19,116 (45.0%)</strong> vs Commusoft Entry (£42,480) — with zero per-seat admin tax.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-subtle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">4-Week Deployment Timeline</span>
+        <h2>From statutory audit to live white-label handover in four weeks.</h2>
+        <p>Structured, milestone-driven rollout with zero multi-month ERP drag.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="step-num">STEP 01 · WEEK 1</span>
+          <h3>Statutory Workflow Audit</h3>
+          <p>We map your existing certificates, SLA clocks, asset registers, and regulator reporting formats, locking the exact module scope and UK GDPR DPA documentation.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">STEP 02 · WEEKS 2–3</span>
+          <h3>White-Label Build &amp; CSV Import</h3>
+          <p>We provision your isolated single-tenant database on <code>portal.yourorganisation.co.uk</code>, import existing site/asset CSVs, and configure Ed25519 signing keys and dispatch queues.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">STEP 03 · WEEK 4</span>
+          <h3>Handover &amp; Expansion</h3>
+          <p>Live onboarding for field staff and office coordinators, read-only stakeholder portal activation, and clear roadmap to add additional Track B statutory modules as needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Option 1 Commercial Pricing (GBP)</span>
+        <h2>Transparent pricing for contractors and multi-site UK estates.</h2>
+        <p>Zero hidden setup surprises, zero per-seat office tax, and unlimited free read-only stakeholder portals.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-blue">Path 1 · Regulated Contractors</span>
+          <h3 class="mt-12">Banded Compliance SaaS</h3>
+          <p class="mt-12"><strong>£0 upfront setup</strong> · 12-month term, 30-day rolling after. Includes white-label domain, isolated database, CSV import, offline capture, Ed25519 signing, and <strong>5 free internal office seats</strong> (£25/mo extra seat).</p>
+          <ul class="check-list">
+            <li><strong>Core Team (up to 10 field staff):</strong> £399/mo (£4,788 Yr 1 · £14,364 3-Yr)</li>
+            <li><strong>Growth Team (11–15 field staff):</strong> £499/mo (£5,988 Yr 1 · £17,964 3-Yr)</li>
+            <li><strong>Scale Operations (16–20 field staff):</strong> £649/mo (£7,788 Yr 1 · £23,364 3-Yr)</li>
+          </ul>
+          <div class="card-footer">
+            <a href="/pricing#banded-saas" class="btn btn-primary btn-sm">Compare Banded SaaS &amp; Calculator &rarr;</a>
+          </div>
+        </div>
+        <div class="card card-featured">
+          <span class="badge badge-green">Path 2 · Track B UK Duty-Holders</span>
+          <h3 class="mt-12">Multi-Module Estate Suites</h3>
+          <p class="mt-12">Milestone setup (40% kickoff / 40% build / 20% handover) + monthly operating fee. Includes <strong>unlimited free subcontractor certificate uploads</strong>, unlimited stakeholder portals, and UK GDPR DPA/DPIA pack.</p>
+          <ul class="check-list">
+            <li><strong>Estate Standard (up to 1,000 units / 10 sites):</strong> £9,500 setup + £1,195/mo (£52,520 3-Yr)</li>
+            <li><strong>Estate Portfolio (1,001–5,000 units / 11–25 sites):</strong> £14,500 setup + £1,895/mo (£82,720 3-Yr)</li>
+            <li><strong>Enterprise Custom (5,000+ units / 25+ sites):</strong> Scoped SSO, multi-entity &amp; custom SLA</li>
+          </ul>
+          <div class="card-footer">
+            <a href="/pricing#estate-suites" class="btn btn-primary btn-sm">Explore Estate Suite Pricing &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <p class="vat-note">All fees are stated in GBP. ScutariLabs Ltd is currently below the £90,000 HMRC VAT registration threshold, so no VAT is currently added to invoices.</p>
+    </div>
+  </section>
+
+  <section class="section-subtle section-compact">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <span class="eyebrow">Enterprise Assurance</span>
+          <h3>Security &amp; Trust Center</h3>
+          <p>Inspect our Ed25519 verification manifest schema, UK GDPR sub-processor register, zero-outbound-telemetry guarantees, and request our Track B DPIA procurement pack.</p>
+          <div class="card-footer">
+            <a href="/security" class="btn btn-secondary btn-sm">Visit Security &amp; Trust Center &rarr;</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Cryptographic &amp; Edge R&amp;D Pedigree</span>
+          <h3>ScutariLabs Labs</h3>
+          <p>Our Compliance Engine inherits its offline cryptography and zero-cloud discipline from our published R&amp;D: <strong>ScutariCore</strong>, <strong>Scutari Audio Core</strong>, <strong>Travel Safe AI</strong>, and <strong>RoomClear</strong>.</p>
+          <div class="card-footer">
+            <a href="/labs" class="btn btn-secondary btn-sm">Explore ScutariLabs Labs &rarr;</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-
-  <section id="apps" class="section-alt">
-  <div class="container">
-    <div class="section-header">
-      <h2>Offline privacy apps built for everyday peace of mind.</h2>
-      <p>Personal safety and room privacy tools running 100% on your device with zero data collection.</p>
-    </div>
-
-    <div class="bento-grid">
-      <div class="bento-card">
-        <div class="bento-card-top">
-          <div class="app-icon-badge">
-            <svg class="w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
-            </svg>
+    <section class="section-subtle" id="scope">
+    <div class="container-narrow">
+      <div class="section-head">
+        <span class="eyebrow">Scoping &amp; Rollout</span>
+        <h2>Book a 20-Minute Statutory Scoping Call</h2>
+        <p>Share your statutory workflows, team or estate scale, and current bottleneck. We respond within 1 UK business day with an architecture outline and Option 1 GBP pricing confirmation.</p>
+      </div>
+      <div class="form-card">
+        <form data-scutari-form data-ajax-endpoint="https://formsubmit.co/ajax/admin@scutarilabs.com" action="https://formsubmit.co/admin@scutarilabs.com" method="POST">
+          <input type="hidden" name="source_page" value="[Lead: /]">
+          <input type="hidden" name="_subject" value="ScutariLabs Scoping Enquiry [Lead: /]">
+          <input type="hidden" name="_captcha" value="false">
+          <div class="hp-field" aria-hidden="true">
+            <label for="hp-home">Leave blank</label>
+            <input type="text" id="hp-home" name="_honey" tabindex="-1" autocomplete="off">
           </div>
-          <span class="badge badge-live"><span class="badge-dot"></span> Live on Google Play</span>
-        </div>
-        <h3>Travel Safe AI</h3>
-        <div class="tagline">Personal Acoustic Guardian &amp; Earbud Alerts</div>
-        <p class="desc">Detects acoustic threats completely offline and alerts you quietly through your Bluetooth earbuds—no account, no cloud, no tracking.</p>
-        <div class="bento-actions">
-          <a href="/travelsafe.html" class="btn btn-outline btn-sm">View App &rarr;</a>
-          <a href="https://play.google.com/store/apps/details?id=com.scutarilabs.travelsafeai" target="_blank" rel="noopener noreferrer" class="btn-playstore">
-            <svg class="btn-playstore-icon w-5" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M3 20.5v-17c0-.55.45-1 1-1 .2 0 .38.07.53.18l12.43 8.32a.98.98 0 0 1 0 1.64L4.53 20.97c-.15.11-.33.18-.53.18-.55 0-1-.45-1-1z"/>
-            </svg>
-            <div>
-              <span class="btn-playstore-sub">GET IT ON</span>
-              <span class="btn-playstore-main">Google Play</span>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="scope-name">Full name</label>
+              <input class="form-input" id="scope-name" name="name" type="text" required placeholder="e.g. Claire Henderson">
             </div>
-          </a>
-        </div>
-      </div>
-
-      <div class="bento-card">
-        <div class="bento-card-top">
-          <div class="app-icon-badge">
-            <svg class="w-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/>
-            </svg>
-          </div>
-          <span class="badge badge-beta"><span class="badge-dot"></span> Google Play Review</span>
-        </div>
-        <h3>RoomClear</h3>
-        <div class="tagline">Guided Privacy Sweeps &amp; Anomaly Detection</div>
-        <p class="desc">Perform a guided 60-second privacy sweep of rooms and rentals for hidden cameras and trackers—completely offline using your phone's built-in sensors.</p>
-        <div class="bento-actions">
-          <a href="/roomclear.html" class="btn btn-outline btn-sm">View App &rarr;</a>
-          <a href="https://play.google.com/store/apps/details?id=com.scutarilabs.roomclear&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn-playstore" aria-label="Download RoomClear on Google Play">
-            <svg class="btn-playstore-icon w-5" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M3 20.5v-17c0-.55.45-1 1-1 .2 0 .38.07.53.18l12.43 8.32a.98.98 0 0 1 0 1.64L4.53 20.97c-.15.11-.33.18-.53.18-.55 0-1-.45-1-1z"/>
-            </svg>
-            <div>
-              <span class="btn-playstore-sub">GET IT ON</span>
-              <span class="btn-playstore-main">Google Play</span>
+            <div class="form-field">
+              <label class="form-label" for="scope-email">Work email</label>
+              <input class="form-input" id="scope-email" name="email" type="email" required placeholder="name@organisation.co.uk">
             </div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-  <section id="architecture">
-  <div class="container">
-    <div class="section-header">
-      <h2>Hardware-Level Air-Gap Architecture.</h2>
-      <p>Sensory data and security threat scores never cross the physical device boundary.</p>
-    </div>
-
-    <div class="arch-card">
-      <div class="arch-svg-container">
-        <svg viewBox="0 0 1000 320" width="1000" height="320" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10" y="10" width="620" height="300" rx="16" fill="#FBFBFD" stroke="#E5E5EA" stroke-width="2"/>
-          <text x="32" y="42" fill="#1D1D1F" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="0.5">INSIDE PHYSICAL DEVICE (TRUST BOUNDARY)</text>
-
-          <rect x="36" y="78" width="168" height="184" rx="12" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1.5"/>
-          <text x="52" y="108" fill="#1D1D1F" font-family="-apple-system, sans-serif" font-size="14" font-weight="600">Hardware Sensors</text>
-          <text x="52" y="138" fill="#6E6E73" font-family="-apple-system, sans-serif" font-size="12">&bull; Microphone Stream</text>
-          <text x="52" y="162" fill="#6E6E73" font-family="-apple-system, sans-serif" font-size="12">&bull; Magnetometer</text>
-          <text x="52" y="186" fill="#6E6E73" font-family="-apple-system, sans-serif" font-size="12">&bull; BLE / Wi-Fi Subnet</text>
-          <text x="52" y="210" fill="#6E6E73" font-family="-apple-system, sans-serif" font-size="12">&bull; Optical IR Lens</text>
-
-          <path d="M204 170 L242 170" stroke="#0066CC" stroke-width="2" stroke-dasharray="4 4"/>
-          <polygon points="242,165 250,170 242,175" fill="#0066CC"/>
-
-          <rect x="250" y="78" width="176" height="184" rx="12" fill="#FFFFFF" stroke="#0066CC" stroke-width="2"/>
-          <text x="266" y="108" fill="#0066CC" font-family="-apple-system, sans-serif" font-size="14" font-weight="600">On-Device Engine</text>
-          <text x="266" y="138" fill="#1D1D1F" font-family="-apple-system, sans-serif" font-size="12">&bull; ScutariCore Guard</text>
-          <text x="266" y="162" fill="#1D1D1F" font-family="-apple-system, sans-serif" font-size="12">&bull; Edge AI / TFLite</text>
-          <text x="266" y="186" fill="#1D1D1F" font-family="-apple-system, sans-serif" font-size="12">&bull; ADPF Thermal Gov.</text>
-          <text x="266" y="210" fill="#1D1D1F" font-family="-apple-system, sans-serif" font-size="12">&bull; Local Audio Scoring</text>
-
-          <path d="M426 170 L464 170" stroke="#0066CC" stroke-width="2" stroke-dasharray="4 4"/>
-          <polygon points="464,165 472,170 464,175" fill="#0066CC"/>
-
-          <rect x="472" y="78" width="138" height="184" rx="12" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="1.5"/>
-          <text x="488" y="108" fill="#1D1D1F" font-family="-apple-system, sans-serif" font-size="14" font-weight="600">Local Memory</text>
-          <text x="488" y="138" fill="#6E6E73" font-family="-apple-system, sans-serif" font-size="12">&bull; Rolling Buffers</text>
-          <text x="488" y="162" fill="#6E6E73" font-family="-apple-system, sans-serif" font-size="12">&bull; Encrypted SQLite</text>
-          <text x="488" y="186" fill="#6E6E73" font-family="-apple-system, sans-serif" font-size="12">&bull; Ed25519 .lic</text>
-          <text x="488" y="210" fill="#6E6E73" font-family="-apple-system, sans-serif" font-size="12">&bull; PDF Audit Kit</text>
-
-          <rect x="660" y="10" width="44" height="300" rx="8" fill="#FFF5F5" stroke="#E53935" stroke-width="2"/>
-          <text x="686" y="44" fill="#C62828" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" writing-mode="vertical-rl" letter-spacing="2">AIR-GAP BARRIER &bull; ZERO OUTBOUND TRAFFIC</text>
-
-          <rect x="732" y="10" width="258" height="300" rx="16" fill="#FBFBFD" stroke="#D1D1D6" stroke-width="1.5" stroke-dasharray="6 6"/>
-          <text x="752" y="42" fill="#8E8E93" font-family="-apple-system, sans-serif" font-size="12" font-weight="600">EXTERNAL SERVERS / INTERNET</text>
-          <rect x="756" y="88" width="210" height="154" rx="12" fill="#FFFFFF" stroke="#E5E5EA"/>
-          <text x="780" y="130" fill="#C62828" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">&times; NO Cloud APIs</text>
-          <text x="780" y="160" fill="#C62828" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">&times; NO Outbound Telemetry</text>
-          <text x="780" y="190" fill="#C62828" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">&times; NO Remote Logging</text>
-        </svg>
-      </div>
-    </div>
-  </div>
-</section>
-  <section class="section-alt">
-  <div class="container">
-    <div class="sdk-feature-box">
-      <div class="sdk-copy">
-        <span class="badge badge-live" style="margin-bottom: 16px;"><span class="badge-dot"></span> B2B Developer Infrastructure</span>
-        <h2>For Developers & Teams: ScutariLabs SDK</h2><div style="font-size: 1.15rem; color: #60A5FA; font-weight: 500; margin-bottom: 12px;">ScutariCore &bull; Scutari Audio Core (LiteRT)</div>
-        <p>
-          Drop-in on-device inference, hardware thermal governing, and runtime integrity checks for Flutter developers and teams building offline-first mobile tools. Verified 100% offline with zero license server pings.
-        </p>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a href="/sdk.html" class="btn btn-primary">Explore B2B SDK &amp; Benchmarks &rarr;</a>
-          <a href="/commercial-licensing.html" class="btn btn-outline" style="color: #FFFFFF; border-color: rgba(255,255,255,0.2);">Commercial Licensing &amp; Pricing &rarr;</a>
-        </div>
-      </div>
-
-      <div class="code-card">
-        <div class="code-header">
-          <div class="code-dots">
-            <span class="code-dot"></span>
-            <span class="code-dot"></span>
-            <span class="code-dot"></span>
+            <div class="form-field">
+              <label class="form-label" for="scope-org">Organisation type</label>
+              <select class="form-select" id="scope-org" name="organisation_type" required>
+                <option value="Regulated Gas / Heating / Plant Contractor">Regulated Gas / Heating / Plant Contractor</option><option value="Housing Association / Social Landlord">Housing Association / Social Landlord</option><option value="Multi-Site Venue / Hospitality / Martyn's Law Estate">Multi-Site Venue / Hospitality / Martyn's Law Estate</option><option value="BTR / PBSA / Block Managing Agent">BTR / PBSA / Block Managing Agent</option><option value="Care Home Group / Private Healthcare Estate">Care Home Group / Private Healthcare Estate</option><option value="FRA / Water Hygiene Consultancy">FRA / Water Hygiene Consultancy</option><option value="Other UK Statutory Duty-Holder">Other UK Statutory Duty-Holder</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="scope-scale">Target Option 1 scale</label>
+              <select class="form-select" id="scope-scale" name="option1_scale" required>
+                <option value="Core Team (Up to 10 field staff — £399/mo, £0 setup)">Core Team — Up to 10 field staff (£399/mo · £0 setup)</option>
+                <option value="Growth Team (11–15 field staff — £499/mo, £0 setup)">Growth Team — 11–15 field staff (£499/mo · £0 setup)</option>
+                <option value="Scale Operations (16–20 field staff — £649/mo, £0 setup)">Scale Operations — 16–20 field staff (£649/mo · £0 setup)</option>
+                <option value="Estate Standard (Up to 1,000 units or 10 sites — £9,500 + £1,195/mo)">Estate Standard — Up to 1,000 units or 10 sites (£9,500 + £1,195/mo)</option>
+                <option value="Estate Portfolio (1,001–5,000 units or 11–25 sites — £14,500 + £1,895/mo)">Estate Portfolio — 1,001–5,000 units or 11–25 sites (£14,500 + £1,895/mo)</option>
+                <option value="Enterprise Custom (5,000+ units or 25+ sites — Scoped)">Enterprise Custom — 5,000+ units or 25+ sites (Scoped)</option>
+              </select>
+            </div>
+            <div class="form-field form-field-full">
+              <span class="form-label">Priority statutory workflows</span>
+              <div class="checkbox-grid">
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Gas Safety (CP12 / GIUSP / Plant Rooms)"> <span>Gas Safety (CP12, GIUSP, 8-Week Plant)</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Fire Risk Assessments (PAS 79 / s.156 / PEEPs)"> <span>Fire Safety (PAS 79, s.156, PEEPs)</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Water Hygiene (ACOP L8 / HTM 04-01 / TMV)"> <span>Water Hygiene (ACOP L8 / HTM 04-01)</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Awaab's Law Phase 2 & Big Six"> <span>Awaab&#39;s Law Phase 2 &amp; Big Six</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Martyn's Law Multi-Site Estates"> <span>Martyn&#39;s Law Multi-Site Estates</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="BSR Golden Thread & 28-Day BAC Packs"> <span>BSR Golden Thread &amp; 28-Day BAC Packs</span></label>
+              </div>
+            </div>
+            <div class="form-field form-field-full">
+              <label class="form-label" for="scope-notes">Current bottleneck &amp; rollout timeline</label>
+              <textarea class="form-textarea" id="scope-notes" name="bottleneck" required placeholder="Outline your current systems (e.g. spreadsheets, Tradify/Joblogic/Commusoft, legacy CAFM), site/unit count, and target go-live window."></textarea>
+            </div>
           </div>
-          <span>flutter / scutari_core.dart</span>
-          <button class="copy-btn" id="heroCopyBtn" type="button">COPY</button>
-        </div>
-        <pre class="code-pre" id="heroCode"><code><span class="cm">// Initialize strictly on-device Flutter engine</span>
-<span class="kw">final</span> profile = <span class="kw">await</span> <span class="fn">ScutariProfiler</span>.inspectDevice();
-<span class="kw">final</span> modelPath = <span class="fn">ScutariProfiler</span>.routeModel(
-  profile: profile,
-  lowTierModelPath: <span class="str">'assets/model_int8.tflite'</span>,
-  highTierModelPath: <span class="str">'assets/model_fp16.tflite'</span>,
-);
 
-<span class="kw">await</span> <span class="fn">ScutariVault</span>.setScreenShield(<span class="kw">true</span>);
-<span class="fn">ScutariThermalGovernor</span>.policyStream.listen((policy) {
-  engine.setInferenceThreads(policy.maxInferenceThreads);
-});</code></pre>
+          <div class="cta-row">
+            <button type="submit" class="btn btn-primary btn-lg">Request Scoping Call &rarr;</button>
+            <span class="text-muted">Or email <a href="mailto:admin@scutarilabs.com">admin@scutarilabs.com</a> directly.</span>
+          </div>
+          <div class="form-status" data-form-status role="status" aria-live="polite"></div>
+        </form>
       </div>
     </div>
+  </section>
 
-    <div class="benchmarks-strip">
-      <div class="bench-col">
-        <div class="bench-num">Real-Time</div>
-        <div class="bench-label">On-Device Inference</div>
-        <div class="bench-desc">Real-time on-device inference powered by LiteRT</div>
-      </div>
-      <div class="bench-col">
-        <div class="bench-num">&lt; 4.2MB</div>
-        <div class="bench-label">Binary Footprint</div>
-        <div class="bench-desc">Zero bloated runtime dependencies or cloud wrappers</div>
-      </div>
-      <div class="bench-col">
-        <div class="bench-num">Instant</div>
-        <div class="bench-label">Offline Key Verification</div>
-        <div class="bench-desc">Instant offline Ed25519 signature verification</div>
-      </div>
-    </div>
-  </div>
-</section>
+  </main>
   <footer class="site-footer">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <h4>ScutariLabs Ltd</h4>
-        <p>Air-gapped mobile applications and on-device machine intelligence. Zero cloud servers, zero analytics, strictly local execution.</p>
-        <p style="font-size: 0.8rem; color: #86868B;">
-          ScutariLabs Ltd | Company No. 17615840 (Registered in England and Wales) | Registered Office: 128 City Road, London, EC1V 2NX, United Kingdom
-        </p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="/engine">Compliance Engine</a></li>
+            <li><a href="/demo">Live Gas Demo</a></li>
+            <li><a href="/pricing">Pricing (GBP)</a></li>
+            <li><a href="/security">Security &amp; Trust Center</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Industries</h4>
+          <ul>
+            <li><a href="/industries/gas-heating">Gas &amp; Commercial Heating</a></li>
+            <li><a href="/industries/housing-associations">Housing Associations</a></li>
+            <li><a href="/industries/martyns-law">Martyn&#39;s Law Estates</a></li>
+            <li><a href="/industries/block-management">BTR &amp; Block Management</a></li>
+            <li><a href="/industries/care-healthcare">Care &amp; Healthcare Estates</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>R&amp;D &amp; Resources</h4>
+          <ul>
+            <li><a href="/labs">ScutariLabs Labs</a></li>
+            <li><a href="/blog">Engineering Blog</a></li>
+            <li><a href="/labs#apps">Travel Safe AI</a></li>
+            <li><a href="/labs#apps">RoomClear</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/support">App Support &amp; Policies</a></li>
+            <li><a href="mailto:security@scutarilabs.com">Security Disclosure (security@scutarilabs.com)</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-col">
-        <h5>Applications</h5>
-        <ul class="footer-links-list">
-          <li><a href="/travelsafe.html">Travel Safe AI</a></li>
-          <li><a href="/roomclear.html">RoomClear</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Developer SDKs</h5>
-        <ul class="footer-links-list">
-          <li><a href="/sdk.html">ScutariLabs SDK (B2B)</a></li>
-          <li><a href="/sdk/scutaricore/">ScutariCore SDK</a></li>
-          <li><a href="/commercial-licensing.html">Commercial Licensing</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Services &amp; Trust</h5>
-        <ul class="footer-links-list">
-          <li><a href="/studio/">ScutariLabs Studio</a></li>
-          <li><a href="/security">Security &amp; Trust Center</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Company &amp; Legal</h5>
-        <ul class="footer-links-list">
-          <li><a href="/blog.html">Research Blog</a></li>
-          <li><a href="/contact.html">Contact &amp; Support</a></li>
-          <li><a href="/privacy.html">Privacy Policy</a></li>
-          <li><a href="/terms.html">Terms of Service</a></li>
-        </ul>
+      <div class="footer-legal">
+        © 2026 ScutariLabs Ltd. Registered in England &amp; Wales (Company No. 17615840), 128 City Road, London, EC1V 2NX. ScutariLabs aligns compliance workflows with published UK statutory guidance and does not claim official Home Office, SIA, BSR, RSH, CQC, or Gas Safe Register endorsement.
       </div>
     </div>
-    <div class="footer-bottom">
-      <div>&copy; 2026 ScutariLabs Ltd. All rights reserved. Registered in England &amp; Wales (Company No. 17615840)</div>
-      <div>Commercial &amp; Legal: <a href="mailto:admin@scutarilabs.com" style="color: #0066CC;">admin@scutarilabs.com</a> &bull; Technical Support &amp; Security: <a href="mailto:support@scutarilabs.com" style="color: #0066CC;">support@scutarilabs.com</a></div>
-    </div>
-  </div>
-</footer>
-<script src="/js/nav.js"></script>
+  </footer>
+  <script src="/js/app.js" defer></script>
 </body>
 </html>

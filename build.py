@@ -1,11 +1,9 @@
 import html
-import json
 import os
-from datetime import date
 
 import markdown
 
-from site_src.layout import DEMO_URL, SITE_URL, render_page
+from site_src.layout import DEMO_SANDBOX_NOTE, DEMO_URL, SITE_URL, render_page
 from site_src.pages_core import (
     build_demo,
     build_engine,
@@ -16,13 +14,13 @@ from site_src.pages_core import (
 )
 from site_src.pages_industries import (
     build_block_management,
-    build_care_healthcare,
+    build_fra,
     build_gas_heating,
     build_housing,
     build_industries_hub,
-    build_martyns_law,
 )
 from site_src.pages_legal import (
+    build_404,
     build_privacy,
     build_roomclear_privacy,
     build_support,
@@ -35,42 +33,47 @@ BUILD_DATE = "2026-12-21"
 REDIRECTS_CONTENT = """# ScutariLabs Permanent 301 Redirects
 # NOTE: /travel-safe-ai/privacy and /roomclear/privacy are real static HTML files and are NEVER redirected.
 
-/studio                     /                   301
-/studio/                    /                   301
-/studio/*                   /engine             301
+/studio                         /                   301
+/studio/                        /                   301
+/studio/*                       /engine             301
 
-/travel-safe-ai             /labs#apps          301
-/travel-safe-ai/            /labs#apps          301
-/travelsafe.html            /labs#apps          301
-/roomclear                  /labs#apps          301
-/roomclear/                 /labs#apps          301
-/roomclear.html             /labs#apps          301
+/industries/martyns-law         /industries         301
+/industries/martyns-law/        /industries         301
+/industries/care-healthcare     /industries         301
+/industries/care-healthcare/    /industries         301
 
-/scutaricore                /labs#sdks          301
-/scutaricore/               /labs#sdks          301
-/scutari-audio-core         /labs#sdks          301
-/sdk                        /labs#sdks          301
-/sdk/                       /labs#sdks          301
-/sdk.html                   /labs#sdks          301
-/sdk/scutaricore            /labs#sdks          301
-/sdk/scutaricore/           /labs#sdks          301
-/sdks                       /labs#sdks          301
+/travel-safe-ai                 /labs#apps          301
+/travel-safe-ai/                /labs#apps          301
+/travelsafe.html                /labs#apps          301
+/roomclear                      /labs#apps          301
+/roomclear/                     /labs#apps          301
+/roomclear.html                 /labs#apps          301
 
-/apps                       /labs#apps          301
-/products                   /labs               301
-/commercial-license         /labs#sdk-inquiry   301
-/commercial-licensing.html  /labs#sdk-inquiry   301
-/licensing                  /labs#sdk-inquiry   301
+/scutaricore                    /labs#sdks          301
+/scutaricore/                   /labs#sdks          301
+/scutari-audio-core             /labs#sdks          301
+/sdk                            /labs#sdks          301
+/sdk/                           /labs#sdks          301
+/sdk.html                       /labs#sdks          301
+/sdk/scutaricore                /labs#sdks          301
+/sdk/scutaricore/               /labs#sdks          301
+/sdks                           /labs#sdks          301
 
-/stillnet                   /labs               301
-/offline-auto-invoice       /labs               301
-/safedrive                  /labs               301
-/dashvault                  /labs               301
+/apps                           /labs#apps          301
+/products                       /labs               301
+/commercial-license             /labs#sdk-inquiry   301
+/commercial-licensing.html      /labs#sdk-inquiry   301
+/licensing                      /labs#sdk-inquiry   301
 
-/portfolio                  /industries         301
-/portfolio/                 /industries         301
-/portfolio.html             /industries         301
-/security.html              /security           301
+/stillnet                       /labs               301
+/offline-auto-invoice           /labs               301
+/safedrive                      /labs               301
+/dashvault                      /labs               301
+
+/portfolio                      /industries         301
+/portfolio/                     /industries         301
+/portfolio.html                 /industries         301
+/security.html                  /security           301
 """
 
 ROBOTS_CONTENT = """User-agent: GPTBot
@@ -116,6 +119,26 @@ def write_file(path, content):
     print(f"Built: {path}")
 
 
+def render_redirect_stub(target_path, title="Redirecting… | ScutariLabs Studio"):
+    target_url = f"{SITE_URL}{target_path}"
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="{target_url}">
+  <meta http-equiv="refresh" content="0;url={target_path}">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 48px 24px; color: #0F172A; background: #FFFFFF;">
+  <p>This page has moved to <a href="{target_path}" style="color: #1D4ED8;">{target_url}</a>.</p>
+</body>
+</html>
+"""
+
+
 def build_blog():
     os.makedirs("blog_content", exist_ok=True)
     os.makedirs("blog", exist_ok=True)
@@ -123,12 +146,13 @@ def build_blog():
     article_cta = f"""
       <div class="callout callout-blue mt-32">
         <h4>Explore ScutariLabs Studio Compliance Engine</h4>
-        <p class="mt-12">The same zero-cloud cryptographic discipline behind our engineering research powers UK statutory compliance portals for Gas &amp; Plant Rooms, Housing Associations, Martyn&#39;s Law estates, BTR/PBSA blocks, and Care Groups.</p>
+        <p class="mt-12">Offline field capture and cryptographically signed records for UK Gas Safety, Fire Risk Assessments, Housing Associations, and Block Management.</p>
         <div class="cta-row mt-16">
           <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live Gas Demo &rarr;</a>
           <a href="/engine" class="btn btn-secondary btn-sm">Compliance Engine</a>
-          <a href="/labs" class="btn btn-secondary btn-sm">ScutariLabs Labs</a>
+          <a href="/labs" class="btn btn-secondary btn-sm">Labs</a>
         </div>
+        {DEMO_SANDBOX_NOTE}
       </div>"""
 
     posts = []
@@ -208,9 +232,9 @@ def build_blog():
     index_body = f"""  <section class="hero">
     <div class="container">
       <div class="hero-narrow">
-        <span class="eyebrow">Engineering &amp; Security Publications</span>
-        <h1>ScutariLabs Engineering Blog</h1>
-        <p class="lead">Technical publications covering offline cryptography, zero-cloud architectures, edge machine intelligence, and UK compliance engineering.</p>
+        <span class="eyebrow">Engineering Publications</span>
+        <h1>Engineering Blog</h1>
+        <p class="lead">Technical publications covering offline cryptography, zero-cloud architectures, and UK statutory compliance engineering.</p>
       </div>
     </div>
   </section>
@@ -231,7 +255,7 @@ def build_blog():
     }
     blog_index_html = render_page(
         title="Engineering Blog | ScutariLabs Studio",
-        description="Technical research and engineering publications on offline cryptography, zero-cloud systems, and UK compliance infrastructure by ScutariLabs Ltd.",
+        description="Technical research and engineering publications on offline cryptography, zero-cloud systems, and UK compliance engineering by ScutariLabs Ltd.",
         canonical_path="/blog",
         body_html=index_body,
         active_path="/blog",
@@ -249,10 +273,9 @@ def build_sitemap(blog_posts):
         ("/engine", "0.95"),
         ("/industries", "0.95"),
         ("/industries/gas-heating", "0.95"),
+        ("/industries/fire-risk-assessments", "0.95"),
         ("/industries/housing-associations", "0.90"),
-        ("/industries/martyns-law", "0.90"),
         ("/industries/block-management", "0.90"),
-        ("/industries/care-healthcare", "0.90"),
         ("/pricing", "0.95"),
         ("/demo", "0.90"),
         ("/security", "0.90"),
@@ -284,46 +307,30 @@ def verify_preserved_files():
         raise SystemExit(f"CRITICAL ERROR: Preserved file(s) missing: {', '.join(missing)}")
 
 
-def render_redirect_stub(target_path, title="Redirecting… | ScutariLabs Studio"):
-    target_url = f"{SITE_URL}{target_path}"
-    return f"""<!DOCTYPE html>
-<html lang="en-GB">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{title}</title>
-  <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="{target_url}">
-  <meta http-equiv="refresh" content="0;url={target_path}">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-</head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 48px 24px; color: #0F172A; background: #FFFFFF;">
-  <p>This page has moved to <a href="{target_path}" style="color: #1D4ED8;">{target_url}</a>.</p>
-</body>
-</html>
-"""
-
-
 def main():
     verify_preserved_files()
 
-    # 1. Core 12 active routes
+    # Ensure conflicting root security.html never exists (GitHub Pages prefers .html over /security/index.html)
+    if os.path.exists("security.html"):
+        os.remove("security.html")
+
+    # 1. Core active routes
     routes = {
         "index.html": build_home(),
         "engine/index.html": build_engine(),
         "industries/index.html": build_industries_hub(),
         "industries/gas-heating/index.html": build_gas_heating(),
+        "industries/fire-risk-assessments/index.html": build_fra(),
         "industries/housing-associations/index.html": build_housing(),
-        "industries/martyns-law/index.html": build_martyns_law(),
         "industries/block-management/index.html": build_block_management(),
-        "industries/care-healthcare/index.html": build_care_healthcare(),
         "pricing/index.html": build_pricing(),
         "demo/index.html": build_demo(),
         "security/index.html": build_security(),
         "labs/index.html": build_labs(),
+        "404.html": build_404(),
     }
 
-    # 2. Legal, Support & Standalone Google Play Privacy Policies (both clean & legacy .html paths)
+    # 2. Legal, Support & Standalone Google Play Privacy Policies (clean + legacy .html mirrors)
     privacy_html = build_privacy()
     terms_html = build_terms()
     support_html = build_support()
@@ -344,7 +351,7 @@ def main():
         }
     )
 
-    # 3. GitHub Pages static redirect stubs for legacy routes (never touching /travel-safe-ai/privacy or /roomclear/privacy)
+    # 3. GitHub Pages static redirect stubs for legacy non-vertical routes (NEVER create security.html or removed vertical dirs)
     redirect_stubs = {
         "studio/index.html": "/",
         "travel-safe-ai/index.html": "/labs#apps",
@@ -364,7 +371,6 @@ def main():
         "licensing/index.html": "/labs#sdk-inquiry",
         "portfolio/index.html": "/industries",
         "portfolio.html": "/industries",
-        "security.html": "/security",
     }
     for stub_path, target in redirect_stubs.items():
         routes[stub_path] = render_redirect_stub(target)
@@ -372,10 +378,10 @@ def main():
     for out_path, html_content in routes.items():
         write_file(out_path, html_content)
 
-    # 3. Blog posts + index
+    # 4. Blog posts + index
     blog_posts = build_blog()
 
-    # 4. Redirects, Sitemap, Robots
+    # 5. Redirects, Sitemap, Robots
     write_file("_redirects", REDIRECTS_CONTENT)
     write_file("robots.txt", ROBOTS_CONTENT)
     build_sitemap(blog_posts)

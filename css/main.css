@@ -79,6 +79,9 @@ body {
 
 main {
   flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 img, svg {
@@ -195,6 +198,7 @@ p {
 
 .mono {
   font-family: var(--font-mono);
+  overflow-wrap: anywhere;
 }
 
 /* Global Sticky Header (72px) */
@@ -819,6 +823,7 @@ p {
   font-size: 0.82rem;
   line-height: 1.65;
   color: var(--text-primary);
+  max-width: 100%;
   overflow-x: auto;
   white-space: pre;
 }
@@ -945,75 +950,10 @@ tbody td {
   display: none;
 }
 
-/* Interactive Pricing Calculator (/pricing) */
-.calc-box {
-  background: var(--bg-primary);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-xl);
-  padding: 28px;
-  box-shadow: var(--shadow-sm);
-}
-
-.calc-controls {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-bottom: 24px;
-}
-
-.calc-control label {
-  display: flex;
-  justify-content: space-between;
-  font-weight: 600;
-  font-size: 0.92rem;
-  color: var(--text-primary);
-  margin-bottom: 8px;
-}
-
-.calc-control input[type="range"] {
-  width: 100%;
-  accent-color: var(--accent-primary);
-  cursor: pointer;
-}
-
-.calc-results {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.calc-stat {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  padding: 16px;
-}
-
-.calc-stat-highlight {
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
-}
-
-.calc-stat-label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+.demo-note {
+  margin-top: 10px;
+  font-size: 0.84rem;
   color: var(--text-muted);
-}
-
-.calc-stat-value {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: var(--text-primary);
-  margin-top: 4px;
-}
-
-.calc-stat-sub {
-  font-size: 0.8rem;
-  color: var(--status-verified);
-  font-weight: 600;
-  margin-top: 4px;
 }
 
 /* Timeline Steps */
@@ -1306,7 +1246,6 @@ details.faq-item .faq-body {
   }
   .trust-strip,
   .grid-4,
-  .calc-results,
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1325,7 +1264,6 @@ details.faq-item .faq-body {
   }
   .grid-2,
   .form-grid,
-  .calc-controls,
   .checkbox-grid {
     grid-template-columns: 1fr;
   }
@@ -1341,14 +1279,12 @@ details.faq-item .faq-body {
   }
   .trust-strip,
   .grid-4,
-  .calc-results,
   .footer-grid,
   .mock-kpi-grid {
     grid-template-columns: 1fr;
   }
   .form-card,
-  .card,
-  .calc-box {
+  .card {
     padding: 20px;
   }
   .container,

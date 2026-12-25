@@ -1,0 +1,134 @@
+name: Deploy Public Site to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build dependencies
+        run: pip install markdown
+
+      - name: Build and verify static site
+        run: python build_all.py
+
+      - name: Stage public allowlist into _site (strictly excluding /sales and source files)
+        run: |
+          rm -rf _site
+          mkdir -p _site
+
+          PUBLIC_FILES=(
+            .nojekyll
+            CNAME
+            404.html
+            index.html
+            robots.txt
+            sitemap.xml
+            favicon.ico
+            _redirects
+            llms.txt
+            llms-full.txt
+            blog.html
+            contact.html
+            privacy.html
+            terms.html
+            travelsafe-privacy.html
+            roomclear-privacy.html
+            travelsafe-terms.html
+            roomclear-terms.html
+            commercial-licensing.html
+            portfolio.html
+            roomclear.html
+            sdk.html
+            travelsafe.html
+          )
+
+          PUBLIC_DIRS=(
+            assets
+            css
+            js
+            engine
+            industries
+            pricing
+            demo
+            security
+            labs
+            blog
+            privacy
+            terms
+            support
+            travel-safe-ai
+            roomclear
+            apps
+            commercial-license
+            licensing
+            portfolio
+            products
+            scutari-audio-core
+            scutaricore
+            sdk
+            sdks
+            studio
+          )
+
+          for f in "${PUBLIC_FILES[@]}"; do
+            if [ -f "$f" ]; then
+              cp "$f" "_site/$f"
+            fi
+          done
+
+          for d in "${PUBLIC_DIRS[@]}"; do
+            if [ -d "$d" ]; then
+              cp -R "$d" "_site/$d"
+            fi
+          done
+
+      - name: Verify /sales and internal files are absent from published artifact
+        run: |
+          for forbidden in sales site_src blog_content _posts AGENTS.md build.py build_all.py; do
+            if [ -e "_site/$forbidden" ]; then
+              echo "ERROR: Forbidden path _site/$forbidden found in artifact!"
+              exit 1
+            fi
+          done
+          if grep -qi "/sales" _site/sitemap.xml; then
+            echo "ERROR: /sales found in _site/sitemap.xml!"
+            exit 1
+          fi
+          echo "Verified _site/ excludes /sales and all internal source files."
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

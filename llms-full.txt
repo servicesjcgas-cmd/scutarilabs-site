@@ -4,28 +4,28 @@
 - **Legal Entity:** ScutariLabs Ltd (Registered in England & Wales, Company No. 17615840)
 - **Registered Office:** 128 City Road, London, EC1V 2NX, United Kingdom
 - **Primary Website:** https://scutarilabs.com
-- **Live Gas Demo:** https://demo-gas.scutarilabs.workers.dev (Password-protected sandbox — email admin@scutarilabs.com for test login details; sample data only.)
-- **Live FRA Demo:** https://demo-fra.scutarilabs.workers.dev/ (Password-protected sandbox — email admin@scutarilabs.com for test login details; sample data only.)
+- **Live Gas Demo (Primary):** https://demo-gas.scutarilabs.workers.dev (Interactive sandbox — sample data only.)
+- **Live FRA Demo (Secondary):** https://demo-fra.scutarilabs.workers.dev/ (Interactive sandbox — sample data only.)
 - **Commercial Contact:** admin@scutarilabs.com
 - **Security Contact:** security@scutarilabs.com
 - **App Support:** support@scutarilabs.com
 
 ## 2. Focused UK Statutory Scope
-- **Gas Safety & Non-Domestic Plant Rooms (`/industries/gas-heating`):** Domestic CP12, IGEM/G/11 GIUSP ID/AR notices, 8-week non-domestic boiler room audits, CP17/CP42 commercial heating & catering, AM/PM dispatch.
-- **Fire Risk Assessments (`/industries/fire-risk-assessments`):** BSA s.156 full written Type 1–4 FRAs (PAS 79-1/2), communal fire door & compartmentation audits, photographic remedial close-out chains, Residential PEEPs/BEEPs.
-- **Housing Associations (`/industries/housing-associations`):** Unified Gas Safety, written FRAs, Awaab's Law Phase 2 SLA clocks (in force 30 Nov 2026), BSA s.88 Golden Thread ZIPs, optional ACOP L8 / EICR / Asbestos registers.
-- **BTR, PBSA & Block Management (`/industries/block-management`):** s.156 written FRAs, 28-day BSR BAC packs, Residential PEEPs (in force 6 Apr 2026), communal gas & plant rooms, ACOP L8 water hygiene, unlimited freeholder/RMC portals.
+- **Gas Safety & Non-Domestic Plant Rooms (`/industries/gas-heating`):** Built for Gas Safe registered contractors — domestic CP12, IGEM/G/11 GIUSP ID/AR notices, 8-week non-domestic boiler room audits, CP17/CP42 commercial heating & catering, AM/PM dispatch.
+- **Fire Risk Assessments (`/industries/fire-risk-assessments`):** BSA s.156 full written Type 1–4 FRAs structured around BS 9792:2025 for housing premises (which superseded PAS 79-2:2020) and PAS 79-1:2020 for non-housing premises, communal fire door & compartmentation audits, photographic remedial close-out chains, Residential PEEPs/BEEPs.
+- **Housing Associations (`/industries/housing-associations`):** Unified Gas Safety, written housing FRAs (BS 9792:2025), Awaab's Law Phase 2 SLA clocks (in force 30 Nov 2026), BSA s.88 Golden Thread ZIPs, optional ACOP L8 / EICR / Asbestos registers.
+- **BTR, PBSA & Block Management (`/industries/block-management`):** s.156 written housing FRAs (BS 9792:2025), 28-day BSR BAC packs, Residential PEEPs (in force 6 Apr 2026), communal gas & plant rooms, ACOP L8 water hygiene, unlimited freeholder/RMC portals.
 
 ## 3. Commercial Pricing (GBP · ex-VAT)
 *All prices are in GBP (£) and exclude UK VAT (20%). Add extra seats anytime with zero forced tier jumps.*
 
 ### Path 1 — Commercial Compliance Tiers (Monthly Rolling 90-Day Pilot or Annual Prepay)
-Two billing options: **Monthly Rolling** (90-day initial pilot, then 30-day rolling contract + one-off white-glove onboarding & CSV migration) or **Annual Prepay** (pay 12 months upfront for 2 months free AND 100% setup fee waived).
-- **Field Core** (3–8 engineers; includes 6 engineers + 2 office seats; extra +£35/eng, +£25/office): £299/mo + £500 setup, or **£2,990/yr** (£249/mo equiv., £0 setup, **Save £1,098**). Offline CP12 & GIUSP capture, AM/PM dispatch, Ed25519 audit trails, per-job signed verification links, Isolated UK Tenancy.
-- **Commercial Ops — Most Popular** (8–20 engineers; includes 15 engineers + 4 office seats; extra +£29/eng, +£25/office): £549/mo + £1,000 setup, or **£5,490/yr** (£458/mo equiv., £0 setup, **Save £2,098**). Everything in Field Core + branded white-label landlord & managing-agent portfolio portal (unlimited read-only access), commercial plant-room audits, automated GIUSP escalation, Xero/Sage/QuickBooks sync, priority UK business-hours support, Isolated UK Tenancy.
-- **Enterprise Fleet** (20–50+ engineers; includes 35 engineers + 8 office seats; extra +£25/eng, +£20/office): £1,199/mo + £2,000 setup, or **£11,990/yr** (£999/mo equiv., £0 setup, **Save £4,398**). Everything in Commercial Ops + Council & Housing Association KPI audit packs (Awaab's Law), CAFM/HMS API & webhooks, custom schemas & multi-branch RBAC, optional dedicated single-tenant UK hosting architecture, named UK SLA + quarterly compliance audit review.
+Two billing options: **Monthly Rolling** (90-day initial pilot, then 30-day rolling contract + one-off white-glove onboarding & CSV migration within our 4-week / up to 28 working days rollout) or **Annual Prepay** (pay 12 months upfront for 2 months free AND 100% setup fee waived).
+- **Field Core** (3–8 engineers; includes 6 engineers + 2 office seats; extra +£35/eng, +£25/office): £299/mo + £500 setup, or **£2,990/yr** (£249/mo equiv., £0 setup, **Save £1,098 in Year 1**). Offline CP12 & GIUSP capture, AM/PM dispatch, Ed25519 audit trails, per-job signed verification links, Isolated UK Tenancy.
+- **Commercial Ops — Most Popular** (8–20 engineers; includes 15 engineers + 4 office seats; extra +£29/eng, +£25/office): £549/mo + £1,000 setup, or **£5,490/yr** (£458/mo equiv., £0 setup, **Save £2,098 in Year 1**). Everything in Field Core + branded white-label landlord & managing-agent portfolio portal (unlimited read-only access), commercial plant-room audits, automated GIUSP escalation, accounting integrations (Xero/Sage/QuickBooks configured during onboarding), priority UK business-hours support, Isolated UK Tenancy.
+- **Enterprise Fleet** (20–50+ engineers; includes 35 engineers + 8 office seats; extra +£25/eng, +£20/office): £1,199/mo + £2,000 setup, or **£11,990/yr** (£999/mo equiv., £0 setup, **Save £4,398 in Year 1**). Everything in Commercial Ops + Council & Housing Association KPI audit packs (Awaab's Law), CAFM/HMS API & webhooks (configured during onboarding / on request), custom schemas & multi-branch RBAC, optional dedicated single-tenant UK hosting architecture, named UK SLA + quarterly compliance audit review.
 
-### Path 2 — Multi-Module Estate Suites (Track B Duty-Holders)
+### Path 2 — Multi-Module Estate Suites
 Setup billed 40% / 40% / 20% on delivery milestones, followed by ongoing monthly operations on 30-day rolling notice. Includes isolated UK DB, unlimited free subcontractor certificate uploads, unlimited free stakeholder portals, and UK GDPR DPA + DPIA Technical Input Brief.
 - **Estate Standard** (Up to 1,000 units or 10 blocks/sites): £10,950 setup (£4,380 / £4,380 / £2,190) + £1,450/month ex-VAT · Yr 1: £28,350 · Yr 2+: £17,400/yr · 3-Yr: £63,150
 - **Estate Portfolio** (1,001–5,000 units or 11–25 blocks/sites): £14,500 setup (£5,800 / £5,800 / £2,900) + £1,895/month ex-VAT · Yr 1: £37,240 · Yr 2+: £22,740/yr · 3-Yr: £82,720
@@ -37,4 +37,4 @@ Setup billed 40% / 40% / 20% on delivery milestones, followed by ongoing monthly
 - **Travel Safe AI / Travel Safe AI Pro** & **RoomClear / RoomClear Pro (£1.99 7-day travel pass & yearly Pro unlock):** Live zero-cloud apps on Google Play with standalone isolated privacy policies.
 
 ## 5. Regulatory Honesty
-ScutariLabs aligns compliance workflows with published UK statutory guidance and does not claim official BSR, RSH, HSE, or Gas Safe Register endorsement.
+ScutariLabs aligns compliance workflows with published UK statutory guidance and does not claim official BSR, RSH, HSE, BSI, or Gas Safe Register endorsement.

@@ -4,7 +4,6 @@ import os
 
 from site_src.pricing_config import (
     VAT_FOOTNOTE,
-    build_scoping_tier_options_html,
     build_tier_offers_schema,
 )
 
@@ -16,44 +15,23 @@ OG_IMAGE = f"{SITE_URL}/assets/og-compliance-engine-v2.png"
 FORM_ACTION = f"https://formsubmit.co/{CONTACT_EMAIL}"
 FORM_AJAX = f"https://formsubmit.co/ajax/{CONTACT_EMAIL}"
 
-DEMO_LOGIN_MAILTO = (
-    f"mailto:{CONTACT_EMAIL}"
-    "?subject=Demo%20Login%20Request%20%E2%80%93%20Gas%20%2F%20FRA%20Compliance%20Engine"
-    "&body=Hi%20ScutariLabs%20team%2C%0A%0APlease%20send%20test%20login%20details%20for%20the%20live%20Gas%20Safety%20and%20FRA%20demo%20portals.%0A%0AName%3A%20%0ACompany%3A%20"
-)
-GAS_DEMO_LOGIN_MAILTO = (
-    f"mailto:{CONTACT_EMAIL}"
-    "?subject=Demo%20Login%20Request%20%E2%80%93%20Gas%20Safety%20Compliance%20Engine"
-    "&body=Hi%20ScutariLabs%20team%2C%0A%0APlease%20send%20test%20login%20details%20for%20the%20live%20Gas%20Safety%20demo%20portal.%0A%0AName%3A%20%0ACompany%3A%20"
-)
-FRA_DEMO_LOGIN_MAILTO = (
-    f"mailto:{CONTACT_EMAIL}"
-    "?subject=Demo%20Login%20Request%20%E2%80%93%20FRA%20Compliance%20Engine"
-    "&body=Hi%20ScutariLabs%20team%2C%0A%0APlease%20send%20test%20login%20details%20for%20the%20live%20Fire%20Risk%20Assessment%20(FRA)%20demo%20portal.%0A%0AName%3A%20%0ACompany%3A%20"
-)
-
 VAT_NOTE_HTML = f'<p class="vat-note">{VAT_FOOTNOTE}</p>'
 
 DEMO_SANDBOX_NOTE = (
-    f'<p class="demo-access-note">Want to test the live portals? '
-    f'<a href="{DEMO_LOGIN_MAILTO}">Email us to request demo login details &rarr;</a> '
-    f'<span class="text-muted">(Sample data only.)</span></p>'
+    '<p class="demo-note">Interactive sandboxes using sample data only — no installation required.</p>'
 )
 GAS_DEMO_ACCESS_NOTE = (
-    f'<p class="demo-access-note">Want to test the live Gas portal? '
-    f'<a href="{GAS_DEMO_LOGIN_MAILTO}">Email us to request demo login details &rarr;</a> '
-    f'<span class="text-muted">(Sample data only.)</span></p>'
+    '<p class="demo-note">Interactive Gas &amp; Heating sandbox — sample data only.</p>'
 )
 FRA_DEMO_ACCESS_NOTE = (
-    f'<p class="demo-access-note">Want to test the live FRA portal? '
-    f'<a href="{FRA_DEMO_LOGIN_MAILTO}">Email us to request demo login details &rarr;</a> '
-    f'<span class="text-muted">(Sample data only.)</span></p>'
+    '<p class="demo-note">Interactive Fire Risk Assessment sandbox — sample data only.</p>'
 )
 
 FOOTER_LEGAL_TEXT = (
     "© 2026 ScutariLabs Ltd. Registered in England &amp; Wales (Company No. 17615840), "
-    "128 City Road, London, EC1V 2NX. ScutariLabs aligns compliance workflows with published UK "
-    "statutory guidance and does not claim official BSR, RSH, HSE, or Gas Safe Register endorsement."
+    "128 City Road, London, EC1V 2NX. Built for Gas Safe registered contractors and UK fire risk "
+    "assessors. ScutariLabs aligns compliance workflows with published UK statutory guidance and "
+    "does not claim official BSR, RSH, HSE, BSI, or Gas Safe Register endorsement."
 )
 
 
@@ -61,7 +39,7 @@ def asset_version(filepath):
     if os.path.isfile(filepath):
         with open(filepath, "rb") as f:
             return hashlib.sha256(f.read()).hexdigest()[:8]
-    return "v2"
+    return "v3"
 
 
 ORG_SCHEMA = {
@@ -72,6 +50,10 @@ ORG_SCHEMA = {
     "url": f"{SITE_URL}/",
     "identifier": "17615840",
     "email": "security@scutarilabs.com",
+    "founder": {
+        "@type": "Person",
+        "name": "Stefan Carrington",
+    },
     "address": {
         "@type": "PostalAddress",
         "streetAddress": "128 City Road",
@@ -104,8 +86,9 @@ SOFTWARE_OFFERS_SCHEMA = {
     "operatingSystem": "Web, iOS, Android",
     "url": f"{SITE_URL}/engine",
     "description": (
-        "Offline field capture and cryptographically signed records for UK Gas Safety, "
-        "Fire Risk Assessments (FRA), and statutory estate compliance."
+        "Offline field capture and cryptographically signed, tamper-evident records for UK Gas "
+        "Safety contractors, Fire Risk Assessments (BS 9792:2025 housing & PAS 79-1:2020 non-housing), "
+        "and statutory estate compliance."
     ),
     "provider": {
         "@type": "Organization",
@@ -128,7 +111,7 @@ SOFTWARE_OFFERS_SCHEMA = {
             "name": "Estate Portfolio Implementation (1,001–5,000 units or 11–25 blocks/sites)",
             "price": "14500",
             "priceCurrency": "GBP",
-            "description": "£14,500 milestone implementation plus £1,895/month ex-VAT for full multi-module estate compliance and two-way sync.",
+            "description": "£14,500 milestone implementation plus £1,895/month ex-VAT for full multi-module estate compliance and integrations configured on request.",
             "url": f"{SITE_URL}/pricing#estate-suites",
         },
     ],
@@ -159,7 +142,7 @@ def render_favicon_links():
 
 
 def render_header(active_path="/", has_local_scope=True):
-    cta_href = "#scope" if has_local_scope else "/pricing#scope"
+    call_href = "#scope" if has_local_scope else "/pricing#scope"
     desktop_links = []
     mobile_links = []
     for label, href in NAV_ITEMS:
@@ -190,19 +173,23 @@ def render_header(active_path="/", has_local_scope=True):
       </nav>
 
       <div class="header-actions">
-        <a href="{cta_href}" class="btn btn-primary btn-sm btn-header-cta">Book Scoping Call</a>
-        <button class="mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" data-mobile-toggle>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <a href="{call_href}" class="btn btn-secondary btn-sm btn-header-cta">Book a 20-minute call</a>
+        <a href="/demo" class="btn btn-primary btn-sm btn-header-cta">Try the demo</a>
+        <button class="mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" data-mobile-toggle>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
         </button>
       </div>
     </div>
-    <div class="mobile-drawer" data-mobile-drawer>
+    <div class="mobile-drawer" id="mobile-nav-drawer" data-mobile-drawer hidden>
       <ul>
         {"".join(mobile_links)}
       </ul>
-      <a href="{cta_href}" class="btn btn-primary btn-block">Book Scoping Call</a>
+      <div class="mobile-drawer-actions">
+        <a href="/demo" class="btn btn-primary btn-block">Try the demo</a>
+        <a href="{call_href}" class="btn btn-secondary btn-block">Book a 20-minute call</a>
+      </div>
     </div>
   </header>"""
 
@@ -212,7 +199,7 @@ def render_footer():
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4>Platform</h4>
+          <p class="footer-heading">Platform</p>
           <ul>
             <li><a href="/engine">Compliance Engine</a></li>
             <li><a href="/demo">Live Demos (Gas &amp; FRA)</a></li>
@@ -221,7 +208,7 @@ def render_footer():
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Industries</h4>
+          <p class="footer-heading">Industries</p>
           <ul>
             <li><a href="/industries/gas-heating">Gas Safety &amp; Heating</a></li>
             <li><a href="/industries/fire-risk-assessments">Fire Risk Assessments (FRA)</a></li>
@@ -230,20 +217,18 @@ def render_footer():
           </ul>
         </div>
         <div class="footer-col">
-          <h4>R&amp;D &amp; Resources</h4>
+          <p class="footer-heading">R&amp;D &amp; Resources</p>
           <ul>
             <li><a href="/labs">Labs</a></li>
             <li><a href="/blog">Engineering Blog</a></li>
-            <li><a href="/labs#apps">Travel Safe AI</a></li>
-            <li><a href="/labs#apps">RoomClear</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Company &amp; Legal</h4>
+          <p class="footer-heading">Company &amp; Legal</p>
           <ul>
             <li><a href="/privacy">Privacy Policy</a></li>
             <li><a href="/terms">Terms of Service</a></li>
-            <li><a href="/support">App Support &amp; Policies</a></li>
+            <li><a href="/support">Support &amp; Policies</a></li>
             <li><a href="mailto:security@scutarilabs.com">Security Disclosure (security@scutarilabs.com)</a></li>
           </ul>
         </div>
@@ -255,106 +240,98 @@ def render_footer():
   </footer>"""
 
 
-def render_scoping_form(
-    source_route,
-    heading="Book a Scoping Call",
-    subtitle=None,
-    default_org="",
-    active_only=False,
+def render_short_enquiry_form(
+    *,
+    section_id="scope",
+    source_tag="[Lead: /]",
+    subject_line="ScutariLabs 20-Minute Call Request",
+    eyebrow="Direct Engineering Desk",
+    heading="Book a 20-minute call",
+    subtitle=(
+        "Speak directly with Stefan Carrington at ScutariLabs Ltd. "
+        "Leave your details and we will reply within 1 UK business day to arrange a 20-minute walkthrough."
+    ),
+    button_label="Book a 20-minute call &rarr;",
+    direct_email="admin@scutarilabs.com",
+    direct_email_label="Or email",
+    section_class="section-subtle",
 ):
-    sub = subtitle or (
-        "Tell us about your team, properties, and current paperwork headaches. "
-        "We reply within 1 UK business day with a clear rollout plan."
+    slug = (
+        section_id.strip()
+        + "-"
+        + "".join(c if c.isalnum() else "-" for c in source_tag.lower()).strip("-")
     )
-    if active_only:
-        org_options = [
-            "Gas & Commercial Heating Contractor",
-            "Fire Risk Assessment (FRA) Consultancy",
-            "Landlord / Property Portfolio Owner",
-            "Local Authority / Council Compliance Team",
-            "Block / Property Managing Agent",
-        ]
-        workflow_checkboxes = """                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Gas Safety (CP12 / Boiler Servicing / GIUSP)"> <span>Gas Safety (CP12, Boiler Servicing, GIUSP)</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Commercial Plant Rooms (8-Week Audits / CP17 / CP42)"> <span>Commercial Plant Rooms (8-Week Audits, CP17/CP42)</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Fire Risk Assessments (Type 1–4 Written FRAs)"> <span>Fire Risk Assessments (Type 1–4 Written FRAs)</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Fire Doors & Remedial Action Tracking"> <span>Fire Doors &amp; Remedial Action Tracking</span></label>"""
-    else:
-        org_options = [
-            "Gas & Commercial Heating Contractor",
-            "Fire Risk Assessment (FRA) Consultancy",
-            "Housing Association / Social Landlord",
-            "BTR / PBSA / Block Managing Agent",
-            "Local Authority / Regulated Estate",
-        ]
-        workflow_checkboxes = """                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Gas Safety (CP12 / GIUSP / Plant Rooms)"> <span>Gas Safety (CP12, GIUSP, 8-Week Plant)</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Fire Risk Assessments (s.156 / PAS 79 / Fire Doors)"> <span>Fire Risk Assessments (s.156, PAS 79, Fire Doors)</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Awaab's Law Phase 2 & Housing Compliance"> <span>Awaab&#39;s Law Phase 2 &amp; Housing Compliance</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="BSR 28-Day BAC, PEEPs & ACOP L8 Water"> <span>BSR 28-Day BAC, PEEPs &amp; ACOP L8 Water</span></label>"""
-    org_html = "".join(
-        f'<option value="{opt}"{" selected" if opt == default_org else ""}>{opt}</option>'
-        for opt in org_options
-    )
-    tag = f"[Lead: {source_route}]"
-    hp_id = "hp-" + (source_route.strip("/").replace("/", "-") or "home")
-    return f"""  <section class="section-subtle" id="scope">
+    return f"""  <section class="{section_class}" id="{section_id}">
     <div class="container-narrow">
       <div class="section-head">
-        <span class="eyebrow">Scoping &amp; Rollout</span>
+        <span class="eyebrow">{eyebrow}</span>
         <h2>{heading}</h2>
-        <p>{sub}</p>
+        <p>{subtitle}</p>
       </div>
       <div class="form-card">
         <form data-scutari-form data-ajax-endpoint="{FORM_AJAX}" action="{FORM_ACTION}" method="POST">
-          <input type="hidden" name="source_page" value="{tag}">
-          <input type="hidden" name="_subject" value="ScutariLabs Scoping Enquiry {tag}">
+          <input type="hidden" name="source_page" value="{source_tag}">
+          <input type="hidden" name="_subject" value="{subject_line} {source_tag}">
           <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="selected_tier" value="" data-tier-hidden>
           <div class="hp-field" aria-hidden="true">
-            <label for="{hp_id}">Leave blank</label>
-            <input type="text" id="{hp_id}" name="_honey" tabindex="-1" autocomplete="off">
+            <label for="hp-{slug}">Leave blank</label>
+            <input type="text" id="hp-{slug}" name="_honey" tabindex="-1" autocomplete="off">
           </div>
+
+          <p class="selected-tier-note" data-tier-banner hidden></p>
 
           <div class="form-grid">
             <div class="form-field">
-              <label class="form-label" for="scope-name">Full name</label>
-              <input class="form-input" id="scope-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Claire Henderson">
+              <label class="form-label" for="name-{slug}">Name</label>
+              <input class="form-input" id="name-{slug}" name="name" type="text" autocomplete="name" required placeholder="Your full name">
             </div>
             <div class="form-field">
-              <label class="form-label" for="scope-email">Work email</label>
-              <input class="form-input" id="scope-email" name="email" type="email" autocomplete="email" required placeholder="name@organisation.co.uk">
+              <label class="form-label" for="company-{slug}">Company</label>
+              <input class="form-input" id="company-{slug}" name="company" type="text" autocomplete="organization" required placeholder="Your company or organisation">
             </div>
             <div class="form-field">
-              <label class="form-label" for="scope-org">Organisation type</label>
-              <select class="form-select" id="scope-org" name="organisation_type" required>
-                {org_html}
-              </select>
+              <label class="form-label" for="email-{slug}">Work Email</label>
+              <input class="form-input" id="email-{slug}" name="email" type="email" autocomplete="email" required placeholder="name@company.co.uk">
             </div>
             <div class="form-field">
-              <label class="form-label" for="scope-scale">Target tier</label>
-              <select class="form-select" id="scope-scale" name="target_tier" data-tier-select required>
-                {build_scoping_tier_options_html()}
-              </select>
-            </div>
-            <div class="form-field form-field-full">
-              <span class="form-label">Priority workflows</span>
-              <div class="checkbox-grid">
-{workflow_checkboxes}
-              </div>
-            </div>
-            <div class="form-field form-field-full">
-              <label class="form-label" for="scope-notes">Scope &amp; rollout timeline</label>
-              <textarea class="form-textarea" id="scope-notes" name="bottleneck" required placeholder="Briefly describe your number of engineers or properties, current admin bottlenecks, and ideal go-live window."></textarea>
+              <label class="form-label" for="phone-{slug}">Phone <span class="label-optional">(optional)</span></label>
+              <input class="form-input" id="phone-{slug}" name="phone" type="tel" autocomplete="tel" placeholder="UK landline or mobile">
             </div>
           </div>
 
           <div class="cta-row">
-            <button type="submit" class="btn btn-primary btn-lg">Request Scoping Call &rarr;</button>
-            <span class="text-muted">Or email <a href="mailto:admin@scutarilabs.com">admin@scutarilabs.com</a> directly.</span>
+            <button type="submit" class="btn btn-primary btn-lg">{button_label}</button>
+            <span class="text-muted">{direct_email_label} <a href="mailto:{direct_email}">{direct_email}</a> directly.</span>
           </div>
           <div class="form-status" data-form-status role="status" aria-live="polite"></div>
         </form>
       </div>
     </div>
   </section>"""
+
+
+def render_scoping_form(
+    source_route,
+    heading="Book a 20-minute call",
+    subtitle=None,
+):
+    sub = subtitle or (
+        "Speak directly with Stefan Carrington at ScutariLabs Ltd. "
+        "Leave your details and we will reply within 1 UK business day to arrange your 20-minute walkthrough."
+    )
+    return render_short_enquiry_form(
+        section_id="scope",
+        source_tag=f"[Lead: {source_route}]",
+        subject_line="ScutariLabs 20-Minute Call Request",
+        eyebrow="Next Step",
+        heading=heading,
+        subtitle=sub,
+        button_label="Book a 20-minute call &rarr;",
+        direct_email="admin@scutarilabs.com",
+        direct_email_label="Or email",
+        section_class="section-subtle",
+    )
 
 
 def render_page(
@@ -400,8 +377,9 @@ def render_page(
   {render_json_ld(schemas)}
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 {header_html}
-  <main>
+  <main id="main-content">
 {body_html}
   </main>
 {footer_html}

@@ -67,7 +67,7 @@ def build_tier_offers_schema(site_url):
                 "description": (
                     f"{fmt_gbp(t['monthly_price'])}/month ex-VAT (+ {fmt_gbp(t['setup_fee'])} one-off setup, "
                     f"90-day pilot then 30-day rolling) or {fmt_gbp(t['annual_total'])}/year Annual Prepay "
-                    f"(2 months free + £0 setup, save {fmt_gbp(t['year1_savings'])}). {t['subtitle']}."
+                    f"(2 months free + £0 setup, save {fmt_gbp(t['year1_savings'])} in Year 1). {t['subtitle']}."
                 ),
                 "url": f"{site_url}/pricing",
             }
@@ -134,7 +134,7 @@ def render_pricing_section_body(
             f"""        <article class="{card_cls}" data-tier-card="{t['id']}">
           <div class="pricing-card-head">
             <span class="{badge_cls}">{html.escape(t['badge'])}</span>
-            <span class="badge badge-green pricing-savings-pill" data-billing-view="annual">Save {fmt_gbp(t['year1_savings'])}</span>
+            <span class="badge badge-green pricing-savings-pill" data-billing-view="annual">Save {fmt_gbp(t['year1_savings'])} in Yr 1</span>
           </div>
           <h3 class="mt-12">{html.escape(t['name'])}</h3>
           <p class="pricing-subtitle">{html.escape(t['subtitle'])}</p>

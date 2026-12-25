@@ -17,10 +17,14 @@ def build_industries_hub():
     <div class="container">
       <div class="hero-narrow">
         <span class="eyebrow">Industries &amp; Compliance Workflows</span>
-        <h1>Two active workstreams. Plus wider estate suites.</h1>
+        <h1>UK Gas Safety first. Plus Fire Risk Assessments and estate suites.</h1>
         <p class="lead">
-          ScutariLabs focuses primarily on <strong>UK Gas Safety</strong> and <strong>Fire Risk Assessments (FRA)</strong> — with live working demos for both — and also supports unified estate workflows for <strong>Housing Associations</strong> and <strong>Block Managing Agents</strong>.
+          ScutariLabs focuses primarily on <strong>UK Gas &amp; Heating contractors</strong> and secondarily on <strong>Fire Risk Assessment (FRA) firms</strong> — with live demos for both — plus unified estate workflows for <strong>Housing Associations</strong> and <strong>Block Managing Agents</strong>.
         </p>
+        <div class="cta-row">
+          <a href="/demo" class="btn btn-primary btn-lg">Try the demo &rarr;</a>
+          <a href="#scope" class="btn btn-secondary btn-lg">Book a 20-minute call</a>
+        </div>
         <div class="jump-pills" aria-label="Jump to industry vertical">
           <a class="jump-pill" href="/industries/gas-heating">Gas Safety &amp; Heating</a>
           <a class="jump-pill" href="/industries/fire-risk-assessments">Fire Risk Assessments (FRA)</a>
@@ -35,28 +39,28 @@ def build_industries_hub():
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Active Flagship Workstreams · Live Demos Available</span>
-        <h2>Built for UK gas contractors, fire risk assessors, landlords, and councils.</h2>
+        <h2>Built for Gas Safe registered contractors and UK fire risk assessors.</h2>
       </div>
       <div class="grid-2">
         <div class="card card-featured">
-          <span class="badge badge-green"><span class="badge-dot"></span>Active Workstream · Live Demo</span>
+          <span class="badge badge-green"><span class="badge-dot"></span>Primary Workstream · Live Demo</span>
           <h3 class="mt-12">Gas Safety &amp; Non-Domestic Plant Rooms</h3>
-          <p class="mt-12">Stop chasing engineers on WhatsApp. Manage domestic CP12s, boiler services, unsafe-situation notices (GIUSP), 8-week boiler room audits, commercial CP17/CP42 records, and simple AM/PM dispatch.</p>
+          <p class="mt-12">Built for Gas Safe registered contractors. Stop chasing engineers on WhatsApp — manage domestic CP12s, boiler services, IGEM/G/11 GIUSP notices, 8-week boiler room audits, commercial CP17/CP42 records, and simple AM/PM dispatch.</p>
           <p class="text-muted mt-12">Field Core from £299/mo ex-VAT (90-day pilot, then 30-day rolling · 2 months free &amp; £0 setup on Annual Prepay).</p>
           <div class="cta-row mt-16">
-            <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live Gas Demo &rarr;</a>
+            <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Try the demo &rarr;</a>
             <a href="/industries/gas-heating" class="btn btn-secondary btn-sm">Gas Safety Page</a>
           </div>
           {GAS_DEMO_ACCESS_NOTE}
         </div>
 
-        <div class="card card-featured">
-          <span class="badge badge-green"><span class="badge-dot"></span>Active Workstream · Live Demo</span>
+        <div class="card">
+          <span class="badge badge-blue">Secondary Workstream · Live Demo</span>
           <h3 class="mt-12">Fire Risk Assessments (FRA) &amp; Fire Safety</h3>
-          <p class="mt-12">Complete full written Type 1–4 FRAs (PAS 79 / BSA s.156), communal fire door &amp; compartmentation inspections, before-and-after remedial close-out, and Residential PEEPs/BEEPs tracking.</p>
+          <p class="mt-12">Complete full written Type 1–4 FRAs structured around BS 9792:2025 (housing; superseded PAS 79-2:2020), PAS 79-1:2020 (non-housing), and BSA s.156, plus communal fire door inspections, before-and-after remedial close-out, and Residential PEEPs/BEEPs.</p>
           <p class="text-muted mt-12">Commercial tiers from £299/mo ex-VAT or Multi-Module Estate Suites.</p>
           <div class="cta-row mt-16">
-            <a href="{FRA_DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live FRA Demo &rarr;</a>
+            <a href="{FRA_DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Try the FRA demo &rarr;</a>
             <a href="/industries/fire-risk-assessments" class="btn btn-secondary btn-sm">FRA Page</a>
           </div>
           {FRA_DEMO_ACCESS_NOTE}
@@ -75,7 +79,7 @@ def build_industries_hub():
         <div class="card">
           <span class="badge badge-amber">Awaab&#39;s Law Phase 2</span>
           <h3 class="mt-12">Housing Associations &amp; Social Landlords</h3>
-          <p class="mt-12">Unify Gas Safety, full written FRAs, Awaab&#39;s Law Phase 2 SLA clocks, BSA s.88 Golden Thread exports, and optional ACOP L8 Water / EICR / Asbestos registers.</p>
+          <p class="mt-12">Unify Gas Safety, full written BS 9792:2025 housing FRAs, Awaab&#39;s Law Phase 2 SLA clocks, BSA s.88 Golden Thread exports, and optional ACOP L8 Water / EICR / Asbestos registers.</p>
           <p class="text-muted mt-12">Estate Suites from £10,950 setup + £1,450/month.</p>
           <div class="card-footer"><a href="/industries/housing-associations">Explore Housing Associations &rarr;</a></div>
         </div>
@@ -83,7 +87,7 @@ def build_industries_hub():
         <div class="card">
           <span class="badge badge-blue">BSR 28-Day BAC &amp; PEEPs</span>
           <h3 class="mt-12">BTR, PBSA &amp; Block Managing Agents</h3>
-          <p class="mt-12">Unify s.156 written FRAs, 28-day BSR BAC packs, Residential PEEPs, communal gas &amp; plant rooms, ACOP L8 Water Hygiene, and unlimited freeholder/RMC portals.</p>
+          <p class="mt-12">Unify s.156 written FRAs (BS 9792:2025 housing &amp; PAS 79-1:2020 non-housing), 28-day BSR BAC packs, Residential PEEPs, communal gas &amp; plant rooms, ACOP L8 Water Hygiene, and unlimited freeholder/RMC portals.</p>
           <p class="text-muted mt-12">Estate Suites from £10,950 setup + £1,450/month.</p>
           <div class="card-footer"><a href="/industries/block-management">Explore Block Management &rarr;</a></div>
         </div>
@@ -96,7 +100,7 @@ def build_industries_hub():
 """
     return render_page(
         title="Industries | Gas Safety, FRA & UK Estates | ScutariLabs Studio",
-        description="UK statutory compliance focused on Gas Safety and Fire Risk Assessments (FRA), plus Housing Association and BTR/PBSA Block Management suites.",
+        description="UK statutory compliance built for Gas Safe registered contractors and Fire Risk Assessment firms, plus Housing Association and Block Management suites.",
         canonical_path="/industries",
         body_html=body,
         active_path="/industries",
@@ -114,14 +118,14 @@ def build_gas_heating():
     <div class="container">
       <div class="hero-split">
         <div>
-          <span class="eyebrow">Active Workstream · Gas Safety &amp; Plant Rooms</span>
+          <span class="eyebrow">Primary Workstream · Built for Gas Safe Registered Contractors</span>
           <h1>Stop chasing CP12s on WhatsApp. Run gas compliance cleanly from one portal.</h1>
           <p class="lead">
-            Built for UK domestic and commercial gas contractors, landlords, and local authority heating teams. Manage CP12s, boiler services, unsafe-situation notices (GIUSP), 8-week boiler room audits, and simple AM/PM dispatch — even in basement plant rooms with zero signal.
+            Built for Gas Safe registered domestic and commercial heating contractors, landlords, and local authority gas teams. Manage CP12s, boiler servicing, IGEM/G/11 GIUSP notices, 8-week boiler room audits, and simple AM/PM dispatch — even in basement plant rooms with zero signal.
           </p>
           <div class="cta-row">
-            <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Live Gas Demo &rarr;</a>
-            <a href="#scope" class="btn btn-secondary btn-lg">Scope 4-Week Rollout</a>
+            <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Try the demo &rarr;</a>
+            <a href="#scope" class="btn btn-secondary btn-lg">Book a 20-minute call</a>
           </div>
           {GAS_DEMO_ACCESS_NOTE}
         </div>
@@ -155,7 +159,7 @@ def build_gas_heating():
         <div class="card"><h3>Works in Basements</h3><p>Capture combustion readings, photos, and signatures in zero-signal boiler rooms with automatic sync.</p></div>
         <div class="card"><h3>No Forced Tier Jumps</h3><p>Add extra engineer (+£35/£29/£25) or office (+£25/£25/£20) seats anytime at flat monthly rates.</p></div>
         <div class="card"><h3>Branded Client Portals</h3><p>Share signed links on Field Core, or give landlords and councils unlimited white-label portal access on Commercial Ops+.</p></div>
-        <div class="card"><h3>Always Audit-Ready</h3><p>Every CP12 and GIUSP notice is permanently time-stamped and tamper-evident the moment it&#39;s submitted.</p></div>
+        <div class="card"><h3>Tamper-Evident Records</h3><p>Every CP12 and GIUSP notice is permanently time-stamped and tamper-evident the moment it&#39;s submitted.</p></div>
       </div>
     </div>
   </section>
@@ -175,19 +179,19 @@ def build_gas_heating():
     <div class="container-narrow">
       <div class="section-head"><span class="eyebrow">Gas Safety FAQs</span><h2>Four common operational questions.</h2></div>
       <div class="faq-list">
-        <details class="faq-item"><summary>What does white-glove onboarding &amp; CSV migration include?</summary><div class="faq-body">We import your existing landlord and property asset registers, migrate CP12 renewal dates, configure your branding, and onboard your dispatchers and engineers so you are live inside 7 days. The one-off setup fee (£500 / £1,000 / £2,000) is 100% waived on Annual Prepay.</div></details>
+        <details class="faq-item"><summary>What does white-glove onboarding &amp; CSV migration include?</summary><div class="faq-body">We import your existing landlord and property asset registers, migrate CP12 renewal dates, configure your branding, and onboard your dispatchers and engineers within our 4-week (up to 28 working days) guided rollout. The one-off setup fee (£500 / £1,000 / £2,000) is 100% waived on Annual Prepay.</div></details>
         <details class="faq-item"><summary>Does capture work in basement boiler houses without mobile signal?</summary><div class="faq-body">Yes. Drafts, readings, and photos cache locally on the engineer&#39;s device and synchronise deterministically once connectivity returns.</div></details>
         <details class="faq-item"><summary>Can landlords and letting agents download certificates directly?</summary><div class="faq-body">Yes. Field Core includes per-job cryptographically signed verification links for landlords and clients, while Commercial Ops and Enterprise Fleet include a branded white-label landlord &amp; managing-agent portfolio portal with unlimited read-only access.</div></details>
-        <details class="faq-item"><summary>Does ScutariLabs claim Gas Safe Register endorsement?</summary><div class="faq-body">No. Workflows align with GSIUR 1998 and IGEM/G/11 guidance; legal certification responsibility remains solely with the Gas Safe registered business and engineer.</div></details>
+        <details class="faq-item"><summary>Does ScutariLabs claim Gas Safe Register endorsement?</summary><div class="faq-body">No. ScutariLabs is built for Gas Safe registered contractors and structures workflows around GSIUR 1998 and IGEM/G/11 guidance; legal certification responsibility remains solely with the Gas Safe registered business and engineer.</div></details>
       </div>
     </div>
   </section>
 
-  {render_scoping_form("/industries/gas-heating", default_org="Gas & Commercial Heating Contractor")}
+  {render_scoping_form("/industries/gas-heating")}
 """
     return render_page(
         title="Gas Safety & Commercial Plant Portal | ScutariLabs Studio",
-        description="Offline CP12, IGEM/G/11 GIUSP, 8-week non-domestic plant room audits, and AM/PM dispatch sealed with Ed25519 cryptographic proof.",
+        description="Built for Gas Safe registered contractors: offline CP12, IGEM/G/11 GIUSP, 8-week plant audits, and AM/PM dispatch with tamper-evident records.",
         canonical_path="/industries/gas-heating",
         body_html=body,
         active_path="/industries",
@@ -200,14 +204,14 @@ def build_fra():
     <div class="container">
       <div class="hero-split">
         <div>
-          <span class="eyebrow">Active Workstream · Fire Risk Assessments (FRA)</span>
+          <span class="eyebrow">Secondary Workstream · Fire Risk Assessments (FRA)</span>
           <h1>Clear written FRAs, fire door checks &amp; photo-verified remedial close-out.</h1>
           <p class="lead">
-            Built for UK Fire Risk Assessment practices, landlords, local authorities, and block managers. Capture full written Type 1–4 FRAs (PAS 79 / BSA s.156), fire door inspections, and remedial close-out photos offline — without hours of report formatting back at the office.
+            Built for UK Fire Risk Assessment practices, landlords, local authorities, and block managers. Capture full written Type 1–4 FRAs structured around <strong>BS 9792:2025</strong> for housing premises (which superseded PAS 79-2:2020), <strong>PAS 79-1:2020</strong> for non-housing premises, and Building Safety Act s.156 — offline and without hours of report reformatting.
           </p>
           <div class="cta-row">
-            <a href="{FRA_DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Live FRA Demo &rarr;</a>
-            <a href="#scope" class="btn btn-secondary btn-lg">Scope FRA Deployment</a>
+            <a href="{FRA_DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Try the demo &rarr;</a>
+            <a href="#scope" class="btn btn-secondary btn-lg">Book a 20-minute call</a>
           </div>
           {FRA_DEMO_ACCESS_NOTE}
         </div>
@@ -221,14 +225,16 @@ def build_fra():
       <div class="section-head">
         <span class="eyebrow">Fire Safety Workflow Matrix</span>
         <h2>End-to-end written FRA and remedial governance.</h2>
+        <p>Templates are structured around published UK fire-safety codes of practice; ScutariLabs does not claim formal BSI compliance or accreditation.</p>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Workflow</th><th>Statutory Alignment</th><th>Engine Capability</th></tr>
+            <tr><th>Workflow</th><th>Published Guidance Reference</th><th>Engine Capability</th></tr>
           </thead>
           <tbody>
-            <tr><td class="td-strong">Full Written Type 1–4 FRAs</td><td>BSA s.156 &amp; PAS 79-1/2</td><td>Structured offline capture of hazards, compartmentation photos &amp; signed written reports.</td></tr>
+            <tr><td class="td-strong">Housing Written Type 1–4 FRAs</td><td>BSA s.156 &amp; BS 9792:2025</td><td>Structured offline capture for residential blocks, HMOs &amp; common parts (BS 9792:2025 superseded PAS 79-2:2020).</td></tr>
+            <tr><td class="td-strong">Non-Housing Written FRAs</td><td>RRO 2005 / BSA s.156 &amp; PAS 79-1:2020</td><td>Structured offline capture for commercial, industrial &amp; non-housing premises with signed written reports.</td></tr>
             <tr><td class="td-strong">Fire Door &amp; Compartmentation Audits</td><td>Fire Safety (England) Regs 2022</td><td>Asset-tagged communal &amp; flat-entrance door checks with gap, seal &amp; closer evidence.</td></tr>
             <tr><td class="td-strong">Photographic Remedial Close-Out</td><td>BSR &amp; insurer audit trails</td><td>Priority SLAs (High/Medium/Low) requiring before/after photos before action closure.</td></tr>
             <tr><td class="td-strong">Residential PEEPs &amp; BEEPs</td><td>Residential PEEPs Regs 2025</td><td>PCFRA tracking, Art. 9 resident consent logs, and Fire &amp; Rescue Authority share records.</td></tr>
@@ -238,9 +244,9 @@ def build_fra():
 
       <div class="grid-4 mt-32">
         <div class="card"><h3>Offline in Stairwells</h3><p>Complete full written Type 1–4 surveys and attach hazard photos in concrete cores with zero signal.</p></div>
-        <div class="card"><h3>Always Audit-Ready</h3><p>Assessor reports and remedial close-outs are permanently time-stamped and tamper-evident.</p></div>
+        <div class="card"><h3>Tamper-Evident Proof</h3><p>Assessor reports and remedial close-outs are permanently time-stamped and tamper-evident.</p></div>
         <div class="card"><h3>Client Action Portals</h3><p>Give managing agents, councils, and freeholders clear live visibility of open and closed actions.</p></div>
-        <div class="card"><h3>4-Week Handover</h3><p>Configured around your report template, tested, and live within 4 weeks (up to 28 working days).</p></div>
+        <div class="card"><h3>4-Week Handover</h3><p>Configured around your practice&#39;s housing and non-housing templates within 4 weeks (up to 28 working days).</p></div>
       </div>
     </div>
   </section>
@@ -255,11 +261,11 @@ def build_fra():
         <div class="card">
           <span class="badge badge-blue">FRA Consultancies · Commercial Tiers</span>
           <h3 class="mt-12">£299 / £549 / £1,199 per month · ex-VAT</h3>
-          <p class="mt-12">Field Core (up to 6 staff + 2 office), Commercial Ops (up to 15 + 4 office, white-label client portal), and Enterprise Fleet (up to 35 + 8 office). Save up to £4,398 with 2 months free &amp; £0 setup on Annual Prepay.</p>
+          <p class="mt-12">Field Core (up to 6 staff + 2 office), Commercial Ops (up to 15 + 4 office, white-label client portal), and Enterprise Fleet (up to 35 + 8 office). Save up to £4,398 in Year 1 with 2 months free &amp; £0 setup on Annual Prepay.</p>
           <div class="card-footer"><a href="/pricing#commercial-tiers">View Commercial Tiers &rarr;</a></div>
         </div>
         <div class="card card-featured">
-          <span class="badge badge-green">Estate Duty-Holders · Track B Suites</span>
+          <span class="badge badge-green">Multi-Module Estate Suites</span>
           <h3 class="mt-12">From £10,950 Setup + £1,450/month</h3>
           <p class="mt-12">Unify written s.156 FRAs with Gas Safety, Awaab&#39;s Law Phase 2, 28-day BSR BAC packs, and unlimited free external assessor uploads.</p>
           <div class="card-footer"><a href="/pricing#estate-suites">View Estate Suites &rarr;</a></div>
@@ -273,19 +279,19 @@ def build_fra():
     <div class="container-narrow">
       <div class="section-head"><span class="eyebrow">FRA FAQs</span><h2>Four common fire safety questions.</h2></div>
       <div class="faq-list">
-        <details class="faq-item"><summary>Can templates match our existing PAS 79-1/2 report structure?</summary><div class="faq-body">Yes. During Week 1–3 of your 4-week rollout (up to 28 working days), we align sections, risk matrices, and branded PDF output to your practice&#39;s PAS 79 layout.</div></details>
+        <details class="faq-item"><summary>Can templates support BS 9792:2025 (housing) and PAS 79-1:2020 (non-housing) report structures?</summary><div class="faq-body">Yes. During Weeks 1–3 of your 4-week rollout (up to 28 working days), we align sections, risk matrices, and branded PDF output to your practice&#39;s BS 9792:2025 housing templates and PAS 79-1:2020 non-housing templates. ScutariLabs provides workflow software only and does not claim formal BSI certification or accreditation.</div></details>
         <details class="faq-item"><summary>How do external fire risk assessors upload reports for estate clients?</summary><div class="faq-body">On Estate Suites, third-party FRA assessors upload signed reports and action lists via scoped magic links at £0 licence fee.</div></details>
-        <details class="faq-item"><summary>Can remedial contractors upload before-and-after closure photos?</summary><div class="faq-body">Yes. Actions require photographic close-out and reviewer sign-off before status shifts to closed, locking the full evidence chain with Ed25519.</div></details>
+        <details class="faq-item"><summary>Can remedial contractors upload before-and-after closure photos?</summary><div class="faq-body">Yes. Actions require photographic close-out and reviewer sign-off before status shifts to closed, sealing the evidence chain with Ed25519.</div></details>
         <details class="faq-item"><summary>How is Residential PEEPs personal data protected?</summary><div class="faq-body">PEEPs profiles enforce UK GDPR Article 9 consent timestamps and strict RBAC so general contractors never see resident mobility or health records.</div></details>
       </div>
     </div>
   </section>
 
-  {render_scoping_form("/industries/fire-risk-assessments", default_org="Fire Risk Assessment (FRA) Consultancy")}
+  {render_scoping_form("/industries/fire-risk-assessments")}
 """
     return render_page(
-        title="Fire Risk Assessments (FRA) & s.156 Portal | ScutariLabs Studio",
-        description="Structured BSA s.156 written Type 1–4 Fire Risk Assessments (PAS 79-1/2), fire door audits, photographic remedial close-out, and Residential PEEPs.",
+        title="Fire Risk Assessments (FRA) & BS 9792:2025 Portal | ScutariLabs",
+        description="Structured BSA s.156 written Type 1–4 Fire Risk Assessments (BS 9792:2025 housing & PAS 79-1:2020 non-housing), fire door audits, and remedial close-out.",
         canonical_path="/industries/fire-risk-assessments",
         body_html=body,
         active_path="/industries",
@@ -295,17 +301,18 @@ def build_fra():
 
 def build_housing():
     mockup = """
-      <div class="browser-frame" aria-label="Housing Compliance and Awaab's Law preview">
+      <div class="browser-frame" role="region" aria-label="Sample Housing Compliance and Awaab's Law preview">
         <div class="browser-chrome">
           <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="chrome-url">compliance.yourhousing.org.uk/awaabs-law/case-4418</div>
+          <span class="badge badge-amber">Sample data</span>
           <span class="badge badge-amber"><span class="badge-dot"></span>24h Clock Active</span>
         </div>
         <div class="browser-body">
           <div class="mock-kpi-grid">
-            <div class="mock-kpi"><div class="mock-kpi-val" style="color: var(--status-alert);">14h 22m</div><div class="mock-kpi-lbl">24h Emergency Left</div></div>
-            <div class="mock-kpi"><div class="mock-kpi-val">Day 3 / 10</div><div class="mock-kpi-lbl">Investigation Clock</div></div>
-            <div class="mock-kpi"><div class="mock-kpi-val" style="color: var(--status-verified);">99.8%</div><div class="mock-kpi-lbl">Gas &amp; FRA RAG</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-val mock-kpi-alert">14h 22m</div><div class="mock-kpi-lbl">24h Emergency Left (Sample)</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-val">Day 3 / 10</div><div class="mock-kpi-lbl">Investigation Clock (Sample)</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-val mock-kpi-ok">99.8%</div><div class="mock-kpi-lbl">Gas &amp; FRA RAG (Sample)</div></div>
           </div>
           <div class="mock-row">
             <div><div class="mock-title">Case #4418 · Excess Cold &amp; Heating Failure · 28 Birchwood</div><div class="mock-sub">Vulnerability flag scoped to Housing Compliance role only</div></div>
@@ -315,7 +322,7 @@ def build_housing():
             <div><div class="mock-title">3-Working-Day Written Tenant Summary</div><div class="mock-sub">Timestamped delivery proof sealed with Ed25519</div></div>
             <span class="badge badge-blue">Due 23 Dec</span>
           </div>
-          <div class="seal-bar"><span><strong>BSA s.88 Golden Thread ZIP</strong> · Gas + FRA + Awaab&#39;s Trail</span><span class="mono">Ed25519 Sealed</span></div>
+          <div class="seal-bar"><span><strong>Sample data · BSA s.88 Golden Thread ZIP</strong> · Gas + FRA + Awaab&#39;s Trail</span><span class="mono">Ed25519 Sealed</span></div>
         </div>
       </div>"""
 
@@ -323,14 +330,14 @@ def build_housing():
     <div class="container">
       <div class="hero-split">
         <div>
-          <span class="eyebrow">Core Estate Vertical · Housing Associations</span>
-          <h1>Gas Safety, written FRAs &amp; Awaab&#39;s Law Phase 2 clocks in one isolated suite.</h1>
+          <span class="eyebrow">Estate Vertical · Housing Associations</span>
+          <h1>Gas Safety, written housing FRAs &amp; Awaab&#39;s Law Phase 2 clocks in one isolated suite.</h1>
           <p class="lead">
-            Enforce Awaab&#39;s Law Phase 2 statutory timelines (in force <strong>30 November 2026</strong> — excess cold/heating, fire, and priority hazards) alongside Gas Safety, s.156 FRAs, BSA s.88 Golden Thread exports, and optional ACOP L8 / EICR / Asbestos registers.
+            Enforce Awaab&#39;s Law Phase 2 statutory timelines (in force <strong>30 November 2026</strong> — excess cold/heating, fire, and priority hazards) alongside Gas Safety, s.156 written housing FRAs (BS 9792:2025), BSA s.88 Golden Thread exports, and optional ACOP L8 / EICR / Asbestos registers.
           </p>
           <div class="cta-row">
-            <a href="#scope" class="btn btn-primary btn-lg">Scope Housing Estate Suite</a>
-            <a href="/demo" class="btn btn-secondary btn-lg">Explore Live Gas &amp; FRA Demos &rarr;</a>
+            <a href="/demo" class="btn btn-primary btn-lg">Try the demo &rarr;</a>
+            <a href="#scope" class="btn btn-secondary btn-lg">Book a 20-minute call</a>
           </div>
           {DEMO_SANDBOX_NOTE}
         </div>
@@ -362,7 +369,7 @@ def build_housing():
 
       <div class="grid-3 mt-32">
         <div class="card"><h3>Gas Safety &amp; Plant</h3><p>Domestic CP12s, GIUSP ID/AR notices, and 8-week communal boiler room audits.</p></div>
-        <div class="card"><h3>s.156 Written FRAs</h3><p>PAS 79-1/2 assessments, fire door inspections, and photographic remedial close-out.</p></div>
+        <div class="card"><h3>s.156 Written FRAs</h3><p>BS 9792:2025 housing assessments, fire door inspections, and photographic remedial close-out.</p></div>
         <div class="card"><h3>L8, EICR &amp; Asbestos</h3><p>Optional ACOP L8 water hygiene, EICR, and CAR 2012 asbestos register tracking.</p></div>
       </div>
     </div>
@@ -372,7 +379,7 @@ def build_housing():
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Housing Pricing (GBP)</span>
-        <h2>Start with a Gas/FRA DLO band or deploy a unified Estate Suite.</h2>
+        <h2>Start with a Gas/FRA DLO tier or deploy a unified Estate Suite.</h2>
       </div>
       <div class="table-wrap">
         <table>
@@ -380,7 +387,7 @@ def build_housing():
           <tbody>
             <tr><td class="td-strong">Field Core / Commercial Ops / Enterprise Fleet</td><td>Up to 6 / 15 / 35 engineers + 2 / 4 / 8 office seats</td><td class="td-strong">£500–£2,000 (£0 on Annual)</td><td>£299–£1,199/month</td><td>£2,990–£11,990/yr (Annual Prepay)</td></tr>
             <tr><td class="td-strong">Estate Standard</td><td>Up to 1,000 units · 2–3 unified modules</td><td class="td-strong">£10,950 (40/40/20)</td><td>£1,450/month</td><td class="td-strong">£63,150 (3-Yr)</td></tr>
-            <tr class="tr-highlight"><td class="td-strong">Estate Portfolio</td><td>1,001–5,000 units · Full stack + two-way HMS sync</td><td class="td-strong">£14,500 (40/40/20)</td><td>£1,895/month</td><td class="td-strong">£82,720 (3-Yr)</td></tr>
+            <tr class="tr-highlight"><td class="td-strong">Estate Portfolio</td><td>1,001–5,000 units · Full stack + HMS sync on request</td><td class="td-strong">£14,500 (40/40/20)</td><td>£1,895/month</td><td class="td-strong">£82,720 (3-Yr)</td></tr>
             <tr><td class="td-strong">Enterprise Custom</td><td>5,000+ units · Entra ID SSO &amp; UK AWS/Azure option</td><td>Scoped</td><td>Scoped</td><td>Scoped</td></tr>
           </tbody>
         </table>
@@ -395,17 +402,17 @@ def build_housing():
       <div class="faq-list">
         <details class="faq-item"><summary>Do external contractors pay licence fees to upload certificates?</summary><div class="faq-body">No. Estate Standard and Estate Portfolio include unlimited free subcontractor upload portals via scoped magic links.</div></details>
         <details class="faq-item"><summary>How are tenant vulnerability flags protected under UK GDPR?</summary><div class="faq-body">Vulnerability flags stay restricted to authorised housing officers while field contractors view only technical job instructions.</div></details>
-        <details class="faq-item"><summary>Can we integrate with our Housing Management System (HMS)?</summary><div class="faq-body">Yes. Estate Portfolio includes two-way HMS/CAFM/ERP webhook and API sync.</div></details>
+        <details class="faq-item"><summary>Can we integrate with our Housing Management System (HMS)?</summary><div class="faq-body">Yes. Estate Portfolio supports two-way HMS/CAFM/ERP webhook and API sync configured during onboarding or on request.</div></details>
         <details class="faq-item"><summary>How long does deployment take?</summary><div class="faq-body">Standard rollouts complete within 4 weeks (up to 28 working days), including CSV asset intake, offline QA, and staff onboarding.</div></details>
       </div>
     </div>
   </section>
 
-  {render_scoping_form("/industries/housing-associations", default_org="Housing Association / Social Landlord")}
+  {render_scoping_form("/industries/housing-associations")}
 """
     return render_page(
         title="Housing Associations & Awaab's Law Phase 2 | ScutariLabs Studio",
-        description="Unified Gas Safety, s.156 Fire Risk Assessments, Awaab's Law Phase 2 SLA clocks, and BSA s.88 Golden Thread exports for UK Housing Associations.",
+        description="Unified Gas Safety, BS 9792:2025 housing FRAs, Awaab's Law Phase 2 SLA clocks, and BSA s.88 Golden Thread exports for UK Housing Associations.",
         canonical_path="/industries/housing-associations",
         body_html=body,
         active_path="/industries",
@@ -415,27 +422,28 @@ def build_housing():
 
 def build_block_management():
     mockup = """
-      <div class="browser-frame" aria-label="BTR and Block Management Golden Thread preview">
+      <div class="browser-frame" role="region" aria-label="Sample BTR and Block Management Golden Thread preview">
         <div class="browser-chrome">
           <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="chrome-url">blocks.youragent.co.uk/bsr/golden-thread</div>
+          <span class="badge badge-amber">Sample data</span>
           <span class="badge badge-green"><span class="badge-dot"></span>28-Day BAC Ready</span>
         </div>
         <div class="browser-body">
           <div class="mock-kpi-grid">
-            <div class="mock-kpi"><div class="mock-kpi-val" style="color: var(--status-verified);">Ready</div><div class="mock-kpi-lbl">28-Day BAC Pack</div></div>
-            <div class="mock-kpi"><div class="mock-kpi-val">38 Active</div><div class="mock-kpi-lbl">PEEPs Consent Logged</div></div>
-            <div class="mock-kpi"><div class="mock-kpi-val">100%</div><div class="mock-kpi-lbl">s.156 FRAs In-Date</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-val mock-kpi-ok">Ready</div><div class="mock-kpi-lbl">28-Day BAC Pack (Sample)</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-val">38 Active</div><div class="mock-kpi-lbl">PEEPs Logged (Sample)</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-val">100%</div><div class="mock-kpi-lbl">s.156 FRAs In-Date (Sample)</div></div>
           </div>
           <div class="mock-row">
-            <div><div class="mock-title">Meridian Tower (HRB) · BSR Safety Case &amp; BAC Pack</div><div class="mock-sub">s.156 FRA, fire doors &amp; Mandatory Occurrence register synced</div></div>
+            <div><div class="mock-title">Meridian Tower (HRB) · BSR Safety Case &amp; BAC Pack</div><div class="mock-sub">BS 9792:2025 FRA, fire doors &amp; Mandatory Occurrence register synced</div></div>
             <span class="badge badge-green">ZIP Ready</span>
           </div>
           <div class="mock-row mock-row-subtle">
             <div><div class="mock-title">Communal Boiler Plant &amp; ACOP L8 Water Hygiene</div><div class="mock-sub">8-week plant audit &amp; sentinel temperatures signed offline</div></div>
             <span class="badge badge-blue">Verified</span>
           </div>
-          <div class="seal-bar"><span><strong>Freeholder / RMC Portals:</strong> Unlimited Free Access</span><span class="mono">Ed25519 Verified</span></div>
+          <div class="seal-bar"><span><strong>Sample data · Freeholder / RMC Portals:</strong> Unlimited Free Access</span><span class="mono">Ed25519 Verified</span></div>
         </div>
       </div>"""
 
@@ -443,14 +451,14 @@ def build_block_management():
     <div class="container">
       <div class="hero-split">
         <div>
-          <span class="eyebrow">Core Estate Vertical · BTR, PBSA &amp; Block Management</span>
+          <span class="eyebrow">Estate Vertical · BTR, PBSA &amp; Block Management</span>
           <h1>s.156 FRAs, 28-day BSR BAC packs &amp; Residential PEEPs in one clean archive.</h1>
           <p class="lead">
-            Unify written Fire Risk Assessments, 28-day Building Assessment Certificate packs, Residential PEEPs (in force <strong>6 April 2026</strong>), communal gas &amp; plant rooms, and ACOP L8 water hygiene — with unlimited freeholder and RMC portals.
+            Unify written Fire Risk Assessments (BS 9792:2025 for housing &amp; PAS 79-1:2020 for non-housing areas), 28-day Building Assessment Certificate packs, Residential PEEPs (in force <strong>6 April 2026</strong>), communal gas &amp; plant rooms, and ACOP L8 water hygiene — with unlimited freeholder and RMC portals.
           </p>
           <div class="cta-row">
-            <a href="#scope" class="btn btn-primary btn-lg">Scope Block Portfolio Suite</a>
-            <a href="/demo" class="btn btn-secondary btn-lg">Explore Live Gas &amp; FRA Demos &rarr;</a>
+            <a href="/demo" class="btn btn-primary btn-lg">Try the demo &rarr;</a>
+            <a href="#scope" class="btn btn-secondary btn-lg">Book a 20-minute call</a>
           </div>
           {DEMO_SANDBOX_NOTE}
         </div>
@@ -463,7 +471,7 @@ def build_block_management():
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Block Compliance Matrix</span>
-        <h2>Five residential block duties unified on a single-tenant database.</h2>
+        <h2>Five residential block duties unified on an isolated UK database.</h2>
       </div>
       <div class="table-wrap">
         <table>
@@ -471,7 +479,7 @@ def build_block_management():
             <tr><th>Statutory Stream</th><th>UK Guidance</th><th>Platform Output</th></tr>
           </thead>
           <tbody>
-            <tr><td class="td-strong">s.156 Full Written FRAs</td><td>Fire Safety Order 2005 / PAS 79</td><td>Written Type 1–4 FRAs, fire door checks &amp; photographic remedial close-out.</td></tr>
+            <tr><td class="td-strong">s.156 Full Written FRAs</td><td>Fire Safety Order 2005 / BS 9792:2025 &amp; PAS 79-1:2020</td><td>Written Type 1–4 FRAs, fire door checks &amp; photographic remedial close-out.</td></tr>
             <tr><td class="td-strong">28-Day BSR BAC Packs</td><td>Building Safety Act 2022</td><td>Continuous safety-case readiness &amp; one-click Ed25519 submission ZIP.</td></tr>
             <tr><td class="td-strong">Residential PEEPs &amp; BEEPs</td><td>Residential PEEPs Regs 2025</td><td>PCFRA tracking, Art. 9 resident consent logs &amp; FRA sharing records.</td></tr>
             <tr><td class="td-strong">Communal Gas &amp; Plant</td><td>IGEM/UP/10 &amp; CP17</td><td>8-week plant audits, boiler certificates &amp; offline basement capture.</td></tr>
@@ -521,11 +529,11 @@ def build_block_management():
     </div>
   </section>
 
-  {render_scoping_form("/industries/block-management", default_org="BTR / PBSA / Block Managing Agent")}
+  {render_scoping_form("/industries/block-management")}
 """
     return render_page(
         title="BTR, PBSA & Block Management | ScutariLabs Studio",
-        description="Unified s.156 written FRAs, 28-day BSR BAC packs, Residential PEEPs, communal plant rooms, and ACOP L8 water hygiene for UK block managing agents.",
+        description="Unified BS 9792:2025 housing FRAs, 28-day BSR BAC packs, Residential PEEPs, communal plant rooms, and ACOP L8 water hygiene for UK block managers.",
         canonical_path="/industries/block-management",
         body_html=body,
         active_path="/industries",

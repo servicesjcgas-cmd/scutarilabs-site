@@ -24,7 +24,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/main.css?v=cceae455">
+  <link rel="stylesheet" href="/css/main.css?v=1bdc75ed">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,6 +34,10 @@
   "url": "https://scutarilabs.com/",
   "identifier": "17615840",
   "email": "security@scutarilabs.com",
+  "founder": {
+    "@type": "Person",
+    "name": "Stefan Carrington"
+  },
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "128 City Road",
@@ -62,6 +66,7 @@
 </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a href="/" class="brand-group" aria-label="ScutariLabs Studio home">
@@ -81,27 +86,31 @@
       </nav>
 
       <div class="header-actions">
-        <a href="/pricing#scope" class="btn btn-primary btn-sm btn-header-cta">Book Scoping Call</a>
-        <button class="mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" data-mobile-toggle>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <a href="/pricing#scope" class="btn btn-secondary btn-sm btn-header-cta">Book a 20-minute call</a>
+        <a href="/demo" class="btn btn-primary btn-sm btn-header-cta">Try the demo</a>
+        <button class="mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" data-mobile-toggle>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
         </button>
       </div>
     </div>
-    <div class="mobile-drawer" data-mobile-drawer>
+    <div class="mobile-drawer" id="mobile-nav-drawer" data-mobile-drawer hidden>
       <ul>
         <li><a class="mobile-nav-link" href="/engine">Compliance Engine</a></li><li><a class="mobile-nav-link" href="/industries">Industries</a></li><li><a class="mobile-nav-link" href="/demo">Live Demos</a></li><li><a class="mobile-nav-link" href="/security">Security</a></li><li><a class="mobile-nav-link" href="/pricing">Pricing</a></li>
       </ul>
-      <a href="/pricing#scope" class="btn btn-primary btn-block">Book Scoping Call</a>
+      <div class="mobile-drawer-actions">
+        <a href="/demo" class="btn btn-primary btn-block">Try the demo</a>
+        <a href="/pricing#scope" class="btn btn-secondary btn-block">Book a 20-minute call</a>
+      </div>
     </div>
   </header>
-  <main>
+  <main id="main-content">
   <section class="section">
     <div class="container-narrow prose">
       <span class="eyebrow">Legal Agreement · England &amp; Wales</span>
       <h1>Terms of Service</h1>
-      <p class="text-muted mt-12">Effective Date: 21 December 2026 · ScutariLabs Ltd (Company No. 17615840), 128 City Road, London, EC1V 2NX, United Kingdom</p>
+      <p class="text-muted mt-12">Effective Date: 25 December 2026 · ScutariLabs Ltd (Company No. 17615840), 128 City Road, London, EC1V 2NX, United Kingdom</p>
 
       <h2>1. B2B Scope &amp; Consumer Mobile App Carve-Out</h2>
       <p><strong>1.1 Business-to-Business Software:</strong> The ScutariLabs Studio Compliance Engine, white-label portals, estate suites, evaluation sandboxes, and commercial SDK licences (collectively, the <strong>&ldquo;B2B Services&rdquo;</strong>) are supplied strictly on a business-to-business basis to commercial organisations, contractors, housing providers, managing agents, and statutory duty-holders (<strong>&ldquo;Client&rdquo;</strong>). By commissioning or accessing the B2B Services, you warrant that you are acting wholly or mainly in the course of a trade, business, craft, or profession.</p>
@@ -109,7 +118,7 @@
 
       <h2>2. No Legal, Regulatory, or Safety Advice</h2>
       <p><strong>2.1 Workflow Software Only:</strong> ScutariLabs Ltd provides digital workflow, dispatch, and recordkeeping software only. We do not provide legal, gas-safety, fire-safety, structural, building-safety, or water-hygiene advice, nor do we inspect physical premises or certify installations.</p>
-      <p><strong>2.2 No Statutory Compliance Guarantee:</strong> Although templates are structured around published UK statutory guidance — including the Gas Safety (Installation and Use) Regulations 1998, IGEM/G/11 (GIUSP), the Building Safety Act 2022, Article 9 / Section 156 of the Regulatory Reform (Fire Safety) Order 2005, PAS 79-1/2, Awaab&#39;s Law Phase 2, Residential PEEPs Regulations 2025, and HSE ACOP L8 — ScutariLabs Ltd does not warrant or guarantee statutory compliance, regulatory pass outcomes, or endorsement by the Building Safety Regulator (BSR), Regulator of Social Housing (RSH), Health and Safety Executive (HSE), or Gas Safe Register. All legal and statutory duty-holder obligations remain <strong>solely and exclusively</strong> with the Client and its competent persons.</p>
+      <p><strong>2.2 No Statutory Compliance Guarantee:</strong> Although templates are structured around published UK statutory guidance — including the Gas Safety (Installation and Use) Regulations 1998, IGEM/G/11 (GIUSP), the Building Safety Act 2022, Article 9 / Section 156 of the Regulatory Reform (Fire Safety) Order 2005, BS 9792:2025 (housing), PAS 79-1:2020 (non-housing), Awaab&#39;s Law Phase 2, Residential PEEPs Regulations 2025, and HSE ACOP L8 — ScutariLabs Ltd does not warrant or guarantee statutory compliance, regulatory pass outcomes, or endorsement by the Building Safety Regulator (BSR), Regulator of Social Housing (RSH), Health and Safety Executive (HSE), British Standards Institution (BSI), or Gas Safe Register. All legal and statutory duty-holder obligations remain <strong>solely and exclusively</strong> with the Client and its competent persons.</p>
 
       <h2>3. Ed25519 Cryptographic Signing &amp; Audit Trail Boundaries</h2>
       <p><strong>3.1 Integrity From Submission Onward:</strong> Ed25519 digital signatures and SHA-256 verification manifests cryptographically attest only that a digital record, attachment digest, or generated PDF has not been altered <em>after</em> the timestamp of record submission and sealing within the platform.</p>
@@ -119,7 +128,7 @@
       <p><strong>4.1 Mandatory Uncapped Carve-Outs:</strong> Nothing in these Terms excludes or limits either party&#39;s liability for: (a) death or personal injury caused by negligence; (b) fraud or fraudulent misrepresentation; or (c) any other liability that cannot lawfully be excluded or limited under the laws of England and Wales (including under the Unfair Contract Terms Act 1977).</p>
       <p><strong>4.2 Excluded Losses:</strong> Subject to Clause 4.1, ScutariLabs Ltd shall not be liable in contract, tort (including negligence), breach of statutory duty, misrepresentation, or otherwise for any indirect, special, or consequential loss or damage, nor for any of the following (whether direct or indirect): loss of profit, revenue, business, contracts, anticipated savings, or goodwill; business interruption; or <strong>any regulatory fines, civil penalties, improvement or prohibition notices, enforcement costs, Housing Ombudsman determinations or awards, tenant disrepair claims, insurer declinatures, or third-party damages</strong> arising from Client statutory non-compliance, missed deadlines, or user/contractor input errors.</p>
       <p><strong>4.3 Aggregate B2B Liability Cap:</strong> Subject to Clauses 4.1 and 4.2, ScutariLabs Ltd&#39;s total aggregate liability to the Client for all claims arising under or in connection with the B2B Services in contract, tort (including negligence), breach of statutory duty, or otherwise shall not exceed <strong>100% of the total fees actually paid by the Client to ScutariLabs Ltd in the twelve (12) months immediately preceding the event giving rise to the claim</strong>.</p>
-      <p><strong>4.4 Free &amp; Demonstration Sandbox Environments:</strong> Demonstration sandboxes (including <code>demo-gas.scutarilabs.workers.dev</code> and <code>demo-fra.scutarilabs.workers.dev</code>, whether public or credential-gated) are provided strictly <em>&ldquo;as is&rdquo;</em> with no warranty of availability or fitness. To the fullest extent permitted by law, ScutariLabs Ltd&#39;s total liability for any free or sandbox environment is capped at <strong>£0</strong> (or, where a nominal cap is required for enforceability under English law, <strong>£100</strong>). Users are strictly prohibited from entering real personal, tenant, or confidential live operational data into demonstration sandboxes.</p>
+      <p><strong>4.4 Free &amp; Demonstration Sandbox Environments:</strong> Demonstration sandboxes (including <code>demo-gas.scutarilabs.workers.dev</code> and <code>demo-fra.scutarilabs.workers.dev</code>) are provided strictly <em>&ldquo;as is&rdquo;</em> with no warranty of availability or fitness. To the fullest extent permitted by law, ScutariLabs Ltd&#39;s total liability for any free or sandbox environment is capped at <strong>£0</strong> (or, where a nominal cap is required for enforceability under English law, <strong>£100</strong>). Users are strictly prohibited from entering real personal, tenant, or confidential live operational data into demonstration sandboxes.</p>
 
       <h2>5. Client Warranties &amp; Indemnity</h2>
       <p><strong>5.1 Client Warranties:</strong> The Client warrants that it holds all necessary lawful authority, UK GDPR lawful bases, and explicit consents (including UK GDPR Article 9 consent for Residential PEEPs and household vulnerability flags) for all data uploaded to the platform, that its engineers and assessors hold valid statutory registrations, and that it properly administers role-based access control (RBAC) for staff and subcontractors.</p>
@@ -154,7 +163,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4>Platform</h4>
+          <p class="footer-heading">Platform</p>
           <ul>
             <li><a href="/engine">Compliance Engine</a></li>
             <li><a href="/demo">Live Demos (Gas &amp; FRA)</a></li>
@@ -163,7 +172,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Industries</h4>
+          <p class="footer-heading">Industries</p>
           <ul>
             <li><a href="/industries/gas-heating">Gas Safety &amp; Heating</a></li>
             <li><a href="/industries/fire-risk-assessments">Fire Risk Assessments (FRA)</a></li>
@@ -172,29 +181,27 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>R&amp;D &amp; Resources</h4>
+          <p class="footer-heading">R&amp;D &amp; Resources</p>
           <ul>
             <li><a href="/labs">Labs</a></li>
             <li><a href="/blog">Engineering Blog</a></li>
-            <li><a href="/labs#apps">Travel Safe AI</a></li>
-            <li><a href="/labs#apps">RoomClear</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Company &amp; Legal</h4>
+          <p class="footer-heading">Company &amp; Legal</p>
           <ul>
             <li><a href="/privacy">Privacy Policy</a></li>
             <li><a href="/terms">Terms of Service</a></li>
-            <li><a href="/support">App Support &amp; Policies</a></li>
+            <li><a href="/support">Support &amp; Policies</a></li>
             <li><a href="mailto:security@scutarilabs.com">Security Disclosure (security@scutarilabs.com)</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-legal">
-        © 2026 ScutariLabs Ltd. Registered in England &amp; Wales (Company No. 17615840), 128 City Road, London, EC1V 2NX. ScutariLabs aligns compliance workflows with published UK statutory guidance and does not claim official BSR, RSH, HSE, or Gas Safe Register endorsement.
+        © 2026 ScutariLabs Ltd. Registered in England &amp; Wales (Company No. 17615840), 128 City Road, London, EC1V 2NX. Built for Gas Safe registered contractors and UK fire risk assessors. ScutariLabs aligns compliance workflows with published UK statutory guidance and does not claim official BSR, RSH, HSE, BSI, or Gas Safe Register endorsement.
       </div>
     </div>
   </footer>
-  <script src="/js/app.js?v=f9a77ead" defer></script>
+  <script src="/js/app.js?v=0fb7b2ed" defer></script>
 </body>
 </html>

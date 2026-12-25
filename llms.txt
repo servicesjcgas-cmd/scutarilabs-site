@@ -2,11 +2,12 @@
 
 > ScutariLabs Ltd (UK Companies House No. 17615840, 128 City Road, London, EC1V 2NX). Offline field capture and cryptographically signed records for UK Gas Safety, Fire Risk Assessments (FRA), and statutory estate compliance.
 
-## Flagship Platform & Live Sandbox
+## Flagship Platform & Live Demos
 - [Homepage](https://scutarilabs.com/): ScutariLabs Studio | Compliance. Verified.
-- [Live Gas & Plant Room Sandbox](https://demo-gas.scutarilabs.workers.dev): Interactive sandbox — use sample data only.
-- [Compliance Engine Architecture](https://scutarilabs.com/engine): Offline capture, AM/PM dispatch, Ed25519 cryptographic signing, and UK-hosted isolated PostgreSQL tenancy (with optional dedicated single-tenant Enterprise hosting).
-- [Guided Live Demo](https://scutarilabs.com/demo): 60-second sandbox walkthrough.
+- [Live Gas & Plant Room Demo](https://demo-gas.scutarilabs.workers.dev): Password-protected live sandbox — email admin@scutarilabs.com to request test login details (sample data only).
+- [Live Fire Risk Assessment (FRA) Demo](https://demo-fra.scutarilabs.workers.dev/): Password-protected live sandbox — email admin@scutarilabs.com to request test login details (sample data only).
+- [Compliance Engine](https://scutarilabs.com/engine): Offline site capture, AM/PM dispatch, tamper-evident records, and branded UK-hosted portals for Gas Safety and FRA.
+- [Guided Live Demos](https://scutarilabs.com/demo): Walkthroughs and test login request for both Gas Safety and FRA portals.
 
 ## Focused UK Statutory Verticals
 - [Industries Hub](https://scutarilabs.com/industries): Overview of Gas Safety, Fire Risk Assessments, Housing Associations, and Block Management.

@@ -24,7 +24,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/main.css?v=ab6850c1">
+  <link rel="stylesheet" href="/css/main.css?v=cceae455">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,7 +76,7 @@
 
       <nav class="nav-desktop" aria-label="Primary navigation">
         <ul class="nav-list">
-          <li><a href="/engine">Compliance Engine</a></li><li><a href="/industries" aria-current="page">Industries</a></li><li><a href="/demo">Live Demo</a></li><li><a href="/security">Security</a></li><li><a href="/pricing">Pricing</a></li>
+          <li><a href="/engine">Compliance Engine</a></li><li><a href="/industries" aria-current="page">Industries</a></li><li><a href="/demo">Live Demos</a></li><li><a href="/security">Security</a></li><li><a href="/pricing">Pricing</a></li>
         </ul>
       </nav>
 
@@ -91,7 +91,7 @@
     </div>
     <div class="mobile-drawer" data-mobile-drawer>
       <ul>
-        <li><a class="mobile-nav-link" href="/engine">Compliance Engine</a></li><li><a class="mobile-nav-link" href="/industries" aria-current="page">Industries</a></li><li><a class="mobile-nav-link" href="/demo">Live Demo</a></li><li><a class="mobile-nav-link" href="/security">Security</a></li><li><a class="mobile-nav-link" href="/pricing">Pricing</a></li>
+        <li><a class="mobile-nav-link" href="/engine">Compliance Engine</a></li><li><a class="mobile-nav-link" href="/industries" aria-current="page">Industries</a></li><li><a class="mobile-nav-link" href="/demo">Live Demos</a></li><li><a class="mobile-nav-link" href="/security">Security</a></li><li><a class="mobile-nav-link" href="/pricing">Pricing</a></li>
       </ul>
       <a href="#scope" class="btn btn-primary btn-block">Book Scoping Call</a>
     </div>
@@ -101,39 +101,68 @@
     <div class="container">
       <div class="hero-split">
         <div>
-          <span class="eyebrow">Flagship Workstream · Fire Risk Assessments (FRA)</span>
-          <h1>Structured s.156 written FRAs, fire doors &amp; photographic remedial close-out.</h1>
+          <span class="eyebrow">Active Workstream · Fire Risk Assessments (FRA)</span>
+          <h1>Clear written FRAs, fire door checks &amp; photo-verified remedial close-out.</h1>
           <p class="lead">
-            Built for UK Fire Risk Assessment consultancies and statutory estate duty-holders. Capture Type 1–4 FRAs (PAS 79-1/2), communal fire door audits, and Residential PEEPs offline — sealed with Ed25519 proof.
+            Built for UK Fire Risk Assessment practices, landlords, local authorities, and block managers. Capture full written Type 1–4 FRAs (PAS 79 / BSA s.156), fire door inspections, and remedial close-out photos offline — without hours of report formatting back at the office.
           </p>
           <div class="cta-row">
-            <a href="#scope" class="btn btn-primary btn-lg">Scope FRA Deployment</a>
-            <a href="https://demo-gas.scutarilabs.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">Inspect Live Engine Demo &rarr;</a>
+            <a href="https://demo-fra.scutarilabs.workers.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Live FRA Demo &rarr;</a>
+            <a href="#scope" class="btn btn-secondary btn-lg">Scope FRA Deployment</a>
           </div>
-          <p class="demo-note">Interactive sandbox — use sample data only.</p>
+          <p class="demo-access-note">Want to test the live FRA portal? <a href="mailto:admin@scutarilabs.com?subject=Demo%20Login%20Request%20%E2%80%93%20FRA%20Compliance%20Engine&body=Hi%20ScutariLabs%20team%2C%0A%0APlease%20send%20test%20login%20details%20for%20the%20live%20Fire%20Risk%20Assessment%20(FRA)%20demo%20portal.%0A%0AName%3A%20%0ACompany%3A%20">Email us to request demo login details &rarr;</a> <span class="text-muted">(Sample data only.)</span></p>
         </div>
         
-      <div class="browser-frame" aria-label="Fire Risk Assessment Portal preview">
+      <div class="browser-frame" aria-label="Live Fire Risk Assessment Portal preview">
         <div class="browser-chrome">
           <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="chrome-url">portal.yourpractice.co.uk/fra/type-1-4</div>
-          <span class="badge badge-green"><span class="badge-dot"></span>s.156 Signed</span>
+          <div class="chrome-url">portal.yourcompany.co.uk/fire-risk-assessments</div>
+          <span class="badge badge-green"><span class="badge-dot"></span>s.156 Audit-Ready</span>
         </div>
         <div class="browser-body">
           <div class="mock-kpi-grid">
-            <div class="mock-kpi"><div class="mock-kpi-val">Type 1–4</div><div class="mock-kpi-lbl">PAS 79-1/2 Structured</div></div>
-            <div class="mock-kpi"><div class="mock-kpi-val" style="color: var(--status-alert);">4 High</div><div class="mock-kpi-lbl">Remedials Open</div></div>
-            <div class="mock-kpi"><div class="mock-kpi-val" style="color: var(--status-verified);">100%</div><div class="mock-kpi-lbl">Fire Doors Audited</div></div>
+            <div class="mock-kpi">
+              <div class="mock-kpi-val">Type 1–4</div>
+              <div class="mock-kpi-lbl">Written FRAs</div>
+            </div>
+            <div class="mock-kpi">
+              <div class="mock-kpi-val" style="color: var(--status-alert);">4 High</div>
+              <div class="mock-kpi-lbl">Remedials Open</div>
+            </div>
+            <div class="mock-kpi">
+              <div class="mock-kpi-val" style="color: var(--status-verified);">100%</div>
+              <div class="mock-kpi-lbl">Fire Doors Checked</div>
+            </div>
           </div>
+
           <div class="mock-row">
-            <div><div class="mock-title">Full Written FRA (BSA s.156) · Meridian House</div><div class="mock-sub">Compartmentation &amp; riser photos locked offline · Assessor signed</div></div>
+            <div>
+              <div class="mock-title">Written Fire Risk Assessment · Meridian House</div>
+              <div class="mock-sub">Photos &amp; compartmentation notes saved offline · Assessor signed</div>
+            </div>
             <span class="badge badge-green">Signed PDF</span>
           </div>
+
           <div class="mock-row mock-row-subtle">
-            <div><div class="mock-title">FD30S Communal Fire Door Remedial · Floor 4 Lobby</div><div class="mock-sub">Intumescent strip replaced · Before/after photo close-out</div></div>
+            <div>
+              <div class="mock-title">Communal Fire Door Remedial · Floor 4 Lobby</div>
+              <div class="mock-sub">Intumescent strip replaced · Before &amp; after photos approved</div>
+            </div>
             <span class="badge badge-blue">Closed</span>
           </div>
-          <div class="seal-bar"><span><strong>Residential PEEPs &amp; BEEPs Linked</strong> · Art. 9 Consent Logged</span><span class="mono">Ed25519 Sealed</span></div>
+
+          <div class="mock-row">
+            <div>
+              <div class="mock-title">High-Priority Action Follow-Up · East Stairwell</div>
+              <div class="mock-sub">Assigned to contractor · Photo evidence due in 5 days</div>
+            </div>
+            <span class="badge badge-amber">In Progress</span>
+          </div>
+
+          <div class="seal-bar">
+            <span><strong>Audit-Ready Proof:</strong> Before/After Photo Close-Out</span>
+            <span class="mono">Verified Record</span>
+          </div>
         </div>
       </div>
       </div>
@@ -161,10 +190,10 @@
       </div>
 
       <div class="grid-4 mt-32">
-        <div class="card"><h3>Offline Risers &amp; Cores</h3><p>Complete full written Type 1–4 surveys in stairwells and basements with zero signal.</p></div>
-        <div class="card"><h3>Immutable Sign-Off</h3><p>Lock assessor reports and remedial close-outs with SHA-256 + Ed25519 manifests.</p></div>
-        <div class="card"><h3>Client Action Portals</h3><p>Give managing agents and freeholders unlimited free read-only action dashboards.</p></div>
-        <div class="card"><h3>4-Week Handover</h3><p>Configured, QA-tested, and live within 4 weeks (up to 28 working days).</p></div>
+        <div class="card"><h3>Offline in Stairwells</h3><p>Complete full written Type 1–4 surveys and attach hazard photos in concrete cores with zero signal.</p></div>
+        <div class="card"><h3>Always Audit-Ready</h3><p>Assessor reports and remedial close-outs are permanently time-stamped and tamper-evident.</p></div>
+        <div class="card"><h3>Client Action Portals</h3><p>Give managing agents, councils, and freeholders clear live visibility of open and closed actions.</p></div>
+        <div class="card"><h3>4-Week Handover</h3><p>Configured around your report template, tested, and live within 4 weeks (up to 28 working days).</p></div>
       </div>
     </div>
   </section>
@@ -210,7 +239,7 @@
       <div class="section-head">
         <span class="eyebrow">Scoping &amp; Rollout</span>
         <h2>Book a Scoping Call</h2>
-        <p>Share your statutory workflows and team or estate scale. We reply within 1 UK business day with an architecture outline and rollout plan.</p>
+        <p>Tell us about your team, properties, and current paperwork headaches. We reply within 1 UK business day with a clear rollout plan.</p>
       </div>
       <div class="form-card">
         <form data-scutari-form data-ajax-endpoint="https://formsubmit.co/ajax/admin@scutarilabs.com" action="https://formsubmit.co/admin@scutarilabs.com" method="POST">
@@ -234,7 +263,7 @@
             <div class="form-field">
               <label class="form-label" for="scope-org">Organisation type</label>
               <select class="form-select" id="scope-org" name="organisation_type" required>
-                <option value="Gas & Commercial Heating Contractor">Gas & Commercial Heating Contractor</option><option value="Fire Risk Assessment (FRA) Consultancy" selected>Fire Risk Assessment (FRA) Consultancy</option><option value="Housing Association / Social Landlord">Housing Association / Social Landlord</option><option value="BTR / PBSA / Block Managing Agent">BTR / PBSA / Block Managing Agent</option><option value="In-House DLO / Regulated Estate">In-House DLO / Regulated Estate</option>
+                <option value="Gas & Commercial Heating Contractor">Gas & Commercial Heating Contractor</option><option value="Fire Risk Assessment (FRA) Consultancy" selected>Fire Risk Assessment (FRA) Consultancy</option><option value="Housing Association / Social Landlord">Housing Association / Social Landlord</option><option value="BTR / PBSA / Block Managing Agent">BTR / PBSA / Block Managing Agent</option><option value="Local Authority / Regulated Estate">Local Authority / Regulated Estate</option>
               </select>
             </div>
             <div class="form-field">
@@ -259,7 +288,7 @@
             </div>
             <div class="form-field form-field-full">
               <label class="form-label" for="scope-notes">Scope &amp; rollout timeline</label>
-              <textarea class="form-textarea" id="scope-notes" name="bottleneck" required placeholder="Briefly describe your site or unit count, current workflow bottlenecks, and target go-live window."></textarea>
+              <textarea class="form-textarea" id="scope-notes" name="bottleneck" required placeholder="Briefly describe your number of engineers or properties, current admin bottlenecks, and ideal go-live window."></textarea>
             </div>
           </div>
 
@@ -281,7 +310,7 @@
           <h4>Platform</h4>
           <ul>
             <li><a href="/engine">Compliance Engine</a></li>
-            <li><a href="/demo">Live Gas Demo</a></li>
+            <li><a href="/demo">Live Demos (Gas &amp; FRA)</a></li>
             <li><a href="/pricing">Pricing (GBP)</a></li>
             <li><a href="/security">Security &amp; Trust Center</a></li>
           </ul>
@@ -319,6 +348,6 @@
       </div>
     </div>
   </footer>
-  <script src="/js/app.js?v=00ab7b4e" defer></script>
+  <script src="/js/app.js?v=f9a77ead" defer></script>
 </body>
 </html>

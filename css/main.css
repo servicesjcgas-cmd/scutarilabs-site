@@ -1206,6 +1206,38 @@ tbody td {
   color: var(--text-muted);
 }
 
+.demo-access-note {
+  margin-top: 12px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.demo-access-note a {
+  font-weight: 600;
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.demo-access-note a:hover {
+  color: var(--accent-hover);
+}
+
+.demo-gate-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.demo-gate-bar p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
 /* Timeline Steps */
 .step-num {
   display: inline-flex;

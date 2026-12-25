@@ -72,7 +72,7 @@ def build_terms():
       <p><strong>4.1 Mandatory Uncapped Carve-Outs:</strong> Nothing in these Terms excludes or limits either party&#39;s liability for: (a) death or personal injury caused by negligence; (b) fraud or fraudulent misrepresentation; or (c) any other liability that cannot lawfully be excluded or limited under the laws of England and Wales (including under the Unfair Contract Terms Act 1977).</p>
       <p><strong>4.2 Excluded Losses:</strong> Subject to Clause 4.1, ScutariLabs Ltd shall not be liable in contract, tort (including negligence), breach of statutory duty, misrepresentation, or otherwise for any indirect, special, or consequential loss or damage, nor for any of the following (whether direct or indirect): loss of profit, revenue, business, contracts, anticipated savings, or goodwill; business interruption; or <strong>any regulatory fines, civil penalties, improvement or prohibition notices, enforcement costs, Housing Ombudsman determinations or awards, tenant disrepair claims, insurer declinatures, or third-party damages</strong> arising from Client statutory non-compliance, missed deadlines, or user/contractor input errors.</p>
       <p><strong>4.3 Aggregate B2B Liability Cap:</strong> Subject to Clauses 4.1 and 4.2, ScutariLabs Ltd&#39;s total aggregate liability to the Client for all claims arising under or in connection with the B2B Services in contract, tort (including negligence), breach of statutory duty, or otherwise shall not exceed <strong>100% of the total fees actually paid by the Client to ScutariLabs Ltd in the twelve (12) months immediately preceding the event giving rise to the claim</strong>.</p>
-      <p><strong>4.4 Free &amp; Public Sandbox Environments:</strong> Public demonstration sandboxes (including <code>demo-gas.scutarilabs.workers.dev</code>) are provided strictly <em>&ldquo;as is&rdquo;</em> with no warranty of availability or fitness. To the fullest extent permitted by law, ScutariLabs Ltd&#39;s total liability for any free or sandbox environment is capped at <strong>£0</strong> (or, where a nominal cap is required for enforceability under English law, <strong>£100</strong>). Users are strictly prohibited from entering real personal, tenant, or confidential live operational data into public sandboxes.</p>
+      <p><strong>4.4 Free &amp; Demonstration Sandbox Environments:</strong> Demonstration sandboxes (including <code>demo-gas.scutarilabs.workers.dev</code> and <code>demo-fra.scutarilabs.workers.dev</code>, whether public or credential-gated) are provided strictly <em>&ldquo;as is&rdquo;</em> with no warranty of availability or fitness. To the fullest extent permitted by law, ScutariLabs Ltd&#39;s total liability for any free or sandbox environment is capped at <strong>£0</strong> (or, where a nominal cap is required for enforceability under English law, <strong>£100</strong>). Users are strictly prohibited from entering real personal, tenant, or confidential live operational data into demonstration sandboxes.</p>
 
       <h2>5. Client Warranties &amp; Indemnity</h2>
       <p><strong>5.1 Client Warranties:</strong> The Client warrants that it holds all necessary lawful authority, UK GDPR lawful bases, and explicit consents (including UK GDPR Article 9 consent for Residential PEEPs and household vulnerability flags) for all data uploaded to the platform, that its engineers and assessors hold valid statutory registrations, and that it properly administers role-based access control (RBAC) for staff and subcontractors.</p>
@@ -165,12 +165,12 @@ def build_404():
       <span class="eyebrow">404 · Page Not Found</span>
       <h1>This page has moved or does not exist.</h1>
       <p class="lead">
-        Explore the ScutariLabs Studio Compliance Engine for UK Gas Safety, Fire Risk Assessments, and statutory estates, or launch our live Gas Portal sandbox.
+        Explore the ScutariLabs Studio Compliance Engine for UK Gas Safety and Fire Risk Assessments (FRA), or explore our live demo portals.
       </p>
       <div class="cta-row">
         <a href="/" class="btn btn-primary">Return to Homepage</a>
         <a href="/industries" class="btn btn-secondary">Explore Industries</a>
-        <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Launch Live Gas Demo &rarr;</a>
+        <a href="/demo" class="btn btn-secondary">Live Gas &amp; FRA Demos &rarr;</a>
       </div>
       {DEMO_SANDBOX_NOTE}
     </div>

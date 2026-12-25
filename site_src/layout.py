@@ -10,13 +10,45 @@ from site_src.pricing_config import (
 
 SITE_URL = "https://scutarilabs.com"
 DEMO_URL = "https://demo-gas.scutarilabs.workers.dev"
+FRA_DEMO_URL = "https://demo-fra.scutarilabs.workers.dev/"
+CONTACT_EMAIL = "admin@scutarilabs.com"
 OG_IMAGE = f"{SITE_URL}/assets/og-compliance-engine-v2.png"
-FORM_ACTION = "https://formsubmit.co/admin@scutarilabs.com"
-FORM_AJAX = "https://formsubmit.co/ajax/admin@scutarilabs.com"
+FORM_ACTION = f"https://formsubmit.co/{CONTACT_EMAIL}"
+FORM_AJAX = f"https://formsubmit.co/ajax/{CONTACT_EMAIL}"
+
+DEMO_LOGIN_MAILTO = (
+    f"mailto:{CONTACT_EMAIL}"
+    "?subject=Demo%20Login%20Request%20%E2%80%93%20Gas%20%2F%20FRA%20Compliance%20Engine"
+    "&body=Hi%20ScutariLabs%20team%2C%0A%0APlease%20send%20test%20login%20details%20for%20the%20live%20Gas%20Safety%20and%20FRA%20demo%20portals.%0A%0AName%3A%20%0ACompany%3A%20"
+)
+GAS_DEMO_LOGIN_MAILTO = (
+    f"mailto:{CONTACT_EMAIL}"
+    "?subject=Demo%20Login%20Request%20%E2%80%93%20Gas%20Safety%20Compliance%20Engine"
+    "&body=Hi%20ScutariLabs%20team%2C%0A%0APlease%20send%20test%20login%20details%20for%20the%20live%20Gas%20Safety%20demo%20portal.%0A%0AName%3A%20%0ACompany%3A%20"
+)
+FRA_DEMO_LOGIN_MAILTO = (
+    f"mailto:{CONTACT_EMAIL}"
+    "?subject=Demo%20Login%20Request%20%E2%80%93%20FRA%20Compliance%20Engine"
+    "&body=Hi%20ScutariLabs%20team%2C%0A%0APlease%20send%20test%20login%20details%20for%20the%20live%20Fire%20Risk%20Assessment%20(FRA)%20demo%20portal.%0A%0AName%3A%20%0ACompany%3A%20"
+)
 
 VAT_NOTE_HTML = f'<p class="vat-note">{VAT_FOOTNOTE}</p>'
 
-DEMO_SANDBOX_NOTE = '<p class="demo-note">Interactive sandbox — use sample data only.</p>'
+DEMO_SANDBOX_NOTE = (
+    f'<p class="demo-access-note">Want to test the live portals? '
+    f'<a href="{DEMO_LOGIN_MAILTO}">Email us to request demo login details &rarr;</a> '
+    f'<span class="text-muted">(Sample data only.)</span></p>'
+)
+GAS_DEMO_ACCESS_NOTE = (
+    f'<p class="demo-access-note">Want to test the live Gas portal? '
+    f'<a href="{GAS_DEMO_LOGIN_MAILTO}">Email us to request demo login details &rarr;</a> '
+    f'<span class="text-muted">(Sample data only.)</span></p>'
+)
+FRA_DEMO_ACCESS_NOTE = (
+    f'<p class="demo-access-note">Want to test the live FRA portal? '
+    f'<a href="{FRA_DEMO_LOGIN_MAILTO}">Email us to request demo login details &rarr;</a> '
+    f'<span class="text-muted">(Sample data only.)</span></p>'
+)
 
 FOOTER_LEGAL_TEXT = (
     "© 2026 ScutariLabs Ltd. Registered in England &amp; Wales (Company No. 17615840), "
@@ -105,7 +137,7 @@ SOFTWARE_OFFERS_SCHEMA = {
 NAV_ITEMS = [
     ("Compliance Engine", "/engine"),
     ("Industries", "/industries"),
-    ("Live Demo", "/demo"),
+    ("Live Demos", "/demo"),
     ("Security", "/security"),
     ("Pricing", "/pricing"),
 ]
@@ -183,7 +215,7 @@ def render_footer():
           <h4>Platform</h4>
           <ul>
             <li><a href="/engine">Compliance Engine</a></li>
-            <li><a href="/demo">Live Gas Demo</a></li>
+            <li><a href="/demo">Live Demos (Gas &amp; FRA)</a></li>
             <li><a href="/pricing">Pricing (GBP)</a></li>
             <li><a href="/security">Security &amp; Trust Center</a></li>
           </ul>
@@ -223,18 +255,41 @@ def render_footer():
   </footer>"""
 
 
-def render_scoping_form(source_route, heading="Book a Scoping Call", subtitle=None, default_org=""):
+def render_scoping_form(
+    source_route,
+    heading="Book a Scoping Call",
+    subtitle=None,
+    default_org="",
+    active_only=False,
+):
     sub = subtitle or (
-        "Share your statutory workflows and team or estate scale. "
-        "We reply within 1 UK business day with an architecture outline and rollout plan."
+        "Tell us about your team, properties, and current paperwork headaches. "
+        "We reply within 1 UK business day with a clear rollout plan."
     )
-    org_options = [
-        "Gas & Commercial Heating Contractor",
-        "Fire Risk Assessment (FRA) Consultancy",
-        "Housing Association / Social Landlord",
-        "BTR / PBSA / Block Managing Agent",
-        "In-House DLO / Regulated Estate",
-    ]
+    if active_only:
+        org_options = [
+            "Gas & Commercial Heating Contractor",
+            "Fire Risk Assessment (FRA) Consultancy",
+            "Landlord / Property Portfolio Owner",
+            "Local Authority / Council Compliance Team",
+            "Block / Property Managing Agent",
+        ]
+        workflow_checkboxes = """                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Gas Safety (CP12 / Boiler Servicing / GIUSP)"> <span>Gas Safety (CP12, Boiler Servicing, GIUSP)</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Commercial Plant Rooms (8-Week Audits / CP17 / CP42)"> <span>Commercial Plant Rooms (8-Week Audits, CP17/CP42)</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Fire Risk Assessments (Type 1–4 Written FRAs)"> <span>Fire Risk Assessments (Type 1–4 Written FRAs)</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Fire Doors & Remedial Action Tracking"> <span>Fire Doors &amp; Remedial Action Tracking</span></label>"""
+    else:
+        org_options = [
+            "Gas & Commercial Heating Contractor",
+            "Fire Risk Assessment (FRA) Consultancy",
+            "Housing Association / Social Landlord",
+            "BTR / PBSA / Block Managing Agent",
+            "Local Authority / Regulated Estate",
+        ]
+        workflow_checkboxes = """                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Gas Safety (CP12 / GIUSP / Plant Rooms)"> <span>Gas Safety (CP12, GIUSP, 8-Week Plant)</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Fire Risk Assessments (s.156 / PAS 79 / Fire Doors)"> <span>Fire Risk Assessments (s.156, PAS 79, Fire Doors)</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Awaab's Law Phase 2 & Housing Compliance"> <span>Awaab&#39;s Law Phase 2 &amp; Housing Compliance</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="BSR 28-Day BAC, PEEPs & ACOP L8 Water"> <span>BSR 28-Day BAC, PEEPs &amp; ACOP L8 Water</span></label>"""
     org_html = "".join(
         f'<option value="{opt}"{" selected" if opt == default_org else ""}>{opt}</option>'
         for opt in org_options
@@ -282,15 +337,12 @@ def render_scoping_form(source_route, heading="Book a Scoping Call", subtitle=No
             <div class="form-field form-field-full">
               <span class="form-label">Priority workflows</span>
               <div class="checkbox-grid">
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Gas Safety (CP12 / GIUSP / Plant Rooms)"> <span>Gas Safety (CP12, GIUSP, 8-Week Plant)</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Fire Risk Assessments (s.156 / PAS 79 / Fire Doors)"> <span>Fire Risk Assessments (s.156, PAS 79, Fire Doors)</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="Awaab's Law Phase 2 & Housing Compliance"> <span>Awaab&#39;s Law Phase 2 &amp; Housing Compliance</span></label>
-                <label class="checkbox-item"><input type="checkbox" name="workflows[]" value="BSR 28-Day BAC, PEEPs & ACOP L8 Water"> <span>BSR 28-Day BAC, PEEPs &amp; ACOP L8 Water</span></label>
+{workflow_checkboxes}
               </div>
             </div>
             <div class="form-field form-field-full">
               <label class="form-label" for="scope-notes">Scope &amp; rollout timeline</label>
-              <textarea class="form-textarea" id="scope-notes" name="bottleneck" required placeholder="Briefly describe your site or unit count, current workflow bottlenecks, and target go-live window."></textarea>
+              <textarea class="form-textarea" id="scope-notes" name="bottleneck" required placeholder="Briefly describe your number of engineers or properties, current admin bottlenecks, and ideal go-live window."></textarea>
             </div>
           </div>
 

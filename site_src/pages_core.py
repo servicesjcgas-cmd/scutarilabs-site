@@ -1,8 +1,14 @@
 from site_src.layout import (
+    DEMO_LOGIN_MAILTO,
     DEMO_SANDBOX_NOTE,
     DEMO_URL,
     FORM_ACTION,
     FORM_AJAX,
+    FRA_DEMO_ACCESS_NOTE,
+    FRA_DEMO_LOGIN_MAILTO,
+    FRA_DEMO_URL,
+    GAS_DEMO_ACCESS_NOTE,
+    GAS_DEMO_LOGIN_MAILTO,
     SOFTWARE_OFFERS_SCHEMA,
     VAT_NOTE_HTML,
     render_page,
@@ -15,55 +21,109 @@ from site_src.pricing_config import (
 )
 
 GAS_PORTAL_MOCKUP = """
-      <div class="browser-frame" aria-label="Live Gas &amp; Plant Room Portal preview">
+      <div class="browser-frame" aria-label="Live Gas Safety &amp; Plant Room Portal preview">
         <div class="browser-chrome">
           <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="chrome-url">portal.yourorganisation.co.uk/gas-plant</div>
-          <span class="badge badge-green"><span class="badge-dot"></span>Ed25519 Verified</span>
+          <div class="chrome-url">portal.yourcompany.co.uk/gas-safety</div>
+          <span class="badge badge-green"><span class="badge-dot"></span>Tamper-Proof Seal</span>
         </div>
         <div class="browser-body">
           <div class="mock-kpi-grid">
             <div class="mock-kpi">
               <div class="mock-kpi-val">99.4%</div>
-              <div class="mock-kpi-lbl">CP12 In-Date</div>
+              <div class="mock-kpi-lbl">CP12s In-Date</div>
             </div>
             <div class="mock-kpi">
               <div class="mock-kpi-val">14 / 16</div>
-              <div class="mock-kpi-lbl">AM/PM Dispatched</div>
+              <div class="mock-kpi-lbl">AM/PM Jobs Done</div>
             </div>
             <div class="mock-kpi">
-              <div class="mock-kpi-val" style="color: var(--status-alert);">1 GIUSP</div>
-              <div class="mock-kpi-lbl">ID Isolated</div>
+              <div class="mock-kpi-val" style="color: var(--status-alert);">1 Alert</div>
+              <div class="mock-kpi-lbl">GIUSP Isolated</div>
             </div>
           </div>
 
           <div class="mock-row">
             <div>
-              <div class="mock-title">CP12 Landlord Record · Flat 14B Oakridge</div>
-              <div class="mock-sub">Offline sync 09:14 · Flue &amp; burner pressure passed</div>
+              <div class="mock-title">CP12 Landlord Certificate · Flat 14B Oakridge</div>
+              <div class="mock-sub">Saved offline 09:14 · Boiler &amp; flue checks passed</div>
             </div>
             <span class="badge badge-green">Signed PDF</span>
           </div>
 
           <div class="mock-row mock-row-subtle">
             <div>
-              <div class="mock-title">GIUSP Notice (IGEM/G/11) · Boiler House North</div>
-              <div class="mock-sub">Immediately Dangerous · Valve capped &amp; signed</div>
+              <div class="mock-title">Unsafe Situation Notice (GIUSP) · Boiler House North</div>
+              <div class="mock-sub">Immediately Dangerous · Valve capped &amp; office alerted</div>
             </div>
             <span class="badge badge-amber">ID Logged</span>
           </div>
 
           <div class="mock-row">
             <div>
-              <div class="mock-title">8-Week Plant Audit · Cascade Boilers 1–3</div>
-              <div class="mock-sub">Ventilation, interlock &amp; CP17 check logged</div>
+              <div class="mock-title">8-Week Plant Room Check · Cascade Boilers 1–3</div>
+              <div class="mock-sub">Ventilation, interlock &amp; CP17 check recorded</div>
             </div>
             <span class="badge badge-blue">AM Dispatch</span>
           </div>
 
           <div class="seal-bar">
-            <span><strong>Cryptographic Seal:</strong> Ed25519 + SHA-256</span>
-            <span class="mono">sha256:9f4b…c82e</span>
+            <span><strong>Audit-Ready Proof:</strong> Time-stamped &amp; Tamper-Evident</span>
+            <span class="mono">Verified Record</span>
+          </div>
+        </div>
+      </div>"""
+
+FRA_PORTAL_MOCKUP = """
+      <div class="browser-frame" aria-label="Live Fire Risk Assessment Portal preview">
+        <div class="browser-chrome">
+          <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="chrome-url">portal.yourcompany.co.uk/fire-risk-assessments</div>
+          <span class="badge badge-green"><span class="badge-dot"></span>s.156 Audit-Ready</span>
+        </div>
+        <div class="browser-body">
+          <div class="mock-kpi-grid">
+            <div class="mock-kpi">
+              <div class="mock-kpi-val">Type 1–4</div>
+              <div class="mock-kpi-lbl">Written FRAs</div>
+            </div>
+            <div class="mock-kpi">
+              <div class="mock-kpi-val" style="color: var(--status-alert);">4 High</div>
+              <div class="mock-kpi-lbl">Remedials Open</div>
+            </div>
+            <div class="mock-kpi">
+              <div class="mock-kpi-val" style="color: var(--status-verified);">100%</div>
+              <div class="mock-kpi-lbl">Fire Doors Checked</div>
+            </div>
+          </div>
+
+          <div class="mock-row">
+            <div>
+              <div class="mock-title">Written Fire Risk Assessment · Meridian House</div>
+              <div class="mock-sub">Photos &amp; compartmentation notes saved offline · Assessor signed</div>
+            </div>
+            <span class="badge badge-green">Signed PDF</span>
+          </div>
+
+          <div class="mock-row mock-row-subtle">
+            <div>
+              <div class="mock-title">Communal Fire Door Remedial · Floor 4 Lobby</div>
+              <div class="mock-sub">Intumescent strip replaced · Before &amp; after photos approved</div>
+            </div>
+            <span class="badge badge-blue">Closed</span>
+          </div>
+
+          <div class="mock-row">
+            <div>
+              <div class="mock-title">High-Priority Action Follow-Up · East Stairwell</div>
+              <div class="mock-sub">Assigned to contractor · Photo evidence due in 5 days</div>
+            </div>
+            <span class="badge badge-amber">In Progress</span>
+          </div>
+
+          <div class="seal-bar">
+            <span><strong>Audit-Ready Proof:</strong> Before/After Photo Close-Out</span>
+            <span class="mono">Verified Record</span>
           </div>
         </div>
       </div>"""
@@ -74,14 +134,15 @@ def build_home():
     <div class="container">
       <div class="hero-split">
         <div>
-          <span class="eyebrow">ScutariLabs Studio</span>
+          <span class="eyebrow">ScutariLabs Studio · Gas Safety &amp; Fire Risk Assessments</span>
           <h1>Compliance. Verified.</h1>
           <p class="lead">
-            Offline field capture and cryptographically signed records for UK Gas Safety, Fire Risk Assessments, and statutory estate compliance.
+            Stop chasing engineers on WhatsApp and digging through spreadsheets. Manage every CP12, boiler service, Fire Risk Assessment, and remedial action in one branded portal — built for UK gas contractors, fire risk assessors, landlords, local authorities, and property managers.
           </p>
           <div class="cta-row">
-            <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Live Gas Demo &rarr;</a>
-            <a href="#scope" class="btn btn-secondary btn-lg">Scope Your Rollout</a>
+            <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Gas Demo &rarr;</a>
+            <a href="{FRA_DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">Launch FRA Demo &rarr;</a>
+            <a href="#scope" class="btn btn-secondary btn-lg">Book Scoping Call</a>
           </div>
           {DEMO_SANDBOX_NOTE}
         </div>
@@ -90,20 +151,20 @@ def build_home():
 
       <div class="trust-strip">
         <div class="trust-item">
-          <strong>Offline Field Capture</strong>
-          <span>Works in basement plant rooms and concrete risers with deterministic sync.</span>
+          <strong>Works Without Signal</strong>
+          <span>Complete inspections, photos, and signatures in basement plant rooms and concrete stairwells — everything syncs automatically once back online.</span>
         </div>
         <div class="trust-item">
-          <strong>Ed25519 Signed Proof</strong>
-          <span>Every record and PDF is SHA-256 hashed and sealed at capture.</span>
+          <strong>Always Audit-Ready</strong>
+          <span>Every certificate and FRA report is permanently time-stamped and tamper-evident the moment it&#39;s submitted — ready for landlords, councils, and insurers.</span>
         </div>
         <div class="trust-item">
-          <strong>Isolated UK Tenancy</strong>
-          <span>UK-hosted data residency, zero outbound telemetry, and dedicated single-tenant Enterprise options.</span>
+          <strong>Your Brand, Your Domain</strong>
+          <span>Run the portal on your own web address with your own logo, clear daily AM/PM dispatch, and UK-hosted records you control.</span>
         </div>
         <div class="trust-item">
-          <strong>UK Registered Ltd</strong>
-          <span>ScutariLabs Ltd (No. 17615840), London. Governed under English law.</span>
+          <strong>No Vendor Lock-In</strong>
+          <span>Start with a 90-day pilot then move to 30-day rolling terms, with full export of every PDF and record whenever you need it.</span>
         </div>
       </div>
     </div>
@@ -112,88 +173,93 @@ def build_home():
   <section class="section-subtle">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Live Reference Build</span>
-        <h2>Inspect the Gas &amp; Plant Room Portal in 60 seconds.</h2>
-        <p>Test a live production workflow before committing to a rollout.</p>
+        <span class="eyebrow">Live Working Portals</span>
+        <h2>Try the Gas Safety and Fire Risk Assessment demos.</h2>
+        <p>See how simple day-to-day dispatch, offline field capture, and client reporting feel before committing to a rollout. Both test portals require login details — email us for instant access.</p>
       </div>
-      <div class="grid-3">
-        <div class="card">
-          <span class="step-num">01</span>
-          <h3>CP12 &amp; GIUSP Capture</h3>
-          <p>Log domestic CP12s, IGEM/G/11 warning notices, and 8-week plant audits offline.</p>
+      <div class="grid-2">
+        <div class="card card-featured">
+          <span class="badge badge-green"><span class="badge-dot"></span>Live Demo · Gas Safety</span>
+          <h3 class="mt-12">Gas Safety &amp; Plant Room Portal</h3>
+          <p class="mt-12">Built for domestic and commercial gas teams, landlords, and local authority heating teams.</p>
+          <ul class="check-list">
+            <li>Log domestic CP12s, boiler services, and unsafe-situation (GIUSP) notices offline</li>
+            <li>Run simple AM/PM engineer dispatch and record no-access visits in seconds</li>
+            <li>Produce branded, tamper-evident PDF certificates for landlords and councils</li>
+          </ul>
+          <div class="cta-row mt-16">
+            <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live Gas Demo &rarr;</a>
+            <a href="/demo#gas-demo" class="btn btn-secondary btn-sm">Walkthrough Guide</a>
+          </div>
+          {GAS_DEMO_ACCESS_NOTE}
         </div>
-        <div class="card">
-          <span class="step-num">02</span>
-          <h3>AM/PM Dispatch</h3>
-          <p>Schedule engineer runs, record no-access attempts, and track statutory renewals.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">03</span>
-          <h3>Ed25519 Signed PDF</h3>
-          <p>Export branded certificates sealed with verifiable cryptographic manifests.</p>
+
+        <div class="card card-featured">
+          <span class="badge badge-green"><span class="badge-dot"></span>Live Demo · Fire Safety</span>
+          <h3 class="mt-12">Fire Risk Assessment (FRA) Portal</h3>
+          <p class="mt-12">Built for fire risk assessment practices, block managers, landlords, and housing teams.</p>
+          <ul class="check-list">
+            <li>Complete full written Type 1–4 Fire Risk Assessments on site with zero mobile signal</li>
+            <li>Log communal fire door defects, hazard photos, and priority remedial actions</li>
+            <li>Close out actions with mandatory before-and-after photos and export audit-ready reports</li>
+          </ul>
+          <div class="cta-row mt-16">
+            <a href="{FRA_DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live FRA Demo &rarr;</a>
+            <a href="/demo#fra-demo" class="btn btn-secondary btn-sm">Walkthrough Guide</a>
+          </div>
+          {FRA_DEMO_ACCESS_NOTE}
         </div>
       </div>
-      <div class="cta-row mt-24">
-        <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Live Sandbox &rarr;</a>
-        <a href="/demo" class="btn btn-secondary">Read 60-Second Guide</a>
-      </div>
-      {DEMO_SANDBOX_NOTE}
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Core Focus</span>
-        <h2>Built for UK Gas Safety, Fire Risk Assessments, and regulated estates.</h2>
+        <span class="eyebrow">Two Active Workstreams</span>
+        <h2>Purpose-built for UK Gas Safety and Fire Risk Assessments.</h2>
+        <p>Focused strictly on what gas contractors, fire risk assessors, landlords, local authorities, and property managers need every day.</p>
       </div>
       <div class="grid-2">
         <div class="card">
-          <h3>Gas Safety &amp; Plant Rooms</h3>
-          <p>Domestic CP12s, GIUSP ID/AR notices, 8-week boiler room audits, and commercial CP17/CP42 workflows.</p>
+          <span class="badge badge-blue">Gas Contractors · Landlords · Councils</span>
+          <h3 class="mt-12">Gas Safety &amp; Plant Rooms</h3>
+          <p class="mt-12">Replace paper pads, WhatsApp chasing, and scattered spreadsheets. Manage domestic CP12 landlord checks, boiler services, unsafe-situation notices (GIUSP), 8-week boiler room audits, and commercial CP17/CP42 certificates with clear AM/PM dispatch.</p>
           <div class="card-footer"><a href="/industries/gas-heating">Explore Gas Safety &rarr;</a></div>
         </div>
         <div class="card">
-          <h3>Fire Risk Assessments (FRA)</h3>
-          <p>BSA s.156 written Type 1–4 FRAs (PAS 79-1/2), fire door checks, remedial close-out, and PEEPs.</p>
+          <span class="badge badge-blue">FRA Practices · Block &amp; Property Managers</span>
+          <h3 class="mt-12">Fire Risk Assessments (FRA)</h3>
+          <p class="mt-12">Produce clear written Type 1–4 Fire Risk Assessments (structured around PAS 79 and Building Safety Act s.156), log communal fire door inspections, and track remedial actions through to verified before-and-after photo sign-off.</p>
           <div class="card-footer"><a href="/industries/fire-risk-assessments">Explore Fire Risk Assessments &rarr;</a></div>
         </div>
-        <div class="card">
-          <h3>Housing Associations</h3>
-          <p>Gas Safety, written FRAs, Awaab&#39;s Law Phase 2 SLA clocks, and BSA s.88 Golden Thread exports.</p>
-          <div class="card-footer"><a href="/industries/housing-associations">Explore Housing Associations &rarr;</a></div>
-        </div>
-        <div class="card">
-          <h3>BTR &amp; Block Management</h3>
-          <p>Written s.156 FRAs, 28-day BSR BAC packs, Residential PEEPs, communal plant, and ACOP L8 water.</p>
-          <div class="card-footer"><a href="/industries/block-management">Explore Block Management &rarr;</a></div>
-        </div>
       </div>
+      <p class="text-muted mt-24">Looking for additional residential or multi-discipline estate compliance workflows? <a href="/industries">View all industries &rarr;</a></p>
     </div>
   </section>
 
   <section class="section-subtle">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Why Teams Standardise on ScutariLabs</span>
-        <h2>Operational certainty over generic field tools.</h2>
+        <span class="eyebrow">Built for Real-World Operations</span>
+        <h2>Less admin chasing. Clearer proof of work.</h2>
       </div>
       <div class="grid-4">
         <div class="card">
-          <h3>Offline</h3>
-          <p>Capture readings, photos, and signatures in dead zones without losing drafts.</p>
+          <h3>Stop Chasing Engineers</h3>
+          <p>No more missing photos on WhatsApp or digging through spreadsheets. Track every CP12, boiler service, FRA inspection, and remedial action in one place.</p>
         </div>
         <div class="card">
-          <h3>Verified</h3>
-          <p>Ed25519 cryptographic signing locks submission timestamps against silent backfilling.</p>
+          <h3>Always Audit-Ready</h3>
+          <p>Give local authorities, landlords, insurers, and housing teams instant, clear compliance records and time-stamped proof of work without hours of manual admin.</p>
         </div>
         <div class="card">
-          <h3>Simple</h3>
-          <p>Fast mobile web forms with zero app-store friction and clean daily queues.</p>
+          <h3>Easier Day-to-Day Ops</h3>
+          <p>Simple AM/PM job dispatch for field teams, clear visibility of due dates for office staff, and your own branding on your own web domain.</p>
         </div>
         <div class="card">
-          <h3>Owned</h3>
-          <p>Isolated UK tenancy, flat seat overages with zero forced tier jumps, and full SQL/PDF exit exports.</p>
+          <h3>Control Without Lock-In</h3>
+          <p>Predictable team pricing with zero forced tier jumps, free read-only client portals on Commercial Ops+, 30-day rolling terms after your pilot, and full data export.</p>
         </div>
       </div>
     </div>
@@ -203,23 +269,23 @@ def build_home():
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Guided Rollout</span>
-        <h2>Production handover in 4 weeks (up to 28 working days).</h2>
+        <h2>Live with your team in 4 weeks (up to 28 working days).</h2>
       </div>
       <div class="grid-3">
         <div class="card">
           <span class="step-num">WEEK 1</span>
-          <h3>Scope &amp; Asset Intake</h3>
-          <p>Workflow scope, CSV asset import, and custom domain provisioning.</p>
+          <h3>Setup &amp; Property Import</h3>
+          <p>We map your certificates and FRA forms, import your existing property and renewal lists, and connect your custom domain.</p>
         </div>
         <div class="card">
           <span class="step-num">WEEKS 2–3</span>
-          <h3>Configuration &amp; Field QA</h3>
-          <p>Portal build, statutory templates, Ed25519 keys, and offline field testing.</p>
+          <h3>Portal Build &amp; Field Testing</h3>
+          <p>We configure your branded PDFs, office dispatch views, and tamper-proof signing, then test offline field capture with your workflows.</p>
         </div>
         <div class="card">
           <span class="step-num">WEEK 4 · TO DAY 28</span>
-          <h3>Onboarding &amp; Go-Live</h3>
-          <p>Live team training, staging sign-off, and production launch.</p>
+          <h3>Team Training &amp; Go-Live</h3>
+          <p>Hands-on training for office staff and engineers, final sign-off, and a smooth switchover to live operations.</p>
         </div>
       </div>
     </div>
@@ -229,19 +295,19 @@ def build_home():
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Pricing Overview (GBP)</span>
-        <h2>Clear commercial structure for contractors and UK estates.</h2>
+        <h2>Straightforward pricing for contractors, landlords, and property teams.</h2>
       </div>
       <div class="grid-2">
         <div class="card">
-          <span class="badge badge-blue">Gas &amp; Commercial Compliance Tiers</span>
+          <span class="badge badge-blue">Gas &amp; FRA Team Plans</span>
           <h3 class="mt-12">From £299/month ex-VAT</h3>
-          <p class="mt-12">Field Core (£299/mo), Commercial Ops (£549/mo), and Enterprise Fleet (£1,199/mo). Start with a 90-day pilot then 30-day rolling — or save up to £4,398 with 2 months free &amp; £0 setup on Annual Prepay.</p>
+          <p class="mt-12">Field Core (£299/mo), Commercial Ops (£549/mo), and Enterprise Fleet (£1,199/mo). Start with a 90-day pilot then move to 30-day rolling terms — or save up to £4,398 with 2 months free &amp; £0 setup on Annual Prepay.</p>
           <div class="card-footer"><a href="/pricing#commercial-tiers">View Commercial Tiers &rarr;</a></div>
         </div>
         <div class="card card-featured">
-          <span class="badge badge-green">Multi-Module Estate Suites</span>
+          <span class="badge badge-green">Portfolio &amp; Estate Suites</span>
           <h3 class="mt-12">From £10,950 Setup + £1,450/month</h3>
-          <p class="mt-12">For Housing Associations and Block Managers unifying Gas, s.156 FRAs, Awaab&#39;s Law Phase 2, and ACOP L8 Water with unlimited subcontractor uploads.</p>
+          <p class="mt-12">For landlords, local authorities, and property managers running Gas Safety and Fire Risk Assessments across large estates, with unlimited free contractor uploads and client portals.</p>
           <div class="card-footer"><a href="/pricing#estate-suites">View Estate Suite Tiers &rarr;</a></div>
         </div>
       </div>
@@ -249,11 +315,11 @@ def build_home():
     </div>
   </section>
 
-  {render_scoping_form("/")}
+  {render_scoping_form("/", active_only=True)}
 """
     return render_page(
         title="ScutariLabs Studio | Compliance. Verified.",
-        description="Compliance. Verified. Offline field capture and cryptographically signed records for UK Gas Safety, Fire Risk Assessments, and statutory estate compliance.",
+        description="Compliance. Verified. Simple offline field capture, AM/PM dispatch, and audit-ready records for UK Gas Safety and Fire Risk Assessments (FRA).",
         canonical_path="/",
         body_html=body,
         active_path="/",
@@ -266,34 +332,35 @@ def build_engine():
     body = f"""  <section class="hero">
     <div class="container">
       <div class="hero-narrow">
-        <span class="eyebrow">Compliance Engine Architecture</span>
-        <h1>Offline field capture and verifiable proof on one isolated platform.</h1>
+        <span class="eyebrow">ScutariLabs Compliance Engine</span>
+        <h1>One clear compliance portal for your office, your engineers, and your clients.</h1>
         <p class="lead">
-          Purpose-built for UK Gas Safety, Fire Risk Assessments (FRA), and statutory residential estates — combining offline queues, AM/PM dispatch, Ed25519 signing, and UK-hosted isolated PostgreSQL tenancy.
+          Built for UK gas contractors, fire risk assessors, landlords, local authorities, and property managers. Replace WhatsApp chasing and messy spreadsheets with simple AM/PM job dispatch, offline site capture, and audit-ready PDFs on your own branded domain.
         </p>
         <div class="cta-row">
-          <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Live Gas Demo &rarr;</a>
-          <a href="#scope" class="btn btn-secondary btn-lg">Scope Your Architecture</a>
+          <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Gas Demo &rarr;</a>
+          <a href="{FRA_DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">Launch FRA Demo &rarr;</a>
+          <a href="#scope" class="btn btn-secondary btn-lg">Book Scoping Call</a>
         </div>
         {DEMO_SANDBOX_NOTE}
       </div>
 
       <div class="trust-strip">
         <div class="trust-item">
-          <strong>Offline-First Queue</strong>
-          <span>Local browser capture with automatic sync and draft flush on submission.</span>
+          <strong>Works Offline Anywhere</strong>
+          <span>Engineers complete checks, take photos, and collect signatures in basements or stairwells — nothing is lost when signal drops.</span>
         </div>
         <div class="trust-item">
-          <strong>Ed25519 + SHA-256</strong>
-          <span>Cryptographic signing at point of submission with offline-verifiable manifests.</span>
+          <strong>Tamper-Evident Proof</strong>
+          <span>Every submitted certificate and FRA report is permanently time-stamped and sealed so records cannot be quietly altered later.</span>
         </div>
         <div class="trust-item">
-          <strong>Isolated UK Tenancy</strong>
-          <span>London (<code>eu-west-2</code>) isolated PostgreSQL with daily encrypted backups and dedicated single-tenant Enterprise options.</span>
+          <strong>Your Brand &amp; Domain</strong>
+          <span>Give landlords, councils, and managing agents instant access to live certificates under your own logo and web address.</span>
         </div>
         <div class="trust-item">
-          <strong>Zero Telemetry</strong>
-          <span>No third-party trackers, ad pixels, or external font CDN requests.</span>
+          <strong>UK-Hosted &amp; Yours to Export</strong>
+          <span>Your compliance records stay safely hosted in the UK with zero third-party trackers and full export if you ever leave.</span>
         </div>
       </div>
     </div>
@@ -302,38 +369,39 @@ def build_engine():
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">4-Layer Architecture</span>
-        <h2>Clean separation between statutory workflows and core infrastructure.</h2>
+        <span class="eyebrow">Built for Day-to-Day Operations</span>
+        <h2>How the Compliance Engine removes daily admin headaches.</h2>
+        <p>Everything your office staff, field engineers, and clients need — without bloated menus or complicated software setup.</p>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Layer</th>
-              <th>Responsibility</th>
-              <th>Core Components</th>
+              <th>Area</th>
+              <th>The Headache It Solves</th>
+              <th>What Your Team Gets</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="td-strong">1. Statutory Blueprint Layer</td>
-              <td>Structured UK regulatory capture</td>
-              <td>Gas CP12/GIUSP/Plant, s.156/PAS 79 FRAs, Awaab&#39;s Law Phase 2, BSR BAC, PEEPs, ACOP L8</td>
+              <td class="td-strong">1. AM/PM Dispatch &amp; Renewals</td>
+              <td>Chasing engineers on WhatsApp and tracking due dates in spreadsheets</td>
+              <td>Clear AM/PM job boards, automatic annual renewal alerts, and time-stamped no-access records in one place.</td>
             </tr>
             <tr>
-              <td class="td-strong">2. Field &amp; Dispatch Layer</td>
-              <td>Offline capture &amp; deadline tracking</td>
-              <td>Local draft storage, photo/signature capture, AM/PM board, UK bank-holiday SLA clocks</td>
+              <td class="td-strong">2. Offline Site Capture</td>
+              <td>Losing forms in zero-signal plant rooms or re-typing notes back at the office</td>
+              <td>Fast mobile web forms for CP12s, boiler services, GIUSP notices, and written Type 1–4 FRAs that sync automatically.</td>
             </tr>
             <tr>
-              <td class="td-strong">3. Cryptographic Proof Layer</td>
-              <td>Tamper evidence &amp; audit exports</td>
-              <td>Canonical JSON freeze, SHA-256 digests, Ed25519 signatures, one-click ZIP bundles</td>
+              <td class="td-strong">3. Audit-Ready Proof of Work</td>
+              <td>Hours of manual admin pulling together evidence for landlords, councils, or insurers</td>
+              <td>Instant branded PDFs, mandatory before-and-after remedial photos, tamper-evident sealing, and one-click audit folders.</td>
             </tr>
             <tr>
-              <td class="td-strong">4. Isolated Tenancy Layer</td>
-              <td>Data sovereignty &amp; integrations</td>
-              <td>Isolated UK PostgreSQL (optional dedicated single-tenant on Enterprise Fleet), branded portals, Xero/Sage/QuickBooks &amp; CAFM API sync</td>
+              <td class="td-strong">4. Branded Client Portals</td>
+              <td>Constantly emailing missing PDFs and being locked into rigid software contracts</td>
+              <td>Your own domain, read-only client portals, Xero/Sage/QuickBooks invoicing sync, UK hosting, and full data export on exit.</td>
             </tr>
           </tbody>
         </table>
@@ -344,51 +412,55 @@ def build_engine():
   <section class="section-subtle" id="modules">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Statutory Modules</span>
-        <h2>Inspect the four core compliance workflows.</h2>
+        <span class="eyebrow">Compliance Workflows</span>
+        <h2>Start with Gas Safety or Fire Risk Assessments — expand only if you need to.</h2>
       </div>
 
       <div data-tabs>
-        <div class="tabs-nav" role="tablist" aria-label="Statutory compliance modules">
+        <div class="tabs-nav" role="tablist" aria-label="Compliance workflows">
           <button class="tab-btn" type="button" role="tab" id="tab-gas" aria-controls="panel-gas" aria-selected="true" tabindex="0">1. Gas Safety &amp; Plant</button>
           <button class="tab-btn" type="button" role="tab" id="tab-fra" aria-controls="panel-fra" aria-selected="false" tabindex="-1">2. Fire Risk Assessments (FRA)</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-awaab" aria-controls="panel-awaab" aria-selected="false" tabindex="-1">3. Awaab&#39;s Law &amp; Housing</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-block" aria-controls="panel-block" aria-selected="false" tabindex="-1">4. BSR Golden Thread &amp; L8 Water</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-awaab" aria-controls="panel-awaab" aria-selected="false" tabindex="-1">3. Housing Associations</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-block" aria-controls="panel-block" aria-selected="false" tabindex="-1">4. Block &amp; Estate Management</button>
         </div>
 
         <div class="card tab-panel" role="tabpanel" id="panel-gas" aria-labelledby="tab-gas">
-          <span class="badge badge-green">Live Production Reference Build</span>
+          <span class="badge badge-green"><span class="badge-dot"></span>Active Workstream · Live Demo Available</span>
           <h3 class="mt-12">Gas Safety &amp; Non-Domestic Plant Rooms</h3>
-          <p class="mt-12">Domestic CP12 landlord records, IGEM/G/11 GIUSP ID/AR warning notices, 8-week non-domestic boiler room audits, commercial CP17/CP42 certificates, and timestamped no-access logs.</p>
+          <p class="mt-12">Manage domestic CP12 landlord certificates, boiler servicing, unsafe-situation warning notices (GIUSP), 8-week boiler room audits, commercial CP17/CP42 records, and time-stamped no-access logs — all tied to a simple AM/PM dispatch board.</p>
           <div class="cta-row mt-16">
-            <a href="/industries/gas-heating" class="btn btn-secondary btn-sm">Gas Safety Blueprint &rarr;</a>
+            <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Gas Demo &rarr;</a>
+            <a href="/industries/gas-heating" class="btn btn-secondary btn-sm">Gas Safety Details</a>
           </div>
+          {GAS_DEMO_ACCESS_NOTE}
         </div>
 
         <div class="card tab-panel" role="tabpanel" id="panel-fra" aria-labelledby="tab-fra" hidden>
-          <span class="badge badge-blue">BSA s.156 · PAS 79-1/2</span>
+          <span class="badge badge-green"><span class="badge-dot"></span>Active Workstream · Live Demo Available</span>
           <h3 class="mt-12">Fire Risk Assessments (FRA) &amp; Fire Safety</h3>
-          <p class="mt-12">Full written Type 1–4 FRAs structured around PAS 79-1/2 and BSA s.156, communal fire door and compartmentation checks, photographic remedial close-out chains, and Residential PEEPs/BEEPs tracking.</p>
+          <p class="mt-12">Complete full written Type 1–4 Fire Risk Assessments (aligned with PAS 79 and Building Safety Act s.156), log communal fire door and compartmentation checks, and track remedial actions through to verified before-and-after photo close-out.</p>
           <div class="cta-row mt-16">
-            <a href="/industries/fire-risk-assessments" class="btn btn-secondary btn-sm">FRA Blueprint &rarr;</a>
+            <a href="{FRA_DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch FRA Demo &rarr;</a>
+            <a href="/industries/fire-risk-assessments" class="btn btn-secondary btn-sm">FRA Details</a>
           </div>
+          {FRA_DEMO_ACCESS_NOTE}
         </div>
 
         <div class="card tab-panel" role="tabpanel" id="panel-awaab" aria-labelledby="tab-awaab" hidden>
-          <span class="badge badge-amber">In Force 30 November 2026</span>
-          <h3 class="mt-12">Awaab&#39;s Law Phase 2 &amp; Social Housing Compliance</h3>
-          <p class="mt-12">Automated 24-hour emergency calendar clocks, 10-working-day investigations, 3-working-day written tenant summaries, 5-working-day safety works, and no-access evidence trails alongside Gas, FRA, EICR, Water, and Asbestos registers.</p>
+          <span class="badge badge-amber">Wider Estate Suite · Industries</span>
+          <h3 class="mt-12">Housing Associations &amp; Social Landlords</h3>
+          <p class="mt-12">Bring Gas Safety and written FRAs together with Awaab&#39;s Law Phase 2 deadline tracking, tenant summary records, and optional water hygiene, electrical, and asbestos registers on one clear portfolio dashboard.</p>
           <div class="cta-row mt-16">
-            <a href="/industries/housing-associations" class="btn btn-secondary btn-sm">Housing Blueprint &rarr;</a>
+            <a href="/industries/housing-associations" class="btn btn-secondary btn-sm">View Housing Workflow &rarr;</a>
           </div>
         </div>
 
         <div class="card tab-panel" role="tabpanel" id="panel-block" aria-labelledby="tab-block" hidden>
-          <span class="badge badge-blue">BSR 28-Day BAC · ACOP L8</span>
-          <h3 class="mt-12">BSR Golden Thread, PEEPs &amp; ACOP L8 Water Hygiene</h3>
-          <p class="mt-12">One-click 28-day Building Assessment Certificate (BAC) submission packs, Art. 9 consent-logged Residential PEEPs, Mandatory Occurrence Reporting, communal plant audits, and HSG274/ACOP L8 sentinel temperature logs.</p>
+          <span class="badge badge-blue">Wider Estate Suite · Industries</span>
+          <h3 class="mt-12">BTR, PBSA &amp; Block Managing Agents</h3>
+          <p class="mt-12">Keep written FRAs, 28-day Building Assessment Certificate folders, Residential PEEPs, communal boiler plant checks, and water hygiene logs organised for freeholders and resident management companies.</p>
           <div class="cta-row mt-16">
-            <a href="/industries/block-management" class="btn btn-secondary btn-sm">Block Management Blueprint &rarr;</a>
+            <a href="/industries/block-management" class="btn btn-secondary btn-sm">View Block Management Workflow &rarr;</a>
           </div>
         </div>
       </div>
@@ -398,19 +470,19 @@ def build_engine():
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Architecture Boundaries</span>
-        <h2>Isolated UK ownership with predictable scaling.</h2>
+        <span class="eyebrow">Next Steps</span>
+        <h2>Clear pricing for business owners. Full technical detail for IT reviews.</h2>
       </div>
       <div class="grid-2">
         <div class="card">
-          <h3>Enterprise Security &amp; Governance</h3>
-          <p>Inspect our Ed25519 manifest format, London (<code>eu-west-2</code>) isolated &amp; dedicated tenancy controls, and UK GDPR DPA/DPIA brief.</p>
-          <div class="card-footer"><a href="/security">Security &amp; Trust Center &rarr;</a></div>
+          <h3>Straightforward GBP Pricing</h3>
+          <p>Start with Field Core from £299/month ex-VAT, Commercial Ops at £549/month, Enterprise Fleet at £1,199/month, or Multi-Module Estate Suites for large portfolios.</p>
+          <div class="card-footer"><a href="/pricing">View GBP Pricing &rarr;</a></div>
         </div>
         <div class="card">
-          <h3>Transparent Commercial Tiers</h3>
-          <p>Deploy Field Core from £299/month ex-VAT, Commercial Ops at £549/month, Enterprise Fleet at £1,199/month, or Multi-Module Estate Suites for duty-holders.</p>
-          <div class="card-footer"><a href="/pricing">View GBP Pricing &rarr;</a></div>
+          <h3>Security &amp; IT Procurement Pack</h3>
+          <p>Need technical architecture details, UK hosting information, tamper-proof signing specs, or UK GDPR DPA/DPIA documentation for your IT or DPO review?</p>
+          <div class="card-footer"><a href="/security">Security &amp; Trust Center &rarr;</a></div>
         </div>
       </div>
     </div>
@@ -419,8 +491,8 @@ def build_engine():
   {render_scoping_form("/engine")}
 """
     return render_page(
-        title="Compliance Engine Architecture | ScutariLabs Studio",
-        description="Offline field capture, AM/PM dispatch, Ed25519 cryptographic signing, and UK-hosted isolated PostgreSQL for UK Gas Safety, Fire Risk Assessments, and estates.",
+        title="Compliance Engine | Gas Safety & FRA Portal | ScutariLabs Studio",
+        description="Plain-English compliance software for UK Gas Safety and Fire Risk Assessments (FRA): simple AM/PM dispatch, offline field capture, branded client portals, and audit-ready records.",
         canonical_path="/engine",
         body_html=body,
         active_path="/engine",
@@ -447,7 +519,7 @@ def build_pricing():
         </p>
         <div class="cta-row">
           <a href="#commercial-tiers" class="btn btn-primary btn-lg">Compare Commercial Tiers</a>
-          <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">Launch Live Gas Demo &rarr;</a>
+          <a href="/demo" class="btn btn-secondary btn-lg">Explore Live Gas &amp; FRA Demos &rarr;</a>
         </div>
         {DEMO_SANDBOX_NOTE}
       </div>
@@ -567,44 +639,88 @@ def build_pricing():
 def build_demo():
     body = f"""  <section class="hero">
     <div class="container">
+      <div class="hero-narrow">
+        <span class="eyebrow">Live Working Portals · Gas Safety &amp; FRA</span>
+        <h1>Test the Gas Safety and Fire Risk Assessment portals.</h1>
+        <p class="lead">
+          See how your office team, field engineers, and clients use the Compliance Engine day to day. Both live portals are password-protected so test environments stay clean for real buyers — email us and we&#39;ll send your test login details straight back.
+        </p>
+        <div class="cta-row">
+          <a href="{DEMO_LOGIN_MAILTO}" class="btn btn-primary btn-lg">Email for Demo Login Details &rarr;</a>
+          <a href="#gas-demo" class="btn btn-secondary btn-lg">Gas Safety Demo</a>
+          <a href="#fra-demo" class="btn btn-secondary btn-lg">FRA Demo</a>
+        </div>
+      </div>
+
+      <div class="callout callout-blue demo-gate-bar mt-32">
+        <div>
+          <h4>Want to test either live portal?</h4>
+          <p>Request test login credentials for the Gas Safety and FRA sandboxes via <a href="{DEMO_LOGIN_MAILTO}"><strong>admin@scutarilabs.com</strong></a>. Please use sample data only inside both portals.</p>
+        </div>
+        <a href="{DEMO_LOGIN_MAILTO}" class="btn btn-primary btn-sm">Request Login Details &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gas-demo">
+    <div class="container">
       <div class="hero-split">
         <div>
-          <span class="eyebrow">Live Reference Sandbox</span>
-          <h1>Test the Gas &amp; Plant Room Portal — ungated.</h1>
-          <p class="lead">
-            Inspect offline CP12 capture, IGEM/G/11 GIUSP notices, AM/PM dispatch, and Ed25519 signed PDFs directly in your browser.
+          <span class="eyebrow">Live Demo 01 · Gas Safety &amp; Plant Rooms</span>
+          <h2>Gas Safety, CP12 &amp; Plant Room Portal.</h2>
+          <p class="lead mt-12">
+            Test offline CP12 capture, unsafe-situation warning notices (GIUSP), AM/PM engineer dispatch, 8-week boiler room audits, and branded landlord PDFs directly in your browser.
           </p>
           <div class="cta-row">
-            <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Live Sandbox &rarr;</a>
-            <a href="/pricing" class="btn btn-secondary btn-lg">View GBP Pricing</a>
+            <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Live Gas Demo &rarr;</a>
+            <a href="{GAS_DEMO_LOGIN_MAILTO}" class="btn btn-secondary btn-lg">Request Gas Login</a>
           </div>
-          {DEMO_SANDBOX_NOTE}
+          {GAS_DEMO_ACCESS_NOTE}
         </div>
         {GAS_PORTAL_MOCKUP}
       </div>
+
+      <div class="grid-4 mt-32">
+        <div class="card"><span class="step-num">01</span><h3>CP12 &amp; Boiler Checks</h3><p>Complete appliance checks, flue readings, and customer signatures cleanly — even without mobile signal.</p></div>
+        <div class="card"><span class="step-num">02</span><h3>GIUSP Warning Notices</h3><p>Raise an Immediately Dangerous or At Risk notice on site and trigger an instant office alert.</p></div>
+        <div class="card"><span class="step-num">03</span><h3>AM/PM Dispatch</h3><p>Allocate daily engineer runs, log 8-week plant room checks, and see upcoming renewals at a glance.</p></div>
+        <div class="card"><span class="step-num">04</span><h3>Audit-Ready PDFs</h3><p>Export clear, branded landlord certificates sealed with a permanent, tamper-evident timestamp.</p></div>
+      </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section-subtle" id="fra-demo">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">60-Second Walkthrough</span>
-        <h2>Four workflows to verify inside the sandbox.</h2>
+      <div class="hero-split">
+        <div>
+          <span class="eyebrow">Live Demo 02 · Fire Risk Assessments (FRA)</span>
+          <h2>Fire Risk Assessment &amp; Remedial Portal.</h2>
+          <p class="lead mt-12">
+            Test full written Type 1–4 Fire Risk Assessments, communal fire door inspections, photographic remedial close-out, and clear audit-ready building reports directly in your browser.
+          </p>
+          <div class="cta-row">
+            <a href="{FRA_DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Launch Live FRA Demo &rarr;</a>
+            <a href="{FRA_DEMO_LOGIN_MAILTO}" class="btn btn-secondary btn-lg">Request FRA Login</a>
+          </div>
+          {FRA_DEMO_ACCESS_NOTE}
+        </div>
+        {FRA_PORTAL_MOCKUP}
       </div>
-      <div class="grid-4">
-        <div class="card"><span class="step-num">01</span><h3>CP12 Capture</h3><p>Complete combustion checks, flue fields, and signatures with offline draft retention.</p></div>
-        <div class="card"><span class="step-num">02</span><h3>GIUSP Notice</h3><p>Log an Immediately Dangerous or At Risk notice and inspect instant office alerting.</p></div>
-        <div class="card"><span class="step-num">03</span><h3>AM/PM Dispatch</h3><p>Allocate engineer runs, track 8-week plant audits, and view renewal countdowns.</p></div>
-        <div class="card"><span class="step-num">04</span><h3>Ed25519 PDF</h3><p>Generate a signed statutory PDF sealed with its SHA-256 and Ed25519 digest.</p></div>
+
+      <div class="grid-4 mt-32">
+        <div class="card"><span class="step-num">01</span><h3>Written Type 1–4 FRAs</h3><p>Capture structured site findings and compartmentation notes offline in stairwells and plant areas.</p></div>
+        <div class="card"><span class="step-num">02</span><h3>Fire Door &amp; Hazard Logs</h3><p>Record communal fire door checks, defects, and tagged photo evidence without losing track of issues.</p></div>
+        <div class="card"><span class="step-num">03</span><h3>Remedial Close-Out</h3><p>Assign priority actions with target dates and require before-and-after photos before sign-off.</p></div>
+        <div class="card"><span class="step-num">04</span><h3>Audit-Ready Reports</h3><p>Generate clear, branded, tamper-evident FRA PDFs ready to share with landlords, councils, and insurers.</p></div>
       </div>
     </div>
   </section>
 
-  {render_scoping_form("/demo", heading="Ready to Scope Your Portal?")}
+  {render_scoping_form("/demo", heading="Ready to Set Up Your Own Branded Portal?", active_only=True)}
 """
     return render_page(
-        title="Live Gas & Plant Room Demo | ScutariLabs Studio",
-        description="Ungated live sandbox of the ScutariLabs Gas & Non-Domestic Plant Room compliance portal: CP12 capture, GIUSP notices, AM/PM dispatch, and Ed25519 signed PDFs.",
+        title="Live Gas Safety & FRA Demos | ScutariLabs Studio",
+        description="Test the live ScutariLabs Gas Safety & Plant Room portal and Fire Risk Assessment (FRA) portal. Email us to request test login details.",
         canonical_path="/demo",
         body_html=body,
         active_path="/demo",
@@ -832,7 +948,7 @@ def build_labs():
           <p class="mt-12">Explore our flagship UK Gas Safety, Fire Risk Assessment, and residential estate compliance platform.</p>
           <div class="cta-row mt-16">
             <a href="/engine" class="btn btn-primary btn-sm">Compliance Engine &rarr;</a>
-            <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Live Gas Demo</a>
+            <a href="/demo" class="btn btn-secondary btn-sm">Live Gas &amp; FRA Demos</a>
           </div>
           {DEMO_SANDBOX_NOTE}
         </div>

@@ -3,7 +3,7 @@ import os
 
 import markdown
 
-from site_src.layout import DEMO_SANDBOX_NOTE, DEMO_URL, SITE_URL, render_page
+from site_src.layout import DEMO_SANDBOX_NOTE, DEMO_URL, FRA_DEMO_URL, SITE_URL, render_page
 from site_src.pages_core import (
     build_demo,
     build_engine,
@@ -146,9 +146,10 @@ def build_blog():
     article_cta = f"""
       <div class="callout callout-blue mt-32">
         <h4>Explore ScutariLabs Studio Compliance Engine</h4>
-        <p class="mt-12">Offline field capture and cryptographically signed records for UK Gas Safety, Fire Risk Assessments, Housing Associations, and Block Management.</p>
+        <p class="mt-12">Simple offline field capture, AM/PM dispatch, and audit-ready records for UK Gas Safety and Fire Risk Assessments (FRA).</p>
         <div class="cta-row mt-16">
-          <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live Gas Demo &rarr;</a>
+          <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Gas Demo &rarr;</a>
+          <a href="{FRA_DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch FRA Demo &rarr;</a>
           <a href="/engine" class="btn btn-secondary btn-sm">Compliance Engine</a>
           <a href="/labs" class="btn btn-secondary btn-sm">Labs</a>
         </div>

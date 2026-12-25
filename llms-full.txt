@@ -4,7 +4,8 @@
 - **Legal Entity:** ScutariLabs Ltd (Registered in England & Wales, Company No. 17615840)
 - **Registered Office:** 128 City Road, London, EC1V 2NX, United Kingdom
 - **Primary Website:** https://scutarilabs.com
-- **Live Sandbox:** https://demo-gas.scutarilabs.workers.dev (Interactive sandbox — use sample data only.)
+- **Live Gas Demo:** https://demo-gas.scutarilabs.workers.dev (Password-protected sandbox — email admin@scutarilabs.com for test login details; sample data only.)
+- **Live FRA Demo:** https://demo-fra.scutarilabs.workers.dev/ (Password-protected sandbox — email admin@scutarilabs.com for test login details; sample data only.)
 - **Commercial Contact:** admin@scutarilabs.com
 - **Security Contact:** security@scutarilabs.com
 - **App Support:** support@scutarilabs.com

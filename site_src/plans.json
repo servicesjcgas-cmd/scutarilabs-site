@@ -45,8 +45,8 @@
         "dedicated_single_tenant_option": false
       },
       "cta": {
-        "annual": "Claim Annual Savings",
-        "monthly": "Start 90-Day Pilot",
+        "annual": "Book a 20-minute call",
+        "monthly": "Book a 20-minute call",
         "href": "#scope"
       },
       "features": [
@@ -90,8 +90,8 @@
         "dedicated_single_tenant_option": false
       },
       "cta": {
-        "annual": "Book Commercial Ops Demo",
-        "monthly": "Start 90-Day Pilot",
+        "annual": "Book a 20-minute call",
+        "monthly": "Book a 20-minute call",
         "href": "#scope"
       },
       "features": [
@@ -99,7 +99,7 @@
         "Branded white-label landlord & managing-agent portfolio portal (unlimited read-only client/auditor access under your brand)",
         "Non-domestic / commercial plant-room audit workflows",
         "Automated GIUSP safety escalation & remedial tracking",
-        "Direct accounting integrations (Xero, Sage, QuickBooks)",
+        "Accounting integrations (Xero, Sage, QuickBooks — configured during onboarding)",
         "Priority UK business-hours support"
       ],
       "stripe_env": {
@@ -134,14 +134,14 @@
         "dedicated_single_tenant_option": true
       },
       "cta": {
-        "annual": "Talk to Founder / Enterprise Setup",
-        "monthly": "Talk to Founder / Enterprise Setup",
+        "annual": "Book a 20-minute call",
+        "monthly": "Book a 20-minute call",
         "href": "#scope"
       },
       "features": [
         "Everything in Commercial Ops, plus:",
         "Council & Housing Association KPI audit packs (Awaab's Law & statutory compliance evidence exports)",
-        "CAFM / Housing Management API & webhooks",
+        "CAFM / Housing Management API & webhooks (configured during onboarding / on request)",
         "Custom compliance schemas, templates & multi-branch role permissions",
         "Optional dedicated single-tenant UK hosting architecture",
         "Named UK SLA + quarterly compliance audit review"
@@ -279,14 +279,14 @@
         {
           "feature": "Accounting sync (Xero, Sage, QuickBooks)",
           "field_core": "—",
-          "commercial_ops": "Included",
-          "enterprise_fleet": "Included"
+          "commercial_ops": "Configured at onboarding",
+          "enterprise_fleet": "Configured at onboarding"
         },
         {
           "feature": "CAFM / Housing Management API & webhooks",
           "field_core": "—",
           "commercial_ops": "—",
-          "enterprise_fleet": "Included"
+          "enterprise_fleet": "Configured on request"
         }
       ]
     },
@@ -317,7 +317,7 @@
   "faqs": [
     {
       "question": "Why is there a setup fee on Monthly plans, and what does it include?",
-      "answer": "The one-off setup fee (£500 on Field Core, £1,000 on Commercial Ops, £2,000 on Enterprise Fleet) covers white-glove CSV import of your existing landlord and property asset registers, CP12 renewal date migration, custom branding setup, and dispatcher/engineer onboarding so your team is live inside 7 days. It is 100% waived when you choose Annual Prepay."
+      "answer": "The one-off setup fee (£500 on Field Core, £1,000 on Commercial Ops, £2,000 on Enterprise Fleet) covers white-glove CSV import of your existing landlord and property asset registers, CP12 renewal date migration, custom branding setup, and dispatcher/engineer onboarding within our 4-week (up to 28 working days) guided rollout. It is 100% waived when you choose Annual Prepay."
     },
     {
       "question": "Am I locked into a 12-month contract?",
@@ -328,8 +328,8 @@
       "answer": "There are no painful tier cliffs — simply add an extra seat at your plan's flat overage rate (£35/mo on Field Core, £29/mo on Commercial Ops, or £25/mo on Enterprise Fleet per engineer; £25/£25/£20 per office seat) and upgrade tiers only when it saves you money."
     },
     {
-      "question": "Where is our compliance data stored, and is it tamper-proof?",
-      "answer": "Compliance records are stored in UK-hosted isolated tenancy on Field Core and Commercial Ops, with optional dedicated single-tenant UK hosting architecture on Enterprise Fleet. Every record is hashed and signed on-device using Ed25519 cryptography at the point of capture."
+      "question": "Where is our compliance data stored, and is it tamper-evident?",
+      "answer": "Compliance records are stored in UK-hosted isolated tenancy on Field Core and Commercial Ops, with optional dedicated single-tenant UK hosting architecture on Enterprise Fleet. Every record is hashed and signed on-device using Ed25519 cryptography at the point of capture so any post-submission change is detectable."
     },
     {
       "question": "Are prices inclusive of VAT?",

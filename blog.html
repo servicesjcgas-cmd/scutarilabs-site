@@ -24,7 +24,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/main.css?v=cceae455">
+  <link rel="stylesheet" href="/css/main.css?v=1bdc75ed">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,6 +34,11 @@
   "url": "https://scutarilabs.com/",
   "identifier": "17615840",
   "email": "security@scutarilabs.com",
+  "founder": {
+    "@type": "Person",
+    "name": "Stefan Carrington",
+    "email": "stefan@scutarilabs.com"
+  },
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "128 City Road",
@@ -75,6 +80,7 @@
 </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a href="/" class="brand-group" aria-label="ScutariLabs Studio home">
@@ -94,22 +100,26 @@
       </nav>
 
       <div class="header-actions">
-        <a href="/pricing#scope" class="btn btn-primary btn-sm btn-header-cta">Book Scoping Call</a>
-        <button class="mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" data-mobile-toggle>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <a href="/pricing#scope" class="btn btn-secondary btn-sm btn-header-cta">Book a 20-minute call</a>
+        <a href="/demo" class="btn btn-primary btn-sm btn-header-cta">Try the demo</a>
+        <button class="mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" data-mobile-toggle>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
         </button>
       </div>
     </div>
-    <div class="mobile-drawer" data-mobile-drawer>
+    <div class="mobile-drawer" id="mobile-nav-drawer" data-mobile-drawer hidden>
       <ul>
         <li><a class="mobile-nav-link" href="/engine">Compliance Engine</a></li><li><a class="mobile-nav-link" href="/industries">Industries</a></li><li><a class="mobile-nav-link" href="/demo">Live Demos</a></li><li><a class="mobile-nav-link" href="/security">Security</a></li><li><a class="mobile-nav-link" href="/pricing">Pricing</a></li>
       </ul>
-      <a href="/pricing#scope" class="btn btn-primary btn-block">Book Scoping Call</a>
+      <div class="mobile-drawer-actions">
+        <a href="/demo" class="btn btn-primary btn-block">Try the demo</a>
+        <a href="/pricing#scope" class="btn btn-secondary btn-block">Book a 20-minute call</a>
+      </div>
     </div>
   </header>
-  <main>
+  <main id="main-content">
   <section class="hero">
     <div class="container">
       <div class="hero-narrow">
@@ -124,47 +134,42 @@
       <div class="grid-2">
                 <a class="card" href="/blog/RoomClear-Now-Live.html" style="color: inherit;">
           <span class="text-muted mono">2026-12-13</span>
-          <h3 class="mt-12">RoomClear Is Now Live on Google Play</h3>
+          <h2 class="card-h3 mt-12">RoomClear Is Now Live on Google Play</h2>
           <p class="mt-12">A 100% on-device counter-surveillance and room-sweeping tool for Android—built for calm, methodical checks without adware, cloud tracking, or Hollywood gimmicks.</p>
-          <div class="card-footer"><span style="color: var(--accent-primary); font-weight: 600;">Read publication &rarr;</span></div>
-        </a>        <a class="card" href="/blog/scutarilabs-studio-overcoming-bottlenecks.html" style="color: inherit;">
-          <span class="text-muted mono">2026-12-12</span>
-          <h3 class="mt-12">ScutariLabs Studio: Turning Operational Bottlenecks into Systems You Actually Own</h3>
-          <p class="mt-12">Engineering research and technical publications from ScutariLabs Ltd.</p>
           <div class="card-footer"><span style="color: var(--accent-primary); font-weight: 600;">Read publication &rarr;</span></div>
         </a>        <a class="card" href="/blog/how-multi-sensor-fusion-detects.html" style="color: inherit;">
           <span class="text-muted mono">2026-12-08</span>
-          <h3 class="mt-12">How Multi-Sensor Fusion Detects Hidden Cameras In 60 Seconds</h3>
+          <h2 class="card-h3 mt-12">How Multi-Sensor Fusion Detects Hidden Cameras In 60 Seconds</h2>
           <p class="mt-12">Engineering research and technical publications from ScutariLabs Ltd.</p>
           <div class="card-footer"><span style="color: var(--accent-primary); font-weight: 600;">Read publication &rarr;</span></div>
         </a>        <a class="card" href="/blog/Signal-over-Noise.html" style="color: inherit;">
           <span class="text-muted mono">2026-12-01</span>
-          <h3 class="mt-12">Signal Over Noise: What Recent Cryptography Research and Cloud Outages Actually Mean for Production Systems</h3>
+          <h2 class="card-h3 mt-12">Signal Over Noise: What Recent Cryptography Research and Cloud Outages Actually Mean for Production Systems</h2>
           <p class="mt-12">Separating theoretical post-quantum cryptanalysis from operational risk, plus a practical crypto-agility checklist for backend teams.</p>
           <div class="card-footer"><span style="color: var(--accent-primary); font-weight: 600;">Read publication &rarr;</span></div>
         </a>        <a class="card" href="/blog/Centralised-Cloud-Structures-Are-Broken.html" style="color: inherit;">
           <span class="text-muted mono">2026-11-27</span>
-          <h3 class="mt-12">The Late-2026 Breach Wave Proves It: Centralized Cloud Architectures Are Broken by Design</h3>
+          <h2 class="card-h3 mt-12">The Late-2026 Breach Wave Proves It: Centralized Cloud Architectures Are Broken by Design</h2>
           <p class="mt-12">From JPMorgan and FIFA to ASOS and Capcom, late 2026&#x27;s biggest cyberattacks all share one fatal flaw: centralized cloud data. Discover why the ScutariLabs zero-cloud, on-device SDK architecture eliminates the attack surface entirely.</p>
           <div class="card-footer"><span style="color: var(--accent-primary); font-weight: 600;">Read publication &rarr;</span></div>
         </a>        <a class="card" href="/blog/travel-safe-ai-app-store-launch.html" style="color: inherit;">
           <span class="text-muted mono">2026-11-23</span>
-          <h3 class="mt-12">Travel Safe AI Is Officially Live on Google Play</h3>
+          <h2 class="card-h3 mt-12">Travel Safe AI Is Officially Live on Google Play</h2>
           <p class="mt-12">Travel Safe AI has passed production review and is now available on Google Play.</p>
           <div class="card-footer"><span style="color: var(--accent-primary); font-weight: 600;">Read publication &rarr;</span></div>
         </a>        <a class="card" href="/blog/offline-personal-safety-apps-solo-travel-2026.html" style="color: inherit;">
           <span class="text-muted mono">2026-11-22</span>
-          <h3 class="mt-12">Solo Travel Hit a Record High in 2026—Why Your Safety App Shouldn&#x27;t Rely on the Cloud</h3>
+          <h2 class="card-h3 mt-12">Solo Travel Hit a Record High in 2026—Why Your Safety App Shouldn&#x27;t Rely on the Cloud</h2>
           <p class="mt-12">Engineering research and technical publications from ScutariLabs Ltd.</p>
           <div class="card-footer"><span style="color: var(--accent-primary); font-weight: 600;">Read publication &rarr;</span></div>
         </a>        <a class="card" href="/blog/True-Travel-Safety-Doesnt-Need-a-WIFI-Connection-Introducing-Travel-Safe-AI.html" style="color: inherit;">
           <span class="text-muted mono">2026-11-18</span>
-          <h3 class="mt-12">True Travel Safety Doesn&#x27;t Need a WIFI Connection: Introducing Travel Safe AI</h3>
+          <h2 class="card-h3 mt-12">True Travel Safety Doesn&#x27;t Need a WIFI Connection: Introducing Travel Safe AI</h2>
           <p class="mt-12">Engineering research and technical publications from ScutariLabs Ltd.</p>
           <div class="card-footer"><span style="color: var(--accent-primary); font-weight: 600;">Read publication &rarr;</span></div>
         </a>        <a class="card" href="/blog/privacy-nightmare.html" style="color: inherit;">
           <span class="text-muted mono">2026-11-15</span>
-          <h3 class="mt-12">Why Cloud-Based Safety Apps Are a Privacy Nightmare</h3>
+          <h2 class="card-h3 mt-12">Why Cloud-Based Safety Apps Are a Privacy Nightmare</h2>
           <p class="mt-12">Engineering research and technical publications from ScutariLabs Ltd.</p>
           <div class="card-footer"><span style="color: var(--accent-primary); font-weight: 600;">Read publication &rarr;</span></div>
         </a>
@@ -176,7 +181,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4>Platform</h4>
+          <p class="footer-heading">Platform</p>
           <ul>
             <li><a href="/engine">Compliance Engine</a></li>
             <li><a href="/demo">Live Demos (Gas &amp; FRA)</a></li>
@@ -185,7 +190,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Industries</h4>
+          <p class="footer-heading">Industries</p>
           <ul>
             <li><a href="/industries/gas-heating">Gas Safety &amp; Heating</a></li>
             <li><a href="/industries/fire-risk-assessments">Fire Risk Assessments (FRA)</a></li>
@@ -194,29 +199,27 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>R&amp;D &amp; Resources</h4>
+          <p class="footer-heading">R&amp;D &amp; Resources</p>
           <ul>
             <li><a href="/labs">Labs</a></li>
             <li><a href="/blog">Engineering Blog</a></li>
-            <li><a href="/labs#apps">Travel Safe AI</a></li>
-            <li><a href="/labs#apps">RoomClear</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Company &amp; Legal</h4>
+          <p class="footer-heading">Company &amp; Legal</p>
           <ul>
             <li><a href="/privacy">Privacy Policy</a></li>
             <li><a href="/terms">Terms of Service</a></li>
-            <li><a href="/support">App Support &amp; Policies</a></li>
+            <li><a href="/support">Support &amp; Policies</a></li>
             <li><a href="mailto:security@scutarilabs.com">Security Disclosure (security@scutarilabs.com)</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-legal">
-        © 2026 ScutariLabs Ltd. Registered in England &amp; Wales (Company No. 17615840), 128 City Road, London, EC1V 2NX. ScutariLabs aligns compliance workflows with published UK statutory guidance and does not claim official BSR, RSH, HSE, or Gas Safe Register endorsement.
+        © 2026 ScutariLabs Ltd. Registered in England &amp; Wales (Company No. 17615840), 128 City Road, London, EC1V 2NX. Built for Gas Safe registered contractors and UK fire risk assessors. ScutariLabs aligns compliance workflows with published UK statutory guidance and does not claim official BSR, RSH, HSE, BSI, or Gas Safe Register endorsement.
       </div>
     </div>
   </footer>
-  <script src="/js/app.js?v=f9a77ead" defer></script>
+  <script src="/js/app.js?v=0fb7b2ed" defer></script>
 </body>
 </html>

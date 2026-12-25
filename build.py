@@ -28,7 +28,7 @@ from site_src.pages_legal import (
     build_travelsafe_privacy,
 )
 
-BUILD_DATE = "2026-12-21"
+BUILD_DATE = "2026-12-25"
 
 REDIRECTS_CONTENT = """# ScutariLabs Permanent 301 Redirects
 # NOTE: /travel-safe-ai/privacy and /roomclear/privacy are real static HTML files and are NEVER redirected.
@@ -74,6 +74,7 @@ REDIRECTS_CONTENT = """# ScutariLabs Permanent 301 Redirects
 /portfolio/                     /industries         301
 /portfolio.html                 /industries         301
 /security.html                  /security           301
+/blog/scutarilabs-studio-overcoming-bottlenecks.html /engine 301
 """
 
 ROBOTS_CONTENT = """User-agent: GPTBot
@@ -145,13 +146,12 @@ def build_blog():
 
     article_cta = f"""
       <div class="callout callout-blue mt-32">
-        <h4>Explore ScutariLabs Studio Compliance Engine</h4>
-        <p class="mt-12">Simple offline field capture, AM/PM dispatch, and audit-ready records for UK Gas Safety and Fire Risk Assessments (FRA).</p>
+        <p class="callout-title">Explore ScutariLabs Studio Compliance Engine</p>
+        <p class="mt-12">Simple offline field capture, AM/PM dispatch, and tamper-evident records for UK Gas Safety contractors and Fire Risk Assessments (FRA).</p>
         <div class="cta-row mt-16">
-          <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Gas Demo &rarr;</a>
-          <a href="{FRA_DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch FRA Demo &rarr;</a>
-          <a href="/engine" class="btn btn-secondary btn-sm">Compliance Engine</a>
-          <a href="/labs" class="btn btn-secondary btn-sm">Labs</a>
+          <a href="{DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Try the demo (Gas) &rarr;</a>
+          <a href="{FRA_DEMO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Try the FRA demo &rarr;</a>
+          <a href="/pricing#scope" class="btn btn-secondary btn-sm">Book a 20-minute call</a>
         </div>
         {DEMO_SANDBOX_NOTE}
       </div>"""
@@ -179,6 +179,11 @@ def build_blog():
                     description = line.split(":", 1)[1].strip().strip('"').strip("'")
         else:
             md_body = raw
+
+        # Strip leading markdown H1 when present so each blog article renders a single <h1>
+        stripped_lines = md_body.lstrip().splitlines()
+        if stripped_lines and stripped_lines[0].startswith("# "):
+            md_body = "\n".join(stripped_lines[1:]).lstrip()
 
         html_body = markdown.markdown(md_body, extensions=["tables", "fenced_code"])
         out_name = filename.replace(".md", ".html")
@@ -224,7 +229,7 @@ def build_blog():
         cards.append(
             f"""        <a class="card" href="{p['url']}" style="color: inherit;">
           <span class="text-muted mono">{html.escape(p['date'])}</span>
-          <h3 class="mt-12">{html.escape(p['title'])}</h3>
+          <h2 class="card-h3 mt-12">{html.escape(p['title'])}</h2>
           <p class="mt-12">{html.escape(p['description'])}</p>
           <div class="card-footer"><span style="color: var(--accent-primary); font-weight: 600;">Read publication &rarr;</span></div>
         </a>"""
@@ -372,6 +377,7 @@ def main():
         "licensing/index.html": "/labs#sdk-inquiry",
         "portfolio/index.html": "/industries",
         "portfolio.html": "/industries",
+        "blog/scutarilabs-studio-overcoming-bottlenecks.html": "/engine",
     }
     for stub_path, target in redirect_stubs.items():
         routes[stub_path] = render_redirect_stub(target)

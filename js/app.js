@@ -8,11 +8,14 @@
   if (toggleBtn && drawer) {
     const closeDrawer = () => {
       drawer.classList.remove("is-open");
+      drawer.hidden = true;
       toggleBtn.setAttribute("aria-expanded", "false");
     };
     toggleBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      const open = drawer.classList.toggle("is-open");
+      const open = !drawer.classList.contains("is-open");
+      drawer.classList.toggle("is-open", open);
+      drawer.hidden = !open;
       toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
     });
     drawer.querySelectorAll("a").forEach((link) => {
@@ -196,7 +199,31 @@
     });
   });
 
-  /* 4. Interactive Commercial Pricing Billing Toggle (Annual Prepay vs Monthly Rolling) */
+  /* 4. Interactive Commercial Pricing Billing Toggle & Tier Pre-Selection */
+  const TIER_LABELS = {
+    field_core: "Field Core (£299/mo or £2,990/yr ex-VAT)",
+    commercial_ops: "Commercial Ops (£549/mo or £5,490/yr ex-VAT)",
+    enterprise_fleet: "Enterprise Fleet (£1,199/mo or £11,990/yr ex-VAT)",
+    estate_standard: "Estate Standard (£10,950 setup + £1,450/mo ex-VAT)",
+    estate_portfolio: "Estate Portfolio (£14,500 setup + £1,895/mo ex-VAT)",
+    enterprise_custom: "Enterprise Custom (5,000+ units / 25+ sites)",
+  };
+
+  document.querySelectorAll("[data-select-tier]").forEach((cta) => {
+    cta.addEventListener("click", () => {
+      const tierId = cta.getAttribute("data-select-tier");
+      const label = tierId && TIER_LABELS[tierId];
+      if (!label) return;
+      document.querySelectorAll("[data-tier-hidden]").forEach((input) => {
+        input.value = label;
+      });
+      document.querySelectorAll("[data-tier-banner]").forEach((banner) => {
+        banner.textContent = "Selected plan: " + label;
+        banner.hidden = false;
+      });
+    });
+  });
+
   const pricingWidgets = document.querySelectorAll("[data-pricing-widget]");
   if (pricingWidgets.length > 0) {
     const applyBillingMode = (widget, mode) => {
@@ -229,17 +256,6 @@
       widget.querySelectorAll("[data-billing-option]").forEach((btn) => {
         btn.addEventListener("click", () => {
           applyBillingMode(widget, btn.getAttribute("data-billing-option"));
-        });
-      });
-
-      widget.querySelectorAll("[data-select-tier]").forEach((cta) => {
-        cta.addEventListener("click", () => {
-          const tierId = cta.getAttribute("data-select-tier");
-          const select = document.querySelector("[data-tier-select]");
-          if (select && tierId) {
-            const opt = select.querySelector('option[data-tier-option="' + tierId + '"]');
-            if (opt) select.value = opt.value;
-          }
         });
       });
     });

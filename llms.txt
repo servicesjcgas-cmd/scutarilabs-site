@@ -1,27 +1,27 @@
 # ScutariLabs Studio — Compliance. Verified.
 
-> ScutariLabs Ltd (UK Companies House No. 17615840, 128 City Road, London, EC1V 2NX). Offline field capture and cryptographically signed records for UK Gas Safety, Fire Risk Assessments (FRA), and statutory estate compliance.
+> ScutariLabs Ltd (UK Companies House No. 17615840, 128 City Road, London, EC1V 2NX). Offline field capture and cryptographically signed, tamper-evident records for UK Gas Safety (primary), Fire Risk Assessments (secondary), and statutory estate compliance.
 
 ## Flagship Platform & Live Demos
 - [Homepage](https://scutarilabs.com/): ScutariLabs Studio | Compliance. Verified.
-- [Live Gas & Plant Room Demo](https://demo-gas.scutarilabs.workers.dev): Password-protected live sandbox — email admin@scutarilabs.com to request test login details (sample data only).
-- [Live Fire Risk Assessment (FRA) Demo](https://demo-fra.scutarilabs.workers.dev/): Password-protected live sandbox — email admin@scutarilabs.com to request test login details (sample data only).
+- [Live Gas & Plant Room Demo](https://demo-gas.scutarilabs.workers.dev): Interactive sandbox — sample data only.
+- [Live Fire Risk Assessment (FRA) Demo](https://demo-fra.scutarilabs.workers.dev/): Interactive sandbox — sample data only.
 - [Compliance Engine](https://scutarilabs.com/engine): Offline site capture, AM/PM dispatch, tamper-evident records, and branded UK-hosted portals for Gas Safety and FRA.
-- [Guided Live Demos](https://scutarilabs.com/demo): Walkthroughs and test login request for both Gas Safety and FRA portals.
+- [Guided Live Demos](https://scutarilabs.com/demo): Walkthroughs for both Gas Safety (primary) and FRA (secondary) portals.
 
 ## Focused UK Statutory Verticals
 - [Industries Hub](https://scutarilabs.com/industries): Overview of Gas Safety, Fire Risk Assessments, Housing Associations, and Block Management.
-- [Gas Safety & Heating](https://scutarilabs.com/industries/gas-heating): CP12, IGEM/G/11 GIUSP, 8-week non-domestic plant room audits, CP17/CP42, AM/PM dispatch.
-- [Fire Risk Assessments (FRA)](https://scutarilabs.com/industries/fire-risk-assessments): BSA s.156 written Type 1–4 FRAs (PAS 79-1/2), fire door inspections, photographic remedial close-out, Residential PEEPs/BEEPs.
-- [Housing Associations](https://scutarilabs.com/industries/housing-associations): Gas Safety, written FRAs, Awaab's Law Phase 2 SLA clocks, BSA s.88 Golden Thread, optional ACOP L8 / EICR / Asbestos registers.
-- [BTR & Block Management](https://scutarilabs.com/industries/block-management): s.156 written FRAs, 28-day BSR BAC packs, Residential PEEPs, communal gas/plant, ACOP L8 water hygiene, unlimited freeholder/RMC portals.
+- [Gas Safety & Heating](https://scutarilabs.com/industries/gas-heating): Built for Gas Safe registered contractors — CP12, IGEM/G/11 GIUSP, 8-week non-domestic plant room audits, CP17/CP42, AM/PM dispatch.
+- [Fire Risk Assessments (FRA)](https://scutarilabs.com/industries/fire-risk-assessments): BSA s.156 written Type 1–4 FRAs structured around BS 9792:2025 (housing; superseded PAS 79-2:2020) and PAS 79-1:2020 (non-housing), fire door inspections, photographic remedial close-out, Residential PEEPs/BEEPs.
+- [Housing Associations](https://scutarilabs.com/industries/housing-associations): Gas Safety, written housing FRAs (BS 9792:2025), Awaab's Law Phase 2 SLA clocks, BSA s.88 Golden Thread, optional ACOP L8 / EICR / Asbestos registers.
+- [BTR & Block Management](https://scutarilabs.com/industries/block-management): s.156 written housing FRAs (BS 9792:2025), 28-day BSR BAC packs, Residential PEEPs, communal gas/plant, ACOP L8 water hygiene, unlimited freeholder/RMC portals.
 
 ## Commercial Pricing (UK GBP · ex-VAT)
 - [Pricing](https://scutarilabs.com/pricing):
   - **Commercial Compliance Tiers (90-day pilot then 30-day rolling, or Annual Prepay with 2 months free + £0 setup):**
-    - **Field Core:** £299/mo (+ £500 setup) or £2,990/yr Annual (£249/mo equiv., £0 setup, Save £1,098) — up to 6 field engineers + 2 office seats (+£35/eng, +£25/office); per-job signed verification links; Isolated UK Tenancy.
-    - **Commercial Ops (Most Popular):** £549/mo (+ £1,000 setup) or £5,490/yr Annual (£458/mo equiv., £0 setup, Save £2,098) — up to 15 field engineers + 4 office seats (+£29/eng, +£25/office); branded white-label landlord & managing-agent portfolio portal, commercial plant-room audits, Xero/Sage/QuickBooks sync; Isolated UK Tenancy.
-    - **Enterprise Fleet:** £1,199/mo (+ £2,000 setup) or £11,990/yr Annual (£999/mo equiv., £0 setup, Save £4,398) — up to 35 field engineers + 8 office seats (+£25/eng, +£20/office); Council/HA KPI audit packs, CAFM/HMS API & webhooks, optional dedicated single-tenant UK hosting.
+    - **Field Core:** £299/mo (+ £500 setup) or £2,990/yr Annual (£249/mo equiv., £0 setup, Save £1,098 in Year 1) — up to 6 field engineers + 2 office seats (+£35/eng, +£25/office); per-job signed verification links; Isolated UK Tenancy.
+    - **Commercial Ops (Most Popular):** £549/mo (+ £1,000 setup) or £5,490/yr Annual (£458/mo equiv., £0 setup, Save £2,098 in Year 1) — up to 15 field engineers + 4 office seats (+£29/eng, +£25/office); branded white-label landlord & managing-agent portfolio portal, commercial plant-room audits, accounting integrations (Xero/Sage/QuickBooks configured during onboarding); Isolated UK Tenancy.
+    - **Enterprise Fleet:** £1,199/mo (+ £2,000 setup) or £11,990/yr Annual (£999/mo equiv., £0 setup, Save £4,398 in Year 1) — up to 35 field engineers + 8 office seats (+£25/eng, +£20/office); Council/HA KPI audit packs, CAFM/HMS API & webhooks (configured during onboarding / on request), optional dedicated single-tenant UK hosting.
   - **Multi-Module Estate Suites (40/40/20 milestone setup):** Estate Standard £10,950 + £1,450/mo (up to 1,000 units or 10 blocks/sites), Estate Portfolio £14,500 + £1,895/mo (1,001–5,000 units or 11–25 blocks/sites), Enterprise Custom (5,000+ units or 25+ sites).
   - All prices are in GBP (£) and exclude UK VAT (20%). Add extra seats anytime with zero forced tier jumps.
 

@@ -1,24 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://scutarilabs.com/</loc><lastmod>2026-12-21</lastmod><priority>1.0</priority></url>
-  <url><loc>https://scutarilabs.com/engine</loc><lastmod>2026-12-21</lastmod><priority>0.95</priority></url>
-  <url><loc>https://scutarilabs.com/industries</loc><lastmod>2026-12-21</lastmod><priority>0.95</priority></url>
-  <url><loc>https://scutarilabs.com/industries/gas-heating</loc><lastmod>2026-12-21</lastmod><priority>0.95</priority></url>
-  <url><loc>https://scutarilabs.com/industries/fire-risk-assessments</loc><lastmod>2026-12-21</lastmod><priority>0.95</priority></url>
-  <url><loc>https://scutarilabs.com/industries/housing-associations</loc><lastmod>2026-12-21</lastmod><priority>0.90</priority></url>
-  <url><loc>https://scutarilabs.com/industries/block-management</loc><lastmod>2026-12-21</lastmod><priority>0.90</priority></url>
-  <url><loc>https://scutarilabs.com/pricing</loc><lastmod>2026-12-21</lastmod><priority>0.95</priority></url>
-  <url><loc>https://scutarilabs.com/demo</loc><lastmod>2026-12-21</lastmod><priority>0.90</priority></url>
-  <url><loc>https://scutarilabs.com/security</loc><lastmod>2026-12-21</lastmod><priority>0.90</priority></url>
-  <url><loc>https://scutarilabs.com/labs</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
-  <url><loc>https://scutarilabs.com/blog</loc><lastmod>2026-12-21</lastmod><priority>0.80</priority></url>
-  <url><loc>https://scutarilabs.com/privacy</loc><lastmod>2026-12-21</lastmod><priority>0.60</priority></url>
-  <url><loc>https://scutarilabs.com/terms</loc><lastmod>2026-12-21</lastmod><priority>0.60</priority></url>
-  <url><loc>https://scutarilabs.com/support</loc><lastmod>2026-12-21</lastmod><priority>0.60</priority></url>
-  <url><loc>https://scutarilabs.com/travel-safe-ai/privacy</loc><lastmod>2026-12-21</lastmod><priority>0.50</priority></url>
-  <url><loc>https://scutarilabs.com/roomclear/privacy</loc><lastmod>2026-12-21</lastmod><priority>0.50</priority></url>
+  <url><loc>https://scutarilabs.com/</loc><lastmod>2026-12-25</lastmod><priority>1.0</priority></url>
+  <url><loc>https://scutarilabs.com/engine</loc><lastmod>2026-12-25</lastmod><priority>0.95</priority></url>
+  <url><loc>https://scutarilabs.com/industries</loc><lastmod>2026-12-25</lastmod><priority>0.95</priority></url>
+  <url><loc>https://scutarilabs.com/industries/gas-heating</loc><lastmod>2026-12-25</lastmod><priority>0.95</priority></url>
+  <url><loc>https://scutarilabs.com/industries/fire-risk-assessments</loc><lastmod>2026-12-25</lastmod><priority>0.95</priority></url>
+  <url><loc>https://scutarilabs.com/industries/housing-associations</loc><lastmod>2026-12-25</lastmod><priority>0.90</priority></url>
+  <url><loc>https://scutarilabs.com/industries/block-management</loc><lastmod>2026-12-25</lastmod><priority>0.90</priority></url>
+  <url><loc>https://scutarilabs.com/pricing</loc><lastmod>2026-12-25</lastmod><priority>0.95</priority></url>
+  <url><loc>https://scutarilabs.com/demo</loc><lastmod>2026-12-25</lastmod><priority>0.90</priority></url>
+  <url><loc>https://scutarilabs.com/security</loc><lastmod>2026-12-25</lastmod><priority>0.90</priority></url>
+  <url><loc>https://scutarilabs.com/labs</loc><lastmod>2026-12-25</lastmod><priority>0.85</priority></url>
+  <url><loc>https://scutarilabs.com/blog</loc><lastmod>2026-12-25</lastmod><priority>0.80</priority></url>
+  <url><loc>https://scutarilabs.com/privacy</loc><lastmod>2026-12-25</lastmod><priority>0.60</priority></url>
+  <url><loc>https://scutarilabs.com/terms</loc><lastmod>2026-12-25</lastmod><priority>0.60</priority></url>
+  <url><loc>https://scutarilabs.com/support</loc><lastmod>2026-12-25</lastmod><priority>0.60</priority></url>
+  <url><loc>https://scutarilabs.com/travel-safe-ai/privacy</loc><lastmod>2026-12-25</lastmod><priority>0.50</priority></url>
+  <url><loc>https://scutarilabs.com/roomclear/privacy</loc><lastmod>2026-12-25</lastmod><priority>0.50</priority></url>
   <url><loc>https://scutarilabs.com/blog/RoomClear-Now-Live.html</loc><lastmod>2026-12-13</lastmod><priority>0.70</priority></url>
-  <url><loc>https://scutarilabs.com/blog/scutarilabs-studio-overcoming-bottlenecks.html</loc><lastmod>2026-12-12</lastmod><priority>0.70</priority></url>
   <url><loc>https://scutarilabs.com/blog/how-multi-sensor-fusion-detects.html</loc><lastmod>2026-12-08</lastmod><priority>0.70</priority></url>
   <url><loc>https://scutarilabs.com/blog/Signal-over-Noise.html</loc><lastmod>2026-12-01</lastmod><priority>0.70</priority></url>
   <url><loc>https://scutarilabs.com/blog/Centralised-Cloud-Structures-Are-Broken.html</loc><lastmod>2026-11-27</lastmod><priority>0.70</priority></url>

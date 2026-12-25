@@ -56,4 +56,4 @@ Growing UK gas and heating teams rarely lose margin on the tools — they lose i
 
 ---
 
-*ScutariLabs Ltd (Company No. 17615840, registered in England & Wales), 128 City Road, London, EC1V 2NX. Director: Stefan Carrington. ScutariLabs provides digital compliance workflow software built for Gas Safe registered contractors and aligns templates with published UK guidance; it does not provide legal/safety advice or claim official Gas Safe Register, HSE, BSR, RSH, or BSI endorsement.*
+*ScutariLabs Ltd (Company No. 17615840, registered in England & Wales), 128 City Road, London, EC1V 2NX. Director: Stefan Carrington (stefan@scutarilabs.com). ScutariLabs provides digital compliance workflow software built for Gas Safe registered contractors and aligns templates with published UK guidance; it does not provide legal/safety advice or claim official Gas Safe Register, HSE, BSR, RSH, or BSI endorsement.*

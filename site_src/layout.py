@@ -53,6 +53,7 @@ ORG_SCHEMA = {
     "founder": {
         "@type": "Person",
         "name": "Stefan Carrington",
+        "email": "stefan@scutarilabs.com",
     },
     "address": {
         "@type": "PostalAddress",
@@ -248,7 +249,7 @@ def render_short_enquiry_form(
     eyebrow="Direct Engineering Desk",
     heading="Book a 20-minute call",
     subtitle=(
-        "Speak directly with Stefan Carrington at ScutariLabs Ltd. "
+        'Speak directly with Stefan Carrington (<a href="mailto:stefan@scutarilabs.com">stefan@scutarilabs.com</a>) at ScutariLabs Ltd. '
         "Leave your details and we will reply within 1 UK business day to arrange a 20-minute walkthrough."
     ),
     button_label="Book a 20-minute call &rarr;",
@@ -317,7 +318,7 @@ def render_scoping_form(
     subtitle=None,
 ):
     sub = subtitle or (
-        "Speak directly with Stefan Carrington at ScutariLabs Ltd. "
+        'Speak directly with Stefan Carrington (<a href="mailto:stefan@scutarilabs.com">stefan@scutarilabs.com</a>) at ScutariLabs Ltd. '
         "Leave your details and we will reply within 1 UK business day to arrange your 20-minute walkthrough."
     )
     return render_short_enquiry_form(

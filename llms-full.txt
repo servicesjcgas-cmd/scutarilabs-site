@@ -6,6 +6,7 @@
 - **Primary Website:** https://scutarilabs.com
 - **Live Gas Demo (Primary):** https://demo-gas.scutarilabs.workers.dev (Interactive sandbox — sample data only.)
 - **Live FRA Demo (Secondary):** https://demo-fra.scutarilabs.workers.dev/ (Interactive sandbox — sample data only.)
+- **Founder & Director:** Stefan Carrington (`stefan@scutarilabs.com`)
 - **Commercial Contact:** admin@scutarilabs.com
 - **Security Contact:** security@scutarilabs.com
 - **App Support:** support@scutarilabs.com

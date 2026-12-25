@@ -161,7 +161,7 @@ def build_home():
         </div>
         <div class="trust-item">
           <strong>UK Limited Company</strong>
-          <span>Engineered and supported by Stefan Carrington at ScutariLabs Ltd (Companies House No. 17615840, 128 City Road, London, EC1V 2NX).</span>
+          <span>Engineered and supported by Stefan Carrington (<a href="mailto:stefan@scutarilabs.com">stefan@scutarilabs.com</a>) at ScutariLabs Ltd (Companies House No. 17615840, 128 City Road, London, EC1V 2NX).</span>
         </div>
       </div>
     </div>
@@ -753,7 +753,7 @@ def build_security():
           <ul class="check-list">
             <li><strong>Company No.:</strong> 17615840 (England &amp; Wales)</li>
             <li><strong>Registered Office:</strong> 128 City Road, London, EC1V 2NX</li>
-            <li><strong>Founder &amp; Director:</strong> Stefan Carrington</li>
+            <li><strong>Founder &amp; Director:</strong> Stefan Carrington (<a href="mailto:stefan@scutarilabs.com">stefan@scutarilabs.com</a>)</li>
             <li><strong>UK GDPR Roles:</strong> Client = Data Controller · ScutariLabs Ltd = Data Processor</li>
             <li><strong>Cryptography:</strong> Ed25519 signing + SHA-256 payload &amp; PDF digests</li>
             <li><strong>Security Desk:</strong> <a href="mailto:security@scutarilabs.com">security@scutarilabs.com</a></li>

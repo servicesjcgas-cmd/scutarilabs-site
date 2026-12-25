@@ -6,7 +6,7 @@
 # SCUTARILABS LTD — COMMERCIAL ORDER FORM & PILOT AGREEMENT
 
 **Supplier:** ScutariLabs Ltd, a company registered in England and Wales (Company No. 17615840), whose registered office is at 128 City Road, London, EC1V 2NX ("**Supplier**" / "**ScutariLabs**").  
-**Contact:** Stefan Carrington · `admin@scutarilabs.com` (Commercial) · `security@scutarilabs.com` (Security & Data Protection)
+**Contact:** Stefan Carrington · `stefan@scutarilabs.com` (Director) · `admin@scutarilabs.com` (Commercial) · `security@scutarilabs.com` (Security & Data Protection)
 
 ---
 

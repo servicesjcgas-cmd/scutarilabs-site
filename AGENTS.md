@@ -8,6 +8,7 @@
 ## 1. Company Identity & Strategic Focus
 
 - **Legal Entity:** ScutariLabs Ltd (Registered in England & Wales, Company No. `17615840`)
+- **Founder & Director:** Stefan Carrington (`stefan@scutarilabs.com`)
 - **Registered Office:** 128 City Road, London, EC1V 2NX
 - **Primary Domain:** `https://scutarilabs.com` (apex canonical; `www.scutarilabs.com` and `getscutari.com` redirect 301 to apex)
 - **Live Reference Demos:**

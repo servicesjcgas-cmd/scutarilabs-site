@@ -35,11 +35,14 @@
       "limits": {
         "max_engineers": 6,
         "max_office": 2,
+        "max_active_partners": 6,
         "overage_engineer_monthly": 35,
         "overage_office_monthly": 25
       },
       "flags": {
         "white_label_portal": false,
+        "subcontractor_compliance_wallet": false,
+        "custom_partner_approval_rules": false,
         "accounting_sync": false,
         "api_webhooks": false,
         "dedicated_single_tenant_option": false
@@ -54,6 +57,7 @@
         "Domestic CP12 Landlord Safety Certificates & GIUSP Warning Notices",
         "AM/PM engineer dispatch & job scheduling",
         "On-device Ed25519 cryptographic audit trails on every record",
+        "Up to 6 Active Partner Trades — zero-login guest upload links (WhatsApp/email) for EICRs, FRAs, and supporting trades (carpenters, builders, multi-traders) with PDF + photo uploads, contractor approval gate, and Ed25519 cryptographic sealing",
         "Per-job cryptographically signed verification links for landlords/clients (with subtle platform verification footer)",
         "Isolated UK data residency & CSV compliance exports",
         "Standard UK email & chat support"
@@ -80,11 +84,14 @@
       "limits": {
         "max_engineers": 15,
         "max_office": 4,
+        "max_active_partners": null,
         "overage_engineer_monthly": 29,
         "overage_office_monthly": 25
       },
       "flags": {
         "white_label_portal": true,
+        "subcontractor_compliance_wallet": true,
+        "custom_partner_approval_rules": false,
         "accounting_sync": true,
         "api_webhooks": false,
         "dedicated_single_tenant_option": false
@@ -96,6 +103,7 @@
       },
       "features": [
         "Everything in Field Core, plus:",
+        "Unlimited Partner Trades + Subcontractor Compliance Wallet — track partner accreditations (NICEIC/NAPIT/IFSM) and Public Liability Insurance expiry dates with automatic upload-link blocking if insurance lapses",
         "Branded white-label landlord & managing-agent portfolio portal (unlimited read-only client/auditor access under your brand)",
         "Non-domestic / commercial plant-room audit workflows",
         "Automated GIUSP safety escalation & remedial tracking",
@@ -124,11 +132,14 @@
       "limits": {
         "max_engineers": 35,
         "max_office": 8,
+        "max_active_partners": null,
         "overage_engineer_monthly": 25,
         "overage_office_monthly": 20
       },
       "flags": {
         "white_label_portal": true,
+        "subcontractor_compliance_wallet": true,
+        "custom_partner_approval_rules": true,
         "accounting_sync": true,
         "api_webhooks": true,
         "dedicated_single_tenant_option": true
@@ -140,6 +151,7 @@
       },
       "features": [
         "Everything in Commercial Ops, plus:",
+        "Unlimited Partner Trades, Compliance Wallet & Custom Approval Rules — multi-trade job coordination across branches and CAFM/API workflows",
         "Council & Housing Association KPI audit packs (Awaab's Law & statutory compliance evidence exports)",
         "CAFM / Housing Management API & webhooks (configured during onboarding / on request)",
         "Custom compliance schemas, templates & multi-branch role permissions",
@@ -245,8 +257,14 @@
       ]
     },
     {
-      "category": "Client & Landlord Portals",
+      "category": "Client Portals & Partner Trades",
       "rows": [
+        {
+          "feature": "Partner Trade Guest Uploads",
+          "field_core": "6 active partners",
+          "commercial_ops": "Unlimited + Compliance Wallet",
+          "enterprise_fleet": "Unlimited + Custom Rules"
+        },
         {
           "feature": "Landlord & client certificate verification",
           "field_core": "Per-job signed verification links",

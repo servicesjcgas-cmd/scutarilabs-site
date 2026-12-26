@@ -116,7 +116,7 @@ def verify_generated_site():
             if path == os.path.normpath("industries/gas-heating/index.html"):
                 continue
             txt = open(path, encoding="utf-8").read()
-            if re.search(r"Solo Turnkey|£695|£1,295|#solo|Single-Engineer Edition", txt, re.I):
+            if re.search(r"Solo Turnkey|Compliance Engine Solo|£695|£1,295|#solo|Single-Engineer Edition|2 active partner", txt, re.I):
                 errors.append(f"{path}: Solo tier reference leaked outside industries/gas-heating/index.html")
 
     # 4. Verify strict Google Play policy isolation

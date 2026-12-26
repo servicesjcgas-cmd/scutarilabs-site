@@ -21,9 +21,12 @@ PLAN_SEAT_LIMITS = {
     t["id"]: {
         "max_engineers": t["limits"]["max_engineers"],
         "max_office": t["limits"]["max_office"],
+        "max_active_partners": t["limits"]["max_active_partners"],
         "overage_engineer_monthly": t["limits"]["overage_engineer_monthly"],
         "overage_office_monthly": t["limits"]["overage_office_monthly"],
         "white_label_portal": t["flags"]["white_label_portal"],
+        "subcontractor_compliance_wallet": t["flags"]["subcontractor_compliance_wallet"],
+        "custom_partner_approval_rules": t["flags"]["custom_partner_approval_rules"],
         "accounting_sync": t["flags"]["accounting_sync"],
         "api_webhooks": t["flags"]["api_webhooks"],
         "dedicated_single_tenant_option": t["flags"]["dedicated_single_tenant_option"],

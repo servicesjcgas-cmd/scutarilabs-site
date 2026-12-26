@@ -179,6 +179,35 @@ def build_gas_heating():
         <div class="card"><h3>Branded Client Portals</h3><p>Share signed links on Field Core, or give landlords and councils unlimited white-label portal access on Commercial Ops+.</p></div>
         <div class="card"><h3>Tamper-Evident Records</h3><p>Every CP12 and GIUSP notice is permanently time-stamped and tamper-evident the moment it&#39;s submitted.</p></div>
       </div>
+
+      <div class="card mt-32" id="partner-trades">
+        <div class="pricing-card-head">
+          <span class="eyebrow" style="margin-bottom: 0;">Multi-Trade Job &amp; Partner Coordination</span>
+          <span class="badge badge-blue">Zero Extra Seat Fees</span>
+        </div>
+        <h3 class="mt-12">Coordinate external compliance and supporting trades on the same job timeline.</h3>
+        <p class="mt-12">
+          Send a scoped 7-day magic upload link in 1 tap via WhatsApp or email &mdash; external subcontractors upload from any mobile browser with zero app installs, zero logins, and zero extra seat fees.
+        </p>
+        <div class="grid-2 mt-24">
+          <div class="card card-subtle">
+            <h4>Compliance &amp; General Supporting Trades</h4>
+            <p class="mt-12">Coordinate both regulated compliance partners (<strong>Electricians / EICRs, FRA Assessors, EPC, PAT, Legionella</strong>) and general supporting trades (<strong>Carpenters boxing in pipework, Builders making good walls/flues, Multi-Traders, Plasterers, Roofers</strong>) on one unified job timeline.</p>
+          </div>
+          <div class="card card-subtle">
+            <h4>PDF Certificates, Invoices &amp; Camera Photos</h4>
+            <p class="mt-12">Partners upload PDF certificates or subcontractor invoices <strong>and/or</strong> confirmation and completion photos directly from their phone camera &mdash; turning the Compliance Engine into a coordinated multi-trade job manager.</p>
+          </div>
+          <div class="card card-subtle">
+            <h4>Contractor Approval Gate &amp; Clean Attribution</h4>
+            <p class="mt-12">Nothing auto-publishes to landlords. Review and approve uploads first &mdash; keeping internal subcontractor invoices private while optionally sharing completion photos and publishing Ed25519-sealed compliance certs with clean partner attribution under your white-label brand.</p>
+          </div>
+          <div class="card card-subtle">
+            <h4>Built for Every Fleet Stage</h4>
+            <p class="mt-12"><strong>Field Core</strong> includes up to <strong>6 active partner trades</strong>; <strong>Commercial Ops</strong> unlocks <strong>Unlimited partners + Subcontractor Compliance Wallet</strong> (tracking NICEIC/NAPIT/IFSM accreditations and Public Liability Insurance expiry with automatic upload-link blocking if insurance lapses); <strong>Enterprise Fleet</strong> adds <strong>Custom Approval Rules</strong> across branches and CAFM/API workflows.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -241,6 +270,7 @@ def build_gas_heating():
               <li>Full domestic visit workflow: <strong>CP12s, Annual Boiler Services, Bundles &amp; Breakdown Jobs</strong> (including <em>En Route</em> and <em>Awaiting Parts</em> updates)</li>
               <li>2-tap PDF certificate &amp; invoice upload (keep using Gas App UK / GasPro for cert generation) + your Stripe/SumUp Pay Now link</li>
               <li><strong>Homeowner &amp; Single-Landlord Vault</strong> (up to 25 active landlords) with automated <strong>11-month renewal reminders</strong></li>
+              <li><strong>Up to 2 Active Partner Trades</strong> &mdash; invite your trusted electrician, FRA assessor, carpenter, or builder via zero-login WhatsApp links to upload PDF certs or job-completion photos (with your approval before anything reaches the landlord)</li>
               <li>Strictly 1 engineer seat (<code>max_engineers = 1</code>, <code>office_seats = 0</code>)</li>
             </ul>
 
@@ -297,6 +327,13 @@ def build_gas_heating():
                 <li><strong>Optional out-of-scope add-ons:</strong> Extra pages (£95/page), custom logo design (£195), legacy email migration (£175), bespoke changes (£85/hr).</li>
                 <li><strong>Intentionally excluded:</strong> Boiler manuals, Bluetooth FGA hardware sync, and Xero/Sage accounting sync &mdash; keep using your preferred cert app alongside Compliance Engine.</li>
               </ul>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How Active Partner Trade Slots Work (Solo &amp; Upgrades)</summary>
+            <div class="faq-body">
+              Compliance Engine Solo and Solo Turnkey include <strong>up to 2 active partner trade slots</strong> for your trusted electrician, FRA assessor, carpenter, or builder. Archiving a partner frees up one of the 2 active slots while keeping all historical certificates and completion photos intact. Upgrading to <strong>Field Core</strong> expands the limit to <strong>6 active partners</strong>, or <strong>Unlimited</strong> on <strong>Commercial Ops</strong> (with the Subcontractor Compliance Wallet) and <strong>Enterprise Fleet</strong> (with Custom Approval Rules).
             </div>
           </details>
 
@@ -369,7 +406,7 @@ def build_fra():
             <tr><td class="td-strong">Housing Written Type 1–4 FRAs</td><td>BSA s.156 &amp; BS 9792:2025</td><td>Structured offline capture for residential blocks, HMOs &amp; common parts (BS 9792:2025 superseded PAS 79-2:2020).</td></tr>
             <tr><td class="td-strong">Non-Housing Written FRAs</td><td>RRO 2005 / BSA s.156 &amp; PAS 79-1:2020</td><td>Structured offline capture for commercial, industrial &amp; non-housing premises with signed written reports.</td></tr>
             <tr><td class="td-strong">Fire Door &amp; Compartmentation Audits</td><td>Fire Safety (England) Regs 2022</td><td>Asset-tagged communal &amp; flat-entrance door checks with gap, seal &amp; closer evidence.</td></tr>
-            <tr><td class="td-strong">Photographic Remedial Close-Out</td><td>BSR &amp; insurer audit trails</td><td>Priority SLAs (High/Medium/Low) requiring before/after photos before action closure.</td></tr>
+            <tr><td class="td-strong">Photographic Remedial Close-Out</td><td>BSR &amp; insurer audit trails</td><td>Priority SLAs (High/Medium/Low) with zero-login partner guest upload links for before/after photos and contractor approval before closure.</td></tr>
             <tr><td class="td-strong">Residential PEEPs &amp; BEEPs</td><td>Residential PEEPs Regs 2025</td><td>PCFRA tracking, Art. 9 resident consent logs, and Fire &amp; Rescue Authority share records.</td></tr>
           </tbody>
         </table>
@@ -378,7 +415,7 @@ def build_fra():
       <div class="grid-4 mt-32">
         <div class="card"><h3>Offline in Stairwells</h3><p>Complete full written Type 1–4 surveys and attach hazard photos in concrete cores with zero signal.</p></div>
         <div class="card"><h3>Tamper-Evident Proof</h3><p>Assessor reports and remedial close-outs are permanently time-stamped and tamper-evident.</p></div>
-        <div class="card"><h3>Client Action Portals</h3><p>Give managing agents, councils, and freeholders clear live visibility of open and closed actions.</p></div>
+        <div class="card"><h3>Partner &amp; Client Portals</h3><p>Coordinate external EICR, FRA, and supporting remedial trades via zero-login guest upload links with zero extra seat fees, while giving clients live action visibility.</p></div>
         <div class="card"><h3>4-Week Handover</h3><p>Configured around your practice&#39;s housing and non-housing templates within 4 weeks (up to 28 working days).</p></div>
       </div>
     </div>
@@ -413,7 +450,7 @@ def build_fra():
       <div class="section-head"><span class="eyebrow">FRA FAQs</span><h2>Four common fire safety questions.</h2></div>
       <div class="faq-list">
         <details class="faq-item"><summary>Can templates support BS 9792:2025 (housing) and PAS 79-1:2020 (non-housing) report structures?</summary><div class="faq-body">Yes. During Weeks 1–3 of your 4-week rollout (up to 28 working days), we align sections, risk matrices, and branded PDF output to your practice&#39;s BS 9792:2025 housing templates and PAS 79-1:2020 non-housing templates. ScutariLabs provides workflow software only and does not claim formal BSI certification or accreditation.</div></details>
-        <details class="faq-item"><summary>How do external fire risk assessors upload reports for estate clients?</summary><div class="faq-body">On Estate Suites, third-party FRA assessors upload signed reports and action lists via scoped magic links at £0 licence fee.</div></details>
+        <details class="faq-item"><summary>How do external assessors and remedial trades upload reports or photos?</summary><div class="faq-body">Send a scoped 7-day WhatsApp or email magic link with zero extra seat fees and no app install &mdash; partners upload PDF reports and completion photos from a mobile browser, and nothing publishes to clients until you approve it. Field Core includes up to 6 active partner trades; Commercial Ops (with Subcontractor Compliance Wallet), Enterprise Fleet (with Custom Approval Rules), and Estate Suites support unlimited partners.</div></details>
         <details class="faq-item"><summary>Can remedial contractors upload before-and-after closure photos?</summary><div class="faq-body">Yes. Actions require photographic close-out and reviewer sign-off before status shifts to closed, sealing the evidence chain with Ed25519.</div></details>
         <details class="faq-item"><summary>How is Residential PEEPs personal data protected?</summary><div class="faq-body">PEEPs profiles enforce UK GDPR Article 9 consent timestamps and strict RBAC so general contractors never see resident mobility or health records.</div></details>
       </div>

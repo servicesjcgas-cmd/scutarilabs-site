@@ -182,6 +182,7 @@ def build_home():
           <ul class="check-list">
             <li>Log domestic CP12s, boiler services, and IGEM/G/11 GIUSP warning notices offline</li>
             <li>Run simple AM/PM engineer dispatch and record no-access visits in seconds</li>
+            <li>Coordinate external EICR, FRA, and supporting trades (carpenters, builders, multi-traders) via zero-login guest upload links with zero extra seat fees</li>
             <li>Produce branded, tamper-evident PDF certificates for landlords and councils</li>
           </ul>
           <div class="cta-row mt-16">
@@ -198,6 +199,7 @@ def build_home():
           <ul class="check-list">
             <li>Complete full written Type 1–4 FRAs offline (BS 9792:2025 for housing; PAS 79-1:2020 for non-housing)</li>
             <li>Log communal fire door defects, hazard photos, and priority remedial actions</li>
+            <li>Coordinate external assessors and supporting remedial trades via zero-login guest upload links with contractor approval and zero extra seat fees</li>
             <li>Close out actions with mandatory before-and-after photos and tamper-evident reports</li>
           </ul>
           <div class="cta-row mt-16">
@@ -385,6 +387,11 @@ def build_engine():
               <td class="td-strong">4. Branded Client Portals</td>
               <td>Constantly emailing missing PDFs and being locked into rigid software contracts</td>
               <td>Your own domain, read-only client portals, accounting sync (Xero/Sage/QuickBooks configured at onboarding), UK hosting, and full data export on exit.</td>
+            </tr>
+            <tr>
+              <td class="td-strong">5. Partner Trade Guest Uploads</td>
+              <td>Paying extra seat fees or chasing subcontractors on WhatsApp for certs, photos, and invoices</td>
+              <td>Scoped 7-day WhatsApp/email upload links for EICR, FRA, and supporting trades (carpenters, builders, multi-traders) with PDF + camera photo uploads, contractor approval gating, private internal invoices, and zero extra seat fees.</td>
             </tr>
           </tbody>
         </table>

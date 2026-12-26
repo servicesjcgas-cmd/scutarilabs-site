@@ -46,6 +46,8 @@ FORBIDDEN_NON_BLOG_PATTERNS = [
     (r"email us to request demo login|Email for Demo Login Details", "gated login request copy"),
     (r"fonts\.googleapis\.com|googletagmanager\.com|google-analytics\.com|hotjar\.com|intercom\.io", "external tracker/font"),
     (r"ScutariLabs Labs", "deprecated ScutariLabs Labs wording"),
+    (r"Shield\s*Portal", "deprecated ShieldPortal wording"),
+    (r"buy\.stripe\.com/placeholder", "placeholder Stripe payment link"),
     (r"\bTODO\b|\bFIXME\b|lorem ipsum", "placeholder text"),
 ]
 
@@ -102,6 +104,20 @@ def verify_generated_site():
         txt = open(b2b_path, encoding="utf-8").read()
         if re.search(r"Travel Safe|RoomClear", txt, re.I):
             errors.append(f"{b2b_path}: consumer app reference leaked onto B2B page")
+
+    # 3b. Verify Solo tier content stays strictly isolated to industries/gas-heating/index.html
+    for dp, _, fn in os.walk("."):
+        if any(seg in dp for seg in (".git", "sales", "site_src", "blog_content", "_posts", "_site")):
+            continue
+        for f in fn:
+            if not f.endswith(".html"):
+                continue
+            path = os.path.normpath(os.path.join(dp, f))
+            if path == os.path.normpath("industries/gas-heating/index.html"):
+                continue
+            txt = open(path, encoding="utf-8").read()
+            if re.search(r"Solo Turnkey|£695|£1,295|#solo|Single-Engineer Edition", txt, re.I):
+                errors.append(f"{path}: Solo tier reference leaked outside industries/gas-heating/index.html")
 
     # 4. Verify strict Google Play policy isolation
     for policy_path in ("travel-safe-ai/privacy/index.html", "travelsafe-privacy.html", "roomclear/privacy/index.html", "roomclear-privacy.html"):
